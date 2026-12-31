@@ -622,7 +622,7 @@ function renderPortfolioChart(){
   const periodPending=bucketPlaced.filter(item=>item.raw.result==='pending').length;
   const legacyCount=bucketSettled.filter(item=>item.legacy).length;
   const events=[];
-  if(initialCapitalInBucket>0)events.push({date:firstSnapshot,label:'Capital initial',detail:'Mise de départ',amount:initialCapitalInBucket});
+  if(initialCapitalInBucket>0)events.push({date:new Date(initialContributionTime),label:'Capital initial',detail:'Mise de départ',amount:initialCapitalInBucket});
   bucketDeposits.forEach(item=>events.push({date:item.date,label:'Dépôt ajouté',detail:'Versement complémentaire',amount:Number(item.raw.amount)||0}));
   bucketWithdrawals.forEach(item=>events.push({date:item.date,label:'Retrait effectué',detail:'Retrait de bankroll',amount:-(Number(item.raw.amount)||0)}));
   bucketPlaced.filter(item=>item.raw.result==='pending').forEach(item=>events.push({date:item.placed,label:'Ticket engagé · '+(item.raw.ticket||'Paris'),detail:'En attente',amount:null,value:'Mise : '+money(item.raw.stake)}));
