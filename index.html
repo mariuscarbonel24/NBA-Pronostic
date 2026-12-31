@@ -44,6 +44,8 @@ const schedule=[
 ];
 const initial={date:'31/12/2026',matches:schedule.map((m,i)=>({id:i+1,name:m.name,time:m.time,a:null,b:null,winner:'À analyser',notes:m.note,status:'À confirmer'})),tickets:[{name:'SAFE',target:'≈ 4,00',legs:[]},{name:'MI-FUN',target:'8 à 10',legs:[]},{name:'FUN',target:'≈ 20,00',legs:[]}],archives:[]};
 let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')||initial}catch(e){state=initial}
+// Ticket test préparé depuis ChatGPT : on l’ajoute uniquement si le ticket SAFE est encore vide.
+if(state.tickets&&state.tickets[0]&&(!state.tickets[0].legs||state.tickets[0].legs.length===0)){state.tickets[0].legs=[{name:'Spurs – Hornets : moins de 206,5 points (total match)',odds:''},{name:'Magic – Pacers : moins de 217,5 points (total match)',odds:''}];try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
 function render(){ $('dateLabel').textContent='Programme du 31 décembre 2026 · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;
