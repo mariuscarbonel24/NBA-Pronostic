@@ -94,10 +94,10 @@ $('betHistory').innerHTML=bank.bets.length?`<div class="card"><h2>📒 Suivi des
 $('analysisSyncInfo').textContent=state.analysisSyncMessage||(state.gameAnalysis&&state.gameAnalysis.updatedAt?'Projections du '+state.gameAnalysis.date+' · '+state.gameAnalysis.version:'Projections non chargées — utilise le bouton pour réessayer.');
 const parseGameTime=value=>{
  const raw=String(value||'').toLowerCase();
- const match=raw.match(/(\\d{1,2}):(\\d{2})/);
+ const match=raw.match(/(\d{1,2}):(\d{2})/);
  if(!match)return 9999;
  let minutes=Number(match[1])*60+Number(match[2]);
- if(/1\\s*janv|lendemain|jour suivant/.test(raw))minutes+=1440;
+ if(/1\s*janv|lendemain|jour suivant/.test(raw))minutes+=1440;
  return minutes;
 };
 const orderedMatches=state.matches.map((m,index)=>({m,index})).sort((x,y)=>parseGameTime(x.m.time)-parseGameTime(y.m.time));
