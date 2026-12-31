@@ -5,11 +5,146 @@
 <title>NBA Dashboard</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--panel:#ffffff;--muted:#626b76;--line:#dfe3e8;--accent:#ff7900;--blue:#ffad42;--gold:#9a6500;--red:#c62828}*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#171717;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}header{padding:24px 16px 14px;max-width:980px;margin:auto}h1{font-size:26px;margin:0 0 5px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{color:var(--muted);margin:6px 0}.muted{color:var(--muted);font-size:12px}main{max-width:980px;margin:auto;padding:0 12px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 12px;position:sticky;top:0;background:#f5f6f8;z-index:5}.tabs button,.btn{border:1px solid var(--line);background:#ffffff;color:#171717;padding:11px 13px;border-radius:12px;cursor:pointer;white-space:nowrap;font-weight:600}.tabs button.active,.btn.primary{background:var(--accent);color:#171717;border-color:var(--accent)}button:active{transform:scale(.98)}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.card{background:#ffffff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 11px;box-shadow:0 2px 8px rgba(20,30,40,.04)}.stat{font-size:23px;font-weight:800}.good{color:#16803c}.warn{color:#9a6500}.bad{color:var(--red)}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#eef0f3;color:#303640;font-size:11px;margin:2px 3px 2px 0}.match{display:flex;justify-content:space-between;gap:10px;align-items:center}.score{font-size:21px;font-weight:800;color:var(--accent);white-space:nowrap}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{width:100%;background:#ffffff;color:#171717;border:1px solid var(--line);padding:11px;border-radius:10px;margin:5px 0 10px;font:inherit}.field:focus{outline:2px solid var(--blue)}label{font-size:12px;color:var(--muted)}.hidden{display:none!important}.ticket{border-left:4px solid var(--accent)}.ticket.mid{border-left-color:var(--gold)}.ticket.fun{border-left-color:#a66bd6}.pickrow{display:grid;grid-template-columns:1fr 85px 36px;gap:6px;align-items:center;margin:6px 0}.pickrow input{margin:0;min-width:0}.pickrow button{padding:9px}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}footer{color:var(--muted);font-size:11px;padding:20px 2px;line-height:1.5}textarea{resize:vertical}.notice{border:1px solid #f0c98e;background:#fff5e8;border-radius:12px;padding:11px;color:#70420b;font-size:12px;margin:10px 0}.empty{padding:16px;text-align:center;color:var(--muted)}.ticket-decision{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.take-panel{border:1px solid #f0c98e;background:#fffaf3;border-radius:12px;padding:12px;margin-top:10px}.take-panel .field{margin-bottom:8px}.decision-state{margin-top:10px;border-radius:10px;padding:10px;background:#eef7f0;color:#23613a;font-weight:650}.decision-state.pass{background:#f1f2f4;color:#59616b}.threshold-tag{background:#fff1df;color:#8a4700}
- .market-entry{margin:8px 0 12px}.market-label{font-size:13px;font-weight:750;color:#a64d00;background:#fff3e7;border:1px solid #ffd6ad;border-radius:10px;padding:9px 11px;margin-bottom:6px} .analysis-toolbar{margin:8px 0 12px;align-items:center}.game-card{padding:15px}.analysis-projection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.analysis-projection>div{background:#fff3e7;border:1px solid #ffd6ad;border-radius:12px;padding:10px;min-width:0}.analysis-projection small{display:block;color:#80501f;font-size:11px}.analysis-projection strong{display:block;color:#b45400;font-size:19px;margin-top:3px}.analysis-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.analysis-team{background:#f8f9fb;border:1px solid #e8ebef;border-radius:12px;padding:10px;min-width:0}.analysis-team>b{display:block;font-size:13px;margin-bottom:5px}.team-side-label{display:inline-block;background:#e8f4ec;color:#23613a;border-radius:7px;padding:3px 7px;font-size:9px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}.team-side-label.away{background:#edf1fb;color:#34558d}.game-time{font-size:12px;font-weight:800;color:#b45400;margin-bottom:4px}.versus{color:#8b929b;font-weight:500;padding:0 3px}.player-stat{display:flex;justify-content:space-between;gap:7px;padding:8px 0;border-top:1px solid #e7eaee}.player-stat strong{font-size:12px}.player-stat small{display:block;color:#6b7480;font-size:10px;margin-top:3px}.player-numbers{text-align:right;white-space:nowrap;font-size:10px;color:#58616b;line-height:1.55}.player-numbers b{font-size:13px;color:#181818}.injury-note{margin-top:8px;padding:10px;border-radius:10px;background:#fff7ed;border:1px solid #f5dfc5;color:#754515;font-size:12px;line-height:1.45}@media(max-width:420px){.analysis-projection strong{font-size:16px}.analysis-teams{grid-template-columns:1fr}.player-numbers{font-size:11px}} .refresh-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #dfe3e8;border-radius:14px;background:#fff}.refresh-bar #lastRefreshLabel{font-size:13px;color:#303640}.refresh-bar .btn{flex-shrink:0}@media(max-width:420px){.refresh-bar{align-items:flex-start}.refresh-bar .btn{width:100%}}</style></head>
+ .market-entry{margin:8px 0 12px}.market-label{font-size:13px;font-weight:750;color:#a64d00;background:#fff3e7;border:1px solid #ffd6ad;border-radius:10px;padding:9px 11px;margin-bottom:6px} .analysis-toolbar{margin:8px 0 12px;align-items:center}.game-card{padding:15px}.analysis-projection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.analysis-projection>div{background:#fff3e7;border:1px solid #ffd6ad;border-radius:12px;padding:10px;min-width:0}.analysis-projection small{display:block;color:#80501f;font-size:11px}.analysis-projection strong{display:block;color:#b45400;font-size:19px;margin-top:3px}.analysis-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.analysis-team{background:#f8f9fb;border:1px solid #e8ebef;border-radius:12px;padding:10px;min-width:0}.analysis-team>b{display:block;font-size:13px;margin-bottom:5px}.team-side-label{display:inline-block;background:#e8f4ec;color:#23613a;border-radius:7px;padding:3px 7px;font-size:9px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}.team-side-label.away{background:#edf1fb;color:#34558d}.game-time{font-size:12px;font-weight:800;color:#b45400;margin-bottom:4px}.versus{color:#8b929b;font-weight:500;padding:0 3px}.player-stat{display:flex;justify-content:space-between;gap:7px;padding:8px 0;border-top:1px solid #e7eaee}.player-stat strong{font-size:12px}.player-stat small{display:block;color:#6b7480;font-size:10px;margin-top:3px}.player-numbers{text-align:right;white-space:nowrap;font-size:10px;color:#58616b;line-height:1.55}.player-numbers b{font-size:13px;color:#181818}.injury-note{margin-top:8px;padding:10px;border-radius:10px;background:#fff7ed;border:1px solid #f5dfc5;color:#754515;font-size:12px;line-height:1.45}@media(max-width:420px){.analysis-projection strong{font-size:16px}.analysis-teams{grid-template-columns:1fr}.player-numbers{font-size:11px}} .refresh-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #dfe3e8;border-radius:14px;background:#fff}.refresh-bar #lastRefreshLabel{font-size:13px;color:#303640}.refresh-bar .btn{flex-shrink:0}@media(max-width:420px){.refresh-bar{align-items:flex-start}.refresh-bar .btn{width:100%}}</style><style>
+/* NBA COURTSIDE · interface refresh */
+:root{
+ --bg:#f3f5f8;--panel:#fff;--muted:#687386;--line:#e4e9f0;
+ --accent:#f07819;--blue:#ffb15c;--gold:#a96b12;--red:#c43d45;
+ --ink:#172235;--soft:#f7f9fc;--shadow:0 8px 26px rgba(29,43,64,.065);
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+ background:radial-gradient(ellipse at 12% 0%,rgba(255,174,94,.10),transparent 34%),var(--bg);
+ color:var(--ink);font-size:14px;line-height:1.45;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+header{padding:27px 16px 17px}
+header h1{font-size:clamp(24px,5vw,31px);font-weight:900;letter-spacing:-.045em;line-height:1.1;margin:0 0 7px}
+header>p:first-of-type{font-size:13px;font-weight:600;letter-spacing:.015em;color:#697487;margin:0 0 4px}
+header .muted{font-size:11px}
+main{padding:0 12px calc(42px + env(safe-area-inset-bottom))}
+.refresh-bar{
+ margin-top:14px;padding:12px 13px;border:1px solid rgba(222,229,238,.95);
+ border-radius:17px;background:rgba(255,255,255,.88);box-shadow:0 5px 18px rgba(29,43,64,.045);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+#lastRefreshLabel{font-size:12px!important;font-weight:750!important;color:#344054!important}
+.tabs{
+ display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+ padding:7px;margin:0 -3px 16px;position:sticky;top:0;z-index:20;
+ border:1px solid rgba(222,229,238,.9);border-radius:17px;
+ background:rgba(246,248,251,.9);box-shadow:0 7px 22px rgba(29,43,64,.055);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+ flex:0 0 auto;scroll-snap-align:start;min-height:42px;padding:10px 14px;
+ border:1px solid transparent;border-radius:12px;background:transparent;
+ color:#627086;font-size:12px;font-weight:750;letter-spacing:.005em;
+ transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.tabs button.active{
+ background:linear-gradient(135deg,#f58220,#e96a10);color:#fff;border-color:transparent;
+ box-shadow:0 5px 13px rgba(232,108,18,.24)
+}
+.tabs button:focus-visible,.btn:focus-visible{outline:3px solid rgba(240,120,25,.32);outline-offset:2px}
+button,.btn{-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.975)}
+.btn{
+ min-height:42px;padding:10px 14px;border:1px solid #e1e6ed;border-radius:12px;
+ background:#fff;color:#344054;font-size:12px;font-weight:750;
+ box-shadow:0 2px 5px rgba(29,43,64,.035);
+ transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;
+}
+.btn.primary{
+ background:linear-gradient(135deg,#f58220,#e96a10);border-color:#ed7418;color:#fff;
+ box-shadow:0 5px 13px rgba(232,108,18,.19)
+}
+.btn:disabled{box-shadow:none}
+.card{
+ padding:16px;margin:0 0 12px;border:1px solid rgba(226,232,240,.98);
+ border-radius:19px;background:rgba(255,255,255,.96);box-shadow:var(--shadow)
+}
+h2{font-size:18px;font-weight:850;letter-spacing:-.025em;margin:0 0 10px;color:#1c293c}
+h3{font-size:15px;font-weight:800;letter-spacing:-.015em}
+p{line-height:1.5}
+.muted{color:var(--muted)}
+.stat{font-size:clamp(22px,5vw,28px);font-weight:850;letter-spacing:-.045em;color:#1c293c;font-variant-numeric:tabular-nums}
+.good{color:#16834b}.bad{color:#c43d45}.warn{color:#a96b12}
+.grid{gap:10px}
+.grid>.card{min-width:0}
+#today>.grid>.card{min-height:88px;padding:13px 14px}
+#today>.grid>.card .muted{font-size:11px;font-weight:650}
+.notice{
+ border:1px solid #f3d7b6;background:#fff8ef;color:#86501e;border-radius:14px;
+ padding:12px 13px;font-size:12px;line-height:1.5;margin:10px 0 12px
+}
+.field{
+ min-height:43px;background:#fbfcfe;color:var(--ink);border:1px solid #dfe5ed;
+ padding:11px 12px;border-radius:12px;margin:5px 0 10px;font:inherit;font-size:14px;
+ transition:border-color .15s ease,box-shadow .15s ease,background .15s ease
+}
+.field:focus{outline:none;border-color:#f3a15e;background:#fff;box-shadow:0 0 0 3px rgba(240,120,25,.13)}
+label{font-size:11px;font-weight:750;letter-spacing:.015em;color:#778296}
+.row{gap:9px}
+.actions{gap:9px}
+.ticket{border-left:4px solid #f07819}
+.ticket.mid{border-left-color:#b98223}.ticket.fun{border-left-color:#9162c5}
+.tag{background:#f0f3f7;color:#526074;font-weight:650}
+.empty{padding:24px 16px;border:1px dashed #d9e0e9;border-radius:15px;background:#fafbfd}
+.take-panel{border:1px solid #f2d5b5;background:#fff9f2;border-radius:14px}
+.decision-state{border-radius:12px}
+.market-label{background:#fff5e9;border-color:#f7dfc8;color:#995018;border-radius:12px}
+.analysis-toolbar{display:flex;align-items:center}
+.game-card{padding:15px}
+.game-card .match{align-items:flex-start}
+.game-card .match>div{min-width:0}
+.analysis-projection>div{
+ background:linear-gradient(145deg,#fff8f0,#fff);border:1px solid #f5dfc9;border-radius:13px;padding:10px
+}
+.analysis-projection strong{font-size:clamp(16px,4vw,19px);font-weight:850;letter-spacing:-.035em}
+.analysis-team{background:#f8fafd;border:1px solid #e8edf3;border-radius:14px;padding:11px}
+.team-side-label{border-radius:7px;font-size:9px;letter-spacing:.06em}
+.player-stat{border-top:1px solid #e9edf3}
+.injury-note{background:#fff8f0;border-color:#f4dfc9;border-radius:13px;color:#79502c}
+.refresh-bar .btn{flex-shrink:0}
+#bankrollPanel>.grid{gap:9px}
+#bankrollPanel>.grid>div{min-width:0}
+#bankrollPanel>.card{border-radius:15px;box-shadow:none}
+#chartPlot>div{box-shadow:0 5px 17px rgba(29,43,64,.045)}
+footer{padding:24px 3px 16px;color:#8490a0;font-size:10px;line-height:1.6}
+section:not(.hidden){animation:sectionEnter .22s cubic-bezier(.2,.7,.25,1) both}
+@keyframes sectionEnter{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){
+ .btn:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(29,43,64,.09)}
+ .tabs button:not(.active):hover{background:#fff;color:#25344a}
+}
+@media(max-width:520px){
+ header{padding:22px 14px 14px}
+ main{padding-left:10px;padding-right:10px}
+ .tabs{margin-left:-1px;margin-right:-1px;gap:4px}
+ .tabs button{padding:10px 12px;font-size:11px}
+ .card{padding:14px;border-radius:17px}
+ #today>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #today>.grid>.card{padding:11px 9px;min-height:80px}
+ #today>.grid>.card .stat{font-size:22px}
+ .refresh-bar{align-items:center;gap:9px;padding:10px}
+ .refresh-bar .btn{padding:9px 10px;min-height:40px;font-size:11px}
+ .analysis-projection{gap:6px}
+ .analysis-projection>div{padding:9px 8px}
+ .analysis-projection small{font-size:10px}
+ .analysis-teams{gap:7px}
+ .actions .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style></head>
 <body>
 <header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v9</div></div><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></header>
 <main>
-<nav class="tabs" aria-label="Navigation"><button class="active" data-tab="today">Matchs</button><button data-tab="tickets">🎟️ Tickets</button><button data-tab="bankroll">💶 Bankroll</button><button data-tab="history">Historique</button><button data-tab="chart">📈 Évolution</button><button data-tab="manage">Gérer</button></nav>
+<nav class="tabs" role="tablist" aria-label="Navigation principale"><button class="active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today">🏀 Matchs</button><button id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets">🎟️ Tickets</button><button id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll">💶 Bankroll</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="history" data-tab="history">📚 Historique</button><button id="tab-chart" role="tab" aria-selected="false" aria-controls="chart" data-tab="chart">📈 Évolution</button><button id="tab-manage" role="tab" aria-selected="false" aria-controls="manage" data-tab="manage">⚙️ Gérer</button></nav>
 <section id="today">
 <div class="grid"><div class="card"><div class="muted">Matchs du programme</div><div class="stat" id="matchCount">9</div></div><div class="card"><div class="muted">Tickets du jour</div><div class="stat">3</div></div><div class="card"><div class="muted">Journées archivées</div><div class="stat" id="archiveCount">0</div></div></div>
 <div class="notice" id="analysisNotice">Projections et statistiques à actualiser. Vérifie les compositions officielles avant le coup d’envoi.</div>
@@ -141,8 +276,52 @@ function money(n){return Number(n||0).toFixed(2).replace('.',',')+' €'}
 function recordSnapshot(label){if(!Array.isArray(state.bankroll.snapshots))state.bankroll.snapshots=[];const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==="pending").reduce((sum,b)=>sum+Number(b.stake||0),0);state.bankroll.snapshots.push({date:new Date().toISOString(),balance:Number(((Number(state.bankroll.balance)||0)+pendingValue).toFixed(2)),label:label||"Mise à jour"});}
 function renderPortfolioChart(){const snapshots=(state.bankroll.snapshots||[]).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));const balance=Number(state.bankroll.balance)||0;const depositsTotal=(state.bankroll.deposits||[]).reduce((sum,d)=>sum+Number(d.amount||0),0);const contributed=Number(state.bankroll.initial||0)+depositsTotal;const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==='pending').reduce((sum,b)=>sum+Number(b.stake||0),0);const change=balance+pendingValue-contributed;const pct=contributed>0?change/contributed*100:0;$('chartSummary').innerHTML=`<div class="card"><div class="muted">Capital de départ</div><div class="stat">${money(state.bankroll.initial)}</div></div><div class="card"><div class="muted">Dépôts complémentaires</div><div class="stat">${money(depositsTotal)}</div></div><div class="card"><div class="muted">Total versé</div><div class="stat">${money(contributed)}</div></div><div class="card"><div class="muted">Portefeuille actuel</div><div class="stat">${money(balance)}</div></div><div class="card"><div class="muted">Performance nette hors dépôts</div><div class="stat ${change>=0?'good':'bad'}">${change>=0?'+':''}${money(change)} (${pct>=0?'+':''}${pct.toFixed(1).replace('.',',')} %)</div></div>`;if(!snapshots.length){$('chartPlot').innerHTML='<div class="empty">Aucune donnée à afficher.</div>';return;}const values=snapshots.map(p=>Number(p.balance)||0);const min=Math.min(...values,Number(state.bankroll.initial)||100);const max=Math.max(...values,Number(state.bankroll.initial)||100);const pad=Math.max((max-min)*.22,2);const lo=min-pad,hi=max+pad;const W=720,H=290,L=58,R=20,T=24,B=44;const x=i=>L+(snapshots.length===1?(W-L-R)/2:i*(W-L-R)/(snapshots.length-1));const y=v=>T+(hi-v)*(H-T-B)/(hi-lo);const pts=snapshots.map((p,i)=>`${x(i).toFixed(1)},${y(Number(p.balance)||0).toFixed(1)}`).join(' ');const area=`${L},${H-B} ${pts} ${x(snapshots.length-1).toFixed(1)},${H-B}`;const ticks=[lo,(lo+hi)/2,hi];const ygrid=ticks.map(v=>`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e8ebef" stroke-dasharray="4 5"/><text x="${L-9}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#77808b">${Math.round(v)}€</text>`).join('');const circles=snapshots.map((p,i)=>`<circle cx="${x(i)}" cy="${y(Number(p.balance)||0)}" r="${i===snapshots.length-1?6:3.5}" fill="#ff7900" stroke="#fff" stroke-width="2"><title>${new Date(p.date).toLocaleString('fr-FR')} · ${money(p.balance)} · ${esc(p.label||'')}</title></circle>`).join('');const first=new Date(snapshots[0].date).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});const last=new Date(snapshots[snapshots.length-1].date).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});$('chartPlot').innerHTML=`<div style="width:100%;overflow:hidden;border:1px solid #edf0f3;border-radius:16px;background:linear-gradient(180deg,#fff,#fffaf5);padding:8px 4px"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique de l'évolution de la bankroll" style="width:100%;height:auto;display:block"><defs><linearGradient id="portfolioFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff7900" stop-opacity=".25"/><stop offset="100%" stop-color="#ff7900" stop-opacity="0"/></linearGradient></defs>${ygrid}<polygon points="${area}" fill="url(#portfolioFill)"/><polyline points="${pts}" fill="none" stroke="#ff7900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${circles}<text x="${L}" y="${H-12}" font-size="11" fill="#77808b">${first}</text><text x="${W-R}" y="${H-12}" text-anchor="end" font-size="11" fill="#77808b">${last}</text></svg></div><p class="muted">${snapshots.length} point(s) de suivi · Dernier solde : <b>${money(balance)}</b></p>`;}
 const stakeRates=[.03,.015,.005];
-function openTab(tab){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['today','tickets','bankroll','history','chart','manage'].forEach(id=>$(id).classList.toggle('hidden',id!==tab))}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openTab(b.dataset.tab)});
+const tabOrder=['today','tickets','bankroll','history','chart','manage'];
+function openTab(tab,options={}){
+ if(!tabOrder.includes(tab))return;
+ document.querySelectorAll('.tabs button[data-tab]').forEach(b=>{
+  const selected=b.dataset.tab===tab;
+  b.classList.toggle('active',selected);
+  b.setAttribute('aria-selected',selected?'true':'false');
+  b.tabIndex=selected?0:-1;
+ });
+ tabOrder.forEach(id=>{
+  const panel=$(id);
+  if(panel){panel.classList.toggle('hidden',id!==tab);panel.setAttribute('aria-hidden',id===tab?'false':'true');}
+ });
+ const activeButton=document.querySelector('.tabs button[data-tab="'+tab+'"]');
+ if(activeButton)activeButton.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+ if(options.scroll!==false)window.scrollTo({top:0,behavior:'smooth'});
+}
+const tabsNav=document.querySelector('.tabs');
+tabsNav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openTab(b.dataset.tab)});
+tabsNav.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ const current=tabOrder.indexOf(document.querySelector('.tabs button.active')?.dataset.tab);
+ const direction=e.key==='ArrowRight'?1:-1;
+ const next=Math.min(tabOrder.length-1,Math.max(0,current+direction));
+ const button=document.querySelector('.tabs button[data-tab="'+tabOrder[next]+'"]');
+ if(button){e.preventDefault();openTab(tabOrder[next]);button.focus();}
+});
+let swipeStart=null;
+const swipeZone=document.querySelector('main');
+swipeZone.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){swipeStart=null;return;}
+ const target=e.target;
+ if(target.closest('input,textarea,select,button,a,[contenteditable="true"],.tabs,[data-no-swipe]')){swipeStart=null;return;}
+ const touch=e.touches[0];
+ swipeStart={x:touch.clientX,y:touch.clientY};
+},{passive:true});
+swipeZone.addEventListener('touchend',e=>{
+ if(!swipeStart||!e.changedTouches.length)return;
+ const touch=e.changedTouches[0],dx=touch.clientX-swipeStart.x,dy=touch.clientY-swipeStart.y;
+ swipeStart=null;
+ if(Math.abs(dx)<58||Math.abs(dx)<Math.abs(dy)*1.3)return;
+ const active=tabOrder.findIndex(id=>!$(id).classList.contains('hidden'));
+ const next=Math.min(tabOrder.length-1,Math.max(0,active+(dx<0?1:-1)));
+ if(next!==active)openTab(tabOrder[next]);
+},{passive:true});
+swipeZone.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
 $('matches').addEventListener('click',e=>{const b=e.target.closest('[data-edit-match]');if(!b)return;$('matchSelect').value=b.dataset.editMatch;loadMatch();openTab('manage')});
 function loadMatch(){const m=state.matches[Number($('matchSelect').value)];if(!m)return;$('homePts').value=m.a??'';$('awayPts').value=m.b??'';$('matchNotes').value=m.notes||'';$('matchStatus').value=m.status||'À confirmer'}
 $('matchSelect').addEventListener('change',loadMatch);
