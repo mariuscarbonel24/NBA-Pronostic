@@ -886,7 +886,7 @@ function settleSwipe(commit){
   neighbor.style.transform='translate3d('+(direction===1?width:-width)+'px,0,0)';
   swipeZone.style.height=stateAtRelease.currentHeight+'px';
  }
- swipeCleanupTimer=setTimeout(()=>finishSwipe(commit),300);
+ swipeCleanupTimer=setTimeout(()=>finishSwipe(commit),210);
 }
 swipeZone.addEventListener('touchstart',e=>{
  if(e.touches.length!==1||swipeState)return;
@@ -1057,6 +1057,7 @@ function queueChartPointer(clientX){
   if(chartPointerActive&&latestChartPointerX!==null)selectChartBucketFromPointer(latestChartPointerX);
  });
 }
+window.addEventListener('resize',()=>{if(chartPointerCache)chartPointerCache.rect=null;},{passive:true});
 $('chartPlot').addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'&&e.buttons!==1)return;
  if(chartPointerCache&&chartPointerCache.svg)chartPointerCache.rect=chartPointerCache.svg.getBoundingClientRect();
