@@ -90,7 +90,9 @@ async function syncDailyTickets(){
   const response=await fetch('https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/main/daily-tickets.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)return;
   const remote=await response.json();
-  if(remote.date&&state.ticketsDate!==remote.date&&Array.isArray(remote.tickets)&&remote.tickets.length===3){
+  const hasLoggedTicketToday=state.bankroll.bets.some(b=>new Date(b.date).toLocaleDateString('fr-CA')===remote.date);
+  const versionChanged=state.ticketsVersion!==(remote.version||'');
+  if(remote.date&&(state.ticketsDate!==remote.date||versionChanged)&&!hasLoggedTicketToday&&Array.isArray(remote.tickets)&&remote.tickets.length===3){
    state.tickets=remote.tickets;
    state.ticketsDate=remote.date;
    state.ticketsVersion=remote.version||'';
