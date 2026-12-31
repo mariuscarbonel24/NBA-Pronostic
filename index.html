@@ -547,7 +547,7 @@ function renderPortfolioChart(){
  const totalWithdrawals=withdrawals.reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0);
  const earliestBankSnapshot=(bank.snapshots||[]).map(item=>item&&item.date?new Date(item.date):null).filter(date=>date&&Number.isFinite(date.getTime())).sort((a,b)=>a-b)[0];
   const initialContributionDate=bank.initialAt?new Date(bank.initialAt):(earliestBankSnapshot||new Date());
- const initialContributionTime=Number.isFinite(initialContributionDate.getTime())?initialContributionDate.getTime():new Date(2026,11,31,15,0,0,0).getTime();
+ const initialContributionTime=Number.isFinite(initialContributionDate.getTime())?initialContributionDate.getTime():(earliestBankSnapshot||new Date()).getTime();
  const netCapitalAt=time=>{const initial=time>=initialContributionTime?(Number(bank.initial)||0):0;const added=deposits.filter(item=>item.date.getTime()<=time).reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0);const removed=withdrawals.filter(item=>item.date.getTime()<=time).reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0);return Number((initial+added-removed).toFixed(2));};
  const wins=settled.filter(item=>item.raw.result==='won').length;
  const losses=settled.filter(item=>item.raw.result==='lost').length;
