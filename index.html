@@ -421,12 +421,42 @@ body.app-shell section:not(.hidden){animation:none!important}
 }
 @media(prefers-reduced-motion:reduce){body.app-shell *,body.app-shell *::before,body.app-shell *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<style id="courtside-finance-typography">
+/* Trade Republic / Revolut inspired financial number hierarchy */
+body.app-shell .stat,
+body.app-shell .chart-kpi .stat,
+body.app-shell .chart-current strong,
+body.app-shell .chart-detail-item b,
+body.app-shell .chart-activity-row b,
+body.app-shell .score,
+body.app-shell .live-score-team b,
+body.app-shell .player-numbers b,
+body.app-shell #betTradeHistory .match b,
+body.app-shell #betHistory .match b{
+ font-weight:900!important;
+ font-variant-numeric:tabular-nums lining-nums;
+ letter-spacing:-.045em;
+ font-feature-settings:"tnum" 1,"lnum" 1;
+}
+body.app-shell .stat{font-size:clamp(25px,6.5vw,33px);line-height:1.04}
+body.app-shell #bankrollPanel>.grid>div .stat{font-size:clamp(27px,7vw,35px)}
+body.app-shell .chart-kpi .stat{font-size:clamp(20px,4.8vw,25px);line-height:1.08}
+body.app-shell .chart-current strong{font-size:clamp(25px,6.2vw,30px);line-height:1.02}
+body.app-shell .chart-detail-item b{font-size:16px;line-height:1.15}
+body.app-shell .chart-activity-row b{font-size:14px}
+body.app-shell .score{font-size:clamp(22px,5.4vw,27px)}
+body.app-shell .live-score-team b{font-size:19px}
+body.app-shell .player-numbers b{font-size:15px}
+body.app-shell .chart-detail-item{padding:11px 12px}
+body.app-shell .chart-kpi{padding:12px}
+body.app-shell .app-brand-mark{box-shadow:none}
+</style>
 </head>
 <body class="app-shell">
 <header class="app-header">
  <div class="app-brand-row">
   <div class="app-brand-lockup">
-   <div class="app-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="13"/><path d="M3.5 13h25M3.5 19h25M16 3v26M9 5.5c5 5 5 16 0 21M23 5.5c-5 5-5 16 0 21"/></svg></div>
+   <div class="app-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 8.5A12 12 0 1 0 25 23.5"/><path d="M9 19l5-5 4 2 6-7"/><path d="M19.5 9.5H24v4.5"/></svg></div>
    <div class="app-brand-copy"><strong>COURTSIDE</strong><span id="dateLabel"></span></div>
   </div>
   <div class="app-header-actions">
@@ -551,7 +581,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v32 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v33 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);const potentialNet=pending.reduce((s,b)=>s+Number(b.stake||0)*(Number(b.odds||0)-1),0);const potentialReturns=pending.reduce((s,b)=>s+Number(b.stake||0)*Number(b.odds||0),0);const projectedBalance=Number((balance+potentialReturns).toFixed(2));
