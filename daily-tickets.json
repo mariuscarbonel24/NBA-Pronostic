@@ -1,9 +1,9 @@
 {
   "date": "2026-12-31",
-  "version": "2026-12-31-v8",
-  "updatedAt": "2026-12-31T16:16:00+01:00",
+  "version": "2026-12-31-v9",
+  "updatedAt": "2026-12-31T16:44:01.975Z",
   "bookmaker": "Winamax France",
-  "oddsStatus": "SAFE : cote de référence 1,74 à vérifier dans Winamax. MI-FUN et FUN : cotes indicatives estimées ; les cotes réelles combinées doivent être vérifiées et saisies par l'utilisateur dans Winamax.",
+  "oddsStatus": "SAFE : cote de référence à vérifier dans Winamax. MI-FUN et FUN : lignes et cotes indicatives ; seules les sélections réellement disponibles dans Winamax doivent être retenues, puis saisir la cote combinée réelle.",
   "tickets": [
     {
       "name": "SAFE",
@@ -49,8 +49,8 @@
     },
     {
       "name": "FUN",
-      "minOdds": 6,
-      "target": "Combiné 4 matchs : Atlanta HT/FT + Booker 28,5+ points + Wembanyama 11,5+ rebonds + Randle 6,5+ rebonds · cote indicative ~8,68 (minimum exigé 6,00)",
+      "minOdds": 5,
+      "target": "Combiné 4 matchs : Atlanta HT/FT + Booker 28,5+ points + Wembanyama 11,5+ rebonds + Randle 6,5+ rebonds · cote indicative ~8,68 (minimum exigé 5,00)",
       "legs": [
         {
           "name": "Milwaukee Bucks – Atlanta Hawks",
