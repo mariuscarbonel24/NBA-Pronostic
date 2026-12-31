@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "NBA Courtside",
+  "short_name": "Courtside",
+  "description": "Analyses NBA, tickets et suivi de bankroll.",
+  "lang": "fr-FR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0a1017",
+  "theme_color": "#0a1017",
+  "icons": [
+    {
+      "src": "/court-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
