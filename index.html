@@ -678,7 +678,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v48 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v49 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -1316,17 +1316,20 @@ $('chartPlot').addEventListener('pointermove',e=>{
  if(e.pointerType==='mouse'&&e.buttons!==1)return;
  queueChartPointer(e.clientX);
 });
-const stopChartPointer=e=>{
+const stopChartPointer=()=>{
  if(!chartPointerActive)return;
  if(chartPointerFrame){cancelAnimationFrame(chartPointerFrame);chartPointerFrame=0;}
- if(e&&Number.isFinite(e.clientX))selectChartBucketFromPointer(e.clientX);
- else if(latestChartPointerX!==null)selectChartBucketFromPointer(latestChartPointerX);
  chartPointerActive=false;
  latestChartPointerX=null;
+ lastChartPointerBucket='';
+ // Au relâchement, revenir au bucket le plus récent et actualiser les KPIs.
+ selectedChartBucket='';
+ renderPortfolioChart();
 };
 $('chartPlot').addEventListener('pointerup',stopChartPointer);
 $('chartPlot').addEventListener('pointercancel',stopChartPointer);
-$('chartPlot').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&chartPointerActive)stopChartPointer(e);});
+$('chartPlot').addEventListener('lostpointercapture',stopChartPointer);
+$('chartPlot').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&chartPointerActive)stopChartPointer();});
 $('chartPlot').addEventListener('keydown',e=>{
  if(e.key!=='Enter'&&e.key!==' ')return;
  const point=e.target.closest('[data-chart-point]');
