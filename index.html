@@ -279,6 +279,46 @@ body.dark-mode .chart-touch-dot{fill:#23b9b3;stroke:#e6ffff}
 body.dark-mode .chart-touch-halo{fill:#23b9b3;fill-opacity:.20}
 body.dark-mode footer{color:#7f90a6}
 body.dark-mode .good{color:#4bd18a}body.dark-mode .bad{color:#ff737b}body.dark-mode .warn{color:#edbd68}
+
+/* Tableau de scores en direct */
+.live-score-panel{padding:15px;margin-top:12px}
+.live-score-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.live-score-heading h2{margin:0 0 2px;font-size:17px}
+.live-score-heading p{margin:0;font-size:11px}
+.live-score-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.live-score-actions .btn{min-width:40px;padding:8px 11px;font-size:17px}
+.live-score-status{font-size:10px;font-weight:750;color:#718096;white-space:nowrap}
+.live-score-status.ok{color:#16834b}
+.live-score-status.error{color:#bd6a2a}
+.live-score-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.live-score-game{min-width:0;padding:11px 12px;border:1px solid #e6ebf2;border-radius:14px;background:#fbfcfe}
+.live-score-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:#7a8799;font-size:10px;font-weight:750}
+.live-score-state{white-space:nowrap}
+.live-score-state.live{color:#d84d56}
+.live-score-state.live:before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#df515b;box-shadow:0 0 0 3px rgba(223,81,91,.12);vertical-align:1px;animation:livePulse 1.4s ease-in-out infinite}
+.live-score-state.final{color:#16834b}
+.live-score-team{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:4px 0;color:#344054;font-size:12px}
+.live-score-team+ .live-score-team{border-top:1px solid #edf0f4}
+.live-score-team-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.live-score-team b{font-size:18px;font-weight:850;font-variant-numeric:tabular-nums;color:#1c293c}
+.live-score-team b.leader{color:#087f86}
+.live-score-empty{grid-column:1/-1;padding:13px;border:1px dashed #dfe5ec;border-radius:12px;color:#7b8798;text-align:center;font-size:12px}
+.live-score-footnote{font-size:9px;color:#8792a2;margin:9px 2px 0}
+@keyframes livePulse{50%{opacity:.42;box-shadow:0 0 0 5px rgba(223,81,91,.05)}}
+body.dark-mode .live-score-game{background:#192431;border-color:#344355}
+body.dark-mode .live-score-team{color:#d9e3ef}
+body.dark-mode .live-score-team b{color:#edf3fa}
+body.dark-mode .live-score-team b.leader{color:#55ccc5}
+body.dark-mode .live-score-team+.live-score-team{border-color:#344355}
+body.dark-mode .live-score-empty{border-color:#344355;color:#9aa9bd}
+body.dark-mode .live-score-status.ok{color:#55d999}
+body.dark-mode .live-score-status.error{color:#f0b77d}
+@media(max-width:520px){
+ .live-score-list{grid-template-columns:1fr}
+ .live-score-game{padding:12px}
+ .live-score-team-name{font-size:13px}
+}
+
 .refresh-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .refresh-actions .btn{width:auto!important}
 @media(max-width:520px){
@@ -292,6 +332,14 @@ body.dark-mode .good{color:#4bd18a}body.dark-mode .bad{color:#ff737b}body.dark-m
 <nav class="tabs" role="tablist" aria-label="Navigation principale"><button class="active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today">🏀 Matchs</button><button id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets">🎟️ Tickets</button><button id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll">💶 Bankroll</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="history" data-tab="history">📚 Historique</button><button id="tab-chart" role="tab" aria-selected="false" aria-controls="chart" data-tab="chart">📈 Évolution</button><button id="tab-manage" role="tab" aria-selected="false" aria-controls="manage" data-tab="manage">⚙️ Gérer</button></nav>
 <div id="pageViewport" class="page-viewport"><section id="today">
 <div class="grid"><div class="card"><div class="muted">Matchs du programme</div><div class="stat" id="matchCount">9</div></div><div class="card"><div class="muted">Tickets du jour</div><div class="stat">3</div></div><div class="card"><div class="muted">Journées archivées</div><div class="stat" id="archiveCount">0</div></div></div>
+<div class="card live-score-panel" id="liveScoresPanel">
+ <div class="live-score-heading">
+  <div><h2>🏀 Scores NBA en direct</h2><p class="muted">Scores, quart-temps et temps restant.</p></div>
+  <div class="live-score-actions"><span class="live-score-status" id="liveScoreStatus">Chargement…</span><button class="btn" type="button" id="refreshLiveScoresButton" aria-label="Actualiser les scores">↻</button></div>
+ </div>
+ <div id="liveScoreList" class="live-score-list"><div class="live-score-empty">Récupération des scores NBA…</div></div>
+ <div class="live-score-footnote">Actualisation automatique toutes les 30 secondes · Source : ESPN.</div>
+</div>
 <div class="notice" id="analysisNotice">Projections et statistiques à actualiser. Vérifie les compositions officielles avant le coup d’envoi.</div>
 <div class="row analysis-toolbar"><button class="btn primary" id="refreshDailyAnalysis">↻ Actualiser projections</button><span class="muted small" id="analysisSyncInfo">Chargement des projections…</span></div>
 <div id="matches"></div>
@@ -919,7 +967,88 @@ $('chartPlot').addEventListener('keydown',e=>{
  selectedChartBucket=point.dataset.chartPoint;
  renderPortfolioChart();
 });
+
 render();loadMatch();
+
+/* Scoreboard ESPN : rafraîchi toutes les 30 s, uniquement quand la page est visible. */
+let liveScoreBusy=false;
+let liveScoreLastGoodAt=0;
+function localScoreDate(date){
+ const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
+ return ''+y+m+d;
+}
+function liveStatus(event){
+ const status=event.status||{};
+ const type=status.type||{};
+ const state=String(type.state||'').toLowerCase();
+ if(state==='in')return {kind:'live',label:type.shortDetail||((status.period?'Q'+status.period:'En direct')+(status.displayClock?' · '+status.displayClock:''))};
+ if(state==='post'||type.completed)return {kind:'final',label:'TERMINÉ'};
+ const start=event.date?new Date(event.date):null;
+ return {kind:'upcoming',label:start&&!Number.isNaN(start.getTime())?'À VENIR · '+start.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}):'À VENIR'};
+}
+function renderLiveScores(events){
+ const target=$('liveScoreList');
+ if(!target)return;
+ if(!events.length){
+  target.innerHTML='<div class="live-score-empty">Aucun match NBA trouvé sur la période consultée.</div>';
+  return;
+ }
+ const statusRank={live:0,upcoming:1,final:2};
+ events.sort((a,b)=>{
+  const sa=liveStatus(a),sb=liveStatus(b);
+  return statusRank[sa.kind]-statusRank[sb.kind]||new Date(a.date)-new Date(b.date);
+ });
+ target.innerHTML=events.map(event=>{
+  const competition=(event.competitions||[])[0]||{};
+  const competitors=competition.competitors||[];
+  const home=competitors.find(team=>team.homeAway==='home')||competitors[0]||{};
+  const away=competitors.find(team=>team.homeAway==='away')||competitors[1]||{};
+  const status=liveStatus(event);
+  const scoreValue=team=>team.score===undefined||team.score===null||team.score===''?'—':String(team.score);
+  const homeScore=scoreValue(home),awayScore=scoreValue(away);
+  const hasScores=homeScore!=='—'&&awayScore!=='—';
+  const homeLeading=hasScores&&Number(homeScore)>Number(awayScore);
+  const awayLeading=hasScores&&Number(awayScore)>Number(homeScore);
+  const teamName=team=>esc(team.team?.abbreviation||team.team?.shortDisplayName||team.team?.displayName||team.team?.name||'Équipe');
+  return '<article class="live-score-game">'+
+   '<div class="live-score-meta"><span class="live-score-state '+status.kind+'">'+(status.kind==='live'?'EN DIRECT':status.kind==='final'?'TERMINÉ':'PROGRAMMÉ')+'</span><span>'+esc(status.label)+'</span></div>'+
+   '<div class="live-score-team"><span class="live-score-team-name">'+teamName(away)+'</span><b class="'+(awayLeading?'leader':'')+'">'+esc(awayScore)+'</b></div>'+
+   '<div class="live-score-team"><span class="live-score-team-name">'+teamName(home)+'</span><b class="'+(homeLeading?'leader':'')+'">'+esc(homeScore)+'</b></div>'+
+  '</article>';
+ }).join('');
+}
+async function refreshLiveScores(){
+ if(liveScoreBusy||document.visibilityState==='hidden')return;
+ liveScoreBusy=true;
+ const status=$('liveScoreStatus');
+ try{
+  const today=new Date(),yesterday=new Date(today);
+  yesterday.setDate(yesterday.getDate()-1);
+  const dates=[localScoreDate(yesterday),localScoreDate(today)];
+  const base='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=500&dates=';
+  const responses=await Promise.all(dates.map(async date=>{
+   const response=await fetch(base+date,{cache:'no-store',headers:{'Accept':'application/json'}});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   return response.json();
+  }));
+  const unique=new Map();
+  responses.forEach(data=>(data.events||[]).forEach(event=>{if(event&&event.id)unique.set(String(event.id),event)}));
+  const events=Array.from(unique.values()).filter(event=>(event.competitions||[]).some(c=>(c.competitors||[]).length>=2));
+  renderLiveScores(events);
+  liveScoreLastGoodAt=Date.now();
+  if(status){status.textContent='Mis à jour '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});status.className='live-score-status ok';}
+ }catch(error){
+  if(status){status.textContent=liveScoreLastGoodAt?'Scores momentanément indisponibles':'Connexion indisponible';status.className='live-score-status error';}
+  const target=$('liveScoreList');
+  if(target&&!target.children.length)target.innerHTML='<div class="live-score-empty">Impossible de récupérer les scores pour le moment. Réessaie dans quelques instants.</div>';
+  console.warn('Actualisation des scores NBA indisponible',error);
+ }finally{liveScoreBusy=false;}
+}
+$('refreshLiveScoresButton').addEventListener('click',refreshLiveScores);
+refreshLiveScores();
+window.setInterval(refreshLiveScores,30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLiveScores();});
+
 let refreshInProgress=false;
 
 async function syncDailyTickets(force=false){
