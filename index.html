@@ -327,7 +327,7 @@ body.dark-mode .live-score-status.error{color:#f0b77d}
 }
 </style></head>
 <body>
-<header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v22</div></div><div class="refresh-actions"><button class="btn" type="button" id="themeToggle" aria-pressed="false">🌙 Mode sombre</button><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></div></header>
+<header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v23</div></div><div class="refresh-actions"><button class="btn" type="button" id="themeToggle" aria-pressed="false">🌙 Mode sombre</button><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></div></header>
 <main>
 <nav class="tabs" role="tablist" aria-label="Navigation principale"><button class="active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today">🏀 Matchs</button><button id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets">🎟️ Tickets</button><button id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll">💶 Bankroll</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="history" data-tab="history">📚 Historique</button><button id="tab-chart" role="tab" aria-selected="false" aria-controls="chart" data-tab="chart">📈 Évolution</button><button id="tab-manage" role="tab" aria-selected="false" aria-controls="manage" data-tab="manage">⚙️ Gérer</button></nav>
 <div id="pageViewport" class="page-viewport"><section id="today">
@@ -428,7 +428,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v22 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v23 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);const potentialNet=pending.reduce((s,b)=>s+Number(b.stake||0)*(Number(b.odds||0)-1),0);const potentialReturns=pending.reduce((s,b)=>s+Number(b.stake||0)*Number(b.odds||0),0);const projectedBalance=Number((balance+potentialReturns).toFixed(2));
@@ -436,7 +436,7 @@ const depositsTotal=bank.deposits.reduce((sum,d)=>sum+Number(d.amount||0),0);con
 const meta=state.dailyTicketMeta||{};
 $('ticketSourceInfo').textContent=(meta.oddsStatus?'Winamax : '+meta.oddsStatus+(meta.updatedAt?' · mise à jour '+meta.updatedAt:''):'Statut des cotes Winamax non confirmé pour cette journée.')+(syncMessage?' · '+syncMessage:'');
 $('bankrollPanel').innerHTML=`<h2>💶 Bankroll</h2><div class="grid"><div><div class="muted">Solde actuel</div><div class="stat">${money(balance)}</div></div><div><div class="muted">Évolution depuis départ</div><div class="stat ${performance>=0?'good':'bad'}">${performance>=0?'+':''}${performance.toFixed(1).replace('.',',')} %</div></div><div><div class="muted">Mises en attente</div><div class="stat">${money(exposure)}</div></div></div><div class="grid" style="margin:12px 0"><div><div class="muted small">Gain net potentiel des paris en attente</div><div class="stat good">+${money(potentialNet)}</div></div><div><div class="muted small">Solde projeté si tous gagnent</div><div class="stat">${money(projectedBalance)}</div></div></div><p class="muted">Capital initial : ${money(bank.initial)} · Dépôts ajoutés : ${money(depositsTotal)} · Total versé : ${money(contributed)} · ${pending.length} ticket(s) en attente : ${money(exposure)} déjà retirés du solde disponible.</p><div class="card" style="margin:10px 0;background:#fffaf3"><b>➕ Ajouter un dépôt</b><p class="muted small">Un nouveau versement augmente ton solde et est suivi séparément des gains et pertes de paris.</p><div class="row"><input id="depositValue" class="field" type="number" min="0.01" step="0.01" placeholder="Montant du dépôt en €" style="max-width:190px;margin:0"><button class="btn primary" id="addDeposit">Ajouter le dépôt</button></div></div><div class="card" style="margin:10px 0;background:#f7f8ff"><h3>🎟️ Créer mon ticket personnel</h3><p class="muted small">Enregistre ton propre combiné avec son nom et sa cote finale. La mise est calculée sur le solde disponible après les paris déjà engagés.</p><label for="customTicketName">Nom du ticket</label><input id="customTicketName" class="field" type="text" maxlength="60" placeholder="Ex. Mon FUN du soir"><label for="customTicketOdds">Cote finale du combiné</label><input id="customTicketOdds" class="field" type="number" min="1.01" step="0.01" placeholder="Ex. 5,60"><label for="customStakeRate">Pourcentage du solde disponible</label><select id="customStakeRate" class="field"><option value="0.005">0,5 %</option><option value="0.01" selected>1 %</option><option value="0.02">2 %</option><option value="0.05">5 %</option></select><p class="muted small">Mise prévue : <b id="customStakePreview">${money(balance*.01)}</b> · Solde disponible : ${money(balance)}</p><button type="button" class="btn primary" id="createCustomTicket">Confirmer et enregistrer mon ticket</button><p class="muted small">Après confirmation, la mise sera immédiatement déduite du solde disponible et le ticket apparaîtra dans le suivi des paris.</p></div><div class="row"><input id="bankrollValue" class="field" type="number" min="0" step="0.01" value="${balance.toFixed(2)}" style="max-width:170px;margin:0"><button class="btn" id="saveBankroll">Mettre à jour le solde</button><button class="btn" id="resetBankroll65">Repartir à 65 €</button></div><p class="muted small">Réinitialise le suivi à 65 € et efface les paris précédents. Les archives de journées restent conservées.</p><p class="notice">Mises de référence sur le solde actuel : SAFE 3 % (${money(balance*stakeRates[0])}), MI-FUN 1,5 % (${money(balance*stakeRates[1])}), FUN 0,5 % (${money(balance*stakeRates[2])}). Total si les trois tickets sont joués : 5 % (${money(balance*.05)}).</p>`;
-$('betHistory').innerHTML=bank.bets.length?`<div class="card"><h2>📒 Suivi des paris</h2>${bank.bets.map((b,i)=>`<div class="card"><div class="match"><b>${esc(b.ticket)} · ${money(b.stake)}</b><span class="tag">Cote ${Number(b.odds).toFixed(2)}</span></div><div class="grid" style="margin:10px 0"><div><div class="muted small">Gain net potentiel</div><div class="stat good">+${money(Number(b.stake)*(Number(b.odds)-1))}</div></div><div><div class="muted small">Retour total si gagné</div><div class="stat">${money(Number(b.stake)*Number(b.odds))}</div></div></div><p class="small">${esc(b.legs.map(l=>l.name).join(' + '))}</p><p class="muted">${new Date(b.date).toLocaleString('fr-FR')}</p>${Number.isFinite(Number(b.referencePct))?`<p class="muted small">Bankroll au pari : ${money(b.balanceAtPlacement)} · référence : ${money(b.referenceStake)} (${Number(b.referencePct).toLocaleString("fr-FR")} %) · mise engagée : ${Number(b.stakePctOfBankroll).toLocaleString("fr-FR")} %</p>`:""}<label>Résultat</label><select class="field" data-bet-result="${i}"><option value="pending" ${b.result==='pending'?'selected':''}>En attente</option><option value="won" ${b.result==='won'?'selected':''}>Gagné</option><option value="lost" ${b.result==='lost'?'selected':''}>Perdu</option><option value="void" ${b.result==='void'?'selected':''}>Annulé / remboursé</option></select><p class="muted">Impact enregistré : ${Number(b.appliedDelta||0)>=0?'+':''}${money(b.appliedDelta||0)}</p></div>`).join('')}</div>`:'<div class="card"><h2>📒 Suivi des paris</h2><p class="muted">Aucun pari enregistré pour le moment. Enregistre uniquement les tickets réellement joués.</p></div>';
+$('betHistory').innerHTML=bank.bets.length?`<div class="card"><h2>📒 Suivi des paris</h2>${bank.bets.map((b,i)=>`<div class="card"><div class="match"><b>${esc(b.ticket)} · ${money(b.stake)}</b><span class="tag">Cote ${Number(b.odds).toFixed(2)}</span></div><div class="grid" style="margin:10px 0"><div><div class="muted small">Gain net potentiel</div><div class="stat good">+${money(Number(b.stake)*(Number(b.odds)-1))}</div></div><div><div class="muted small">Retour total si gagné</div><div class="stat">${money(Number(b.stake)*Number(b.odds))}</div></div></div><p class="small">${esc(b.legs.map(l=>l.name).join(' + '))}</p><p class="muted">${new Date(b.date).toLocaleString('fr-FR')}</p>${Number.isFinite(Number(b.referencePct))?`<p class="muted small">Bankroll au pari : ${money(b.balanceAtPlacement)} · référence : ${money(b.referenceStake)} (${Number(b.referencePct).toLocaleString("fr-FR")} %) · mise engagée : ${Number(b.stakePctOfBankroll).toLocaleString("fr-FR")} %</p>`:""}<label>Résultat</label><select class="field" data-bet-result="${i}"><option value="pending" ${b.result==='pending'?'selected':''}>En attente</option><option value="won" ${b.result==='won'?'selected':''}>Gagné</option><option value="lost" ${b.result==='lost'?'selected':''}>Perdu</option><option value="cashout" ${b.result==='cashout'?'selected':''}>Cash-out effectué</option><option value="void" ${b.result==='void'?'selected':''}>Annulé / remboursé</option></select>${b.result==='won'||b.result==='cashout'?`<div class="take-panel"><label>${b.result==='cashout'?'Montant reçu au cash-out (€)':'Montant total encaissé (€)'}</label><input class="field" data-bet-payout="${i}" type="number" min="0.01" step="0.01" value="${b.payoutAmount!=null?Number(b.payoutAmount).toFixed(2):(!b.needsPayoutEntry&&b.result==='won'?(b.stakeDebited?(Number(b.appliedDelta)>0?Number(b.appliedDelta):Number(b.stake)*Number(b.odds)):(Number(b.appliedDelta)>0?Number(b.stake)+Number(b.appliedDelta):Number(b.stake)*Number(b.odds))).toFixed(2):'')}" placeholder="Montant crédité par Winamax"><p class="muted small">Saisis le montant réellement crédité par Winamax, mise remboursée et bonus éventuel inclus. ${b.needsPayoutEntry?'En attente de ce montant : aucun retour n’est encore ajouté à ta bankroll.':''}</p>${b.payoutAmount!=null?`<p class="muted small">Bénéfice net réel : ${money(Number(b.payoutAmount)-Number(b.stake))}</p>`:''}</div>`:''}<p class="muted">Impact enregistré : ${Number(b.appliedDelta||0)>=0?'+':''}${money(b.appliedDelta||0)}</p></div>`).join('')}</div>`:'<div class="card"><h2>📒 Suivi des paris</h2><p class="muted">Aucun pari enregistré pour le moment. Enregistre uniquement les tickets réellement joués.</p></div>';
 $('analysisSyncInfo').textContent=state.analysisSyncMessage||(state.gameAnalysis&&state.gameAnalysis.updatedAt?'Projections du '+state.gameAnalysis.date+' · '+state.gameAnalysis.version:'Projections non chargées — utilise le bouton pour réessayer.');
 const parseGameTime=value=>{
  const raw=String(value||'').toLowerCase();
@@ -484,6 +484,42 @@ function renderTicket(t,i){
 }
 function combined(t){const legs=t.legs||[];if(!legs.length||legs.some(l=>!(Number(l.odds)>1)))return null;return legs.reduce((v,l)=>v*Number(l.odds),1)}
 function money(n){return Number(n||0).toFixed(2).replace('.',',')+' €'}
+function betResultDelta(bet){
+ const stake=Number(bet.stake)||0,debited=bet.stakeDebited===true;
+ if(bet.result==='pending')return 0;
+ if(bet.result==='lost')return debited?0:-stake;
+ if(bet.result==='void')return debited?stake:0;
+ if(bet.result==='won'||bet.result==='cashout'){
+  const hasPayout=bet.payoutAmount!==null&&bet.payoutAmount!==undefined&&bet.payoutAmount!=='';
+  if(hasPayout){
+   const payout=Number(bet.payoutAmount);
+   if(Number.isFinite(payout)&&payout>=0)return Number((debited?payout:payout-stake).toFixed(2));
+  }
+  if(bet.needsPayoutEntry)return 0;
+  if(bet.result==='won')return Number((debited?stake*Number(bet.odds):stake*(Number(bet.odds)-1)).toFixed(2));
+ }
+ return 0;
+}
+function betNetProfit(bet){
+ const stake=Number(bet.stake)||0;
+ if(bet.result==='lost')return -stake;
+ if(bet.result==='void'||bet.result==='pending')return 0;
+ if(bet.result==='won'||bet.result==='cashout'){
+  const hasPayout=bet.payoutAmount!==null&&bet.payoutAmount!==undefined&&bet.payoutAmount!=='';
+  if(hasPayout){const payout=Number(bet.payoutAmount);return Number.isFinite(payout)?Number((payout-stake).toFixed(2)):0;}
+  if(bet.needsPayoutEntry)return 0;
+  return bet.result==='won'?stake*Math.max(0,Number(bet.odds||0)-1):0;
+ }
+ return 0;
+}
+function updateBetAccounting(bet,label){
+ state.bankroll.balance=Number((Number(state.bankroll.balance)-Number(bet.appliedDelta||0)).toFixed(2));
+ const delta=betResultDelta(bet);
+ bet.appliedDelta=delta;
+ state.bankroll.balance=Number((Number(state.bankroll.balance)+delta).toFixed(2));
+ recordSnapshot(label||'Résultat '+bet.ticket);
+ persist();
+}
 function recordSnapshot(label){if(!Array.isArray(state.bankroll.snapshots))state.bankroll.snapshots=[];const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==="pending").reduce((sum,b)=>sum+Number(b.stake||0),0);state.bankroll.snapshots.push({date:new Date().toISOString(),balance:Number(((Number(state.bankroll.balance)||0)+pendingValue).toFixed(2)),label:label||"Mise à jour"});}
 let activeChartInteraction=null;
 function renderPortfolioChart(){
@@ -500,7 +536,7 @@ function renderPortfolioChart(){
  const pending=bets.filter(item=>item.raw.result==='pending');
  const allNet=settled.reduce((sum,item)=>{
   const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
-  if(b.result==='won')return sum+stake*Math.max(0,odds-1);
+  return sum+betNetProfit(b);
   if(b.result==='lost')return sum-stake;
   return sum;
  },0);
@@ -570,13 +606,14 @@ function renderPortfolioChart(){
   const depositTotal=bucketDeposits.reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0)+initialCapitalInBucket;
   const net=bucketSettled.reduce((sum,item)=>{
    const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
-   if(b.result==='won')return sum+stake*Math.max(0,odds-1);
+   return sum+betNetProfit(b);
    if(b.result==='lost')return sum-stake;
    return sum;
   },0);
   const periodWins=bucketSettled.filter(item=>item.raw.result==='won').length;
   const periodLosses=bucketSettled.filter(item=>item.raw.result==='lost').length;
   const periodVoids=bucketSettled.filter(item=>item.raw.result==='void').length;
+  const periodCashouts=bucketSettled.filter(item=>item.raw.result==='cashout').length;
   const periodPending=bucketPlaced.filter(item=>item.raw.result==='pending').length;
   const legacyCount=bucketSettled.filter(item=>item.legacy).length;
   const events=[];
@@ -585,16 +622,17 @@ function renderPortfolioChart(){
   bucketPlaced.filter(item=>item.raw.result==='pending').forEach(item=>events.push({date:item.placed,label:'Ticket engagé · '+(item.raw.ticket||'Paris'),detail:'En attente',amount:null,value:'Mise : '+money(item.raw.stake)}));
   bucketSettled.forEach(item=>{
    const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
-   const result=b.result==='won'?'Gagné':(b.result==='lost'?'Perdu':'Annulé');
-   const netChange=b.result==='won'?stake*Math.max(0,odds-1):(b.result==='lost'?-stake:0);
-   events.push({date:item.resolved,label:(b.ticket||'Paris')+' · '+result,detail:item.legacy?'Date estimée (date du pari)':'Résultat enregistré',amount:netChange});
+   const result=b.result==='won'?'Gagné':(b.result==='lost'?'Perdu':(b.result==='cashout'?'Cash-out':'Annulé'));
+   const netChange=betNetProfit(b);
+   const detail=b.needsPayoutEntry?'Montant encaissé à saisir':(item.legacy?'Date estimée (date du pari)':'Résultat enregistré');
+   events.push({date:item.resolved,label:(b.ticket||'Paris')+' · '+result,detail:detail,amount:netChange});
   });
   snapshots.filter(item=>item.date.getTime()>=from&&item.date.getTime()<to&&/Solde ajusté|Correction/.test(String(item.raw.label||''))).forEach(item=>events.push({date:item.date,label:String(item.raw.label||'Mise à jour du solde'),detail:'Ajustement manuel',amount:null}));
   events.sort((a,b)=>a.date-b.date);
   return {
    key:bucket.key,start:bucket.start,next:bucket.next,balance:lastBalance,
    deposits:bucketDeposits,depositTotal:depositTotal,placed:bucketPlaced,
-   settled:bucketSettled,net:net,wins:periodWins,losses:periodLosses,voids:periodVoids,
+   settled:bucketSettled,net:net,wins:periodWins,losses:periodLosses,voids:periodVoids,cashouts:periodCashouts,
    pending:periodPending,legacy:legacyCount,events:events
   };
  });
@@ -676,7 +714,7 @@ function renderPortfolioChart(){
 
  const periodWinNet=selected.settled.reduce((sum,item)=>{
   const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
-  if(b.result==='won')return sum+stake*Math.max(0,odds-1);
+  return sum+betNetProfit(b);
   if(b.result==='lost')return sum-stake;
   return sum;
  },0);
@@ -694,6 +732,7 @@ function renderPortfolioChart(){
   '<div class="chart-detail-item"><small>Résultat net des paris</small><b class="'+(periodWinNet>=0?'good':'bad')+'">'+(periodWinNet>0?'+':'')+money(periodWinNet)+'</b></div>'+
   '<div class="chart-detail-item"><small>Paris gagnés</small><b class="good">'+selected.wins+'</b></div>'+
   '<div class="chart-detail-item"><small>Paris perdus</small><b class="bad">'+selected.losses+'</b></div>'+
+  '<div class="chart-detail-item"><small>Cash-outs</small><b>'+selected.cashouts+'</b></div>'+
   '<div class="chart-detail-item"><small>Annulés · en attente placés</small><b>'+selected.voids+' · '+selected.pending+'</b></div>'+
   '</div><div class="chart-activity"><div class="chart-activity-title">Activité de cette période</div>'+eventRows+'</div>'+legacyNote;
 }
@@ -873,7 +912,7 @@ $('archives').addEventListener('click',e=>{const b=e.target.closest('[data-view-
 document.addEventListener('click',e=>{if(e.target.closest('#createCustomTicket')){const name=$('customTicketName').value.trim();const odds=Number($('customTicketOdds').value);const pct=Number($('customStakeRate').value);const allowedRates=[0.005,0.01,0.02,0.05];const available=Number(state.bankroll.balance)||0;if(!name){alert('Donne un nom à ton ticket personnel.');return;}if(!(odds>1)){alert('Entre une cote finale valide, supérieure à 1.');return;}if(!allowedRates.includes(pct)){alert('Choisis un pourcentage de mise valide.');return;}const stake=Number((available*pct).toFixed(2));if(!(stake>0)||stake>available){alert('Le solde disponible est insuffisant pour cette mise.');return;}const now=new Date().toISOString();const customBet={date:now,ticket:'Perso · '+name,stake,odds:Number(odds.toFixed(2)),referenceOdds:Number(odds.toFixed(2)),balanceAtPlacement:available,referencePct:Number((pct*100).toFixed(2)),referenceStake:stake,stakePctOfBankroll:Number((pct*100).toFixed(2)),legs:[],result:'pending',stakeDebited:true,appliedDelta:0,custom:true};state.bankroll.bets.unshift(customBet);state.bankroll.balance=Number((available-stake).toFixed(2));recordSnapshot('Ticket personnel engagé · '+name);persist();alert('Ticket personnel enregistré. Mise débitée : '+money(stake)+'. Le pari est maintenant en attente.');return;}if(e.target.closest('#addDeposit')){const amount=Number($('depositValue').value);if(!Number.isFinite(amount)||amount<=0){alert('Entre un montant de dépôt valide, supérieur à 0 €.');return;}const rounded=Number(amount.toFixed(2));state.bankroll.deposits.push({date:new Date().toISOString(),amount:rounded});state.bankroll.balance=Number(((Number(state.bankroll.balance)||0)+rounded).toFixed(2));recordSnapshot('Dépôt complémentaire +'+money(rounded));persist();alert('Dépôt de '+money(rounded)+' ajouté à la bankroll.');return;}if(e.target.closest('#resetBankroll65')){if(!confirm('Démarrer un nouveau suivi avec 65,00 € ? Les paris et résultats précédents seront effacés. Les archives de journées seront conservées.'))return;state.bankroll={initial:65,balance:65,bets:[],deposits:[],setupVersion:'65-eur-3-1.5-0.5',snapshots:[{date:new Date().toISOString(),balance:65,label:'Nouveau départ · 65 €'}]};state.ticketDecisions={};persist();alert('Nouvelle bankroll initialisée à 65,00 €. Mises de référence : 3 %, 1,5 % et 0,5 %.');return;}if(!e.target.closest('#saveBankroll'))return;const value=Number($('bankrollValue').value);if(!Number.isFinite(value)||value<0){alert('Entre un solde valide.');return}state.bankroll.balance=Number(value.toFixed(2));recordSnapshot('Solde ajusté');persist();alert('Solde mis à jour 👍')});
 $('bankrollPanel').addEventListener('input',e=>{if(e.target.id==='customStakeRate'){const pct=Number(e.target.value)||0;const amount=Number(((Number(state.bankroll.balance)||0)*pct).toFixed(2));const preview=$('customStakePreview');if(preview)preview.textContent=money(amount);}});
 $('bankrollPanel').addEventListener('change',e=>{if(e.target.id==='customStakeRate'){const pct=Number(e.target.value)||0;const amount=Number(((Number(state.bankroll.balance)||0)*pct).toFixed(2));const preview=$('customStakePreview');if(preview)preview.textContent=money(amount);}});
-$('betHistory').addEventListener('change',e=>{const select=e.target.closest('[data-bet-result]');if(!select)return;const bet=state.bankroll.bets[Number(select.dataset.betResult)];if(!bet)return;state.bankroll.balance=Number((Number(state.bankroll.balance)-Number(bet.appliedDelta||0)).toFixed(2));let delta=0;if(bet.stakeDebited){if(select.value==='won')delta=Number((Number(bet.stake)*Number(bet.odds)).toFixed(2));else if(select.value==='void')delta=Number(Number(bet.stake).toFixed(2));}else{if(select.value==='won')delta=Number((Number(bet.stake)*(Number(bet.odds)-1)).toFixed(2));else if(select.value==='lost')delta=-Number(bet.stake);}bet.result=select.value;if(select.value==='pending'){delete bet.resolvedAt;}else{bet.resolvedAt=new Date().toISOString();}bet.appliedDelta=delta;state.bankroll.balance=Number((state.bankroll.balance+delta).toFixed(2));recordSnapshot('Résultat '+bet.ticket);persist()});
+$('betHistory').addEventListener('change',e=>{const payoutInput=e.target.closest('[data-bet-payout]');if(payoutInput){const bet=state.bankroll.bets[Number(payoutInput.dataset.betPayout)];if(!bet)return;const raw=payoutInput.value.trim();if(raw===''){bet.payoutAmount=null;bet.needsPayoutEntry=true;}else{const payout=Number(raw);if(!Number.isFinite(payout)||payout<0.01){alert('Entre un montant encaissé valide, supérieur à 0 €.');return;}bet.payoutAmount=Number(payout.toFixed(2));bet.needsPayoutEntry=false;}updateBetAccounting(bet,(bet.result==='cashout'?'Cash-out encaissé · ':'Gain encaissé · ')+bet.ticket);return;}const select=e.target.closest('[data-bet-result]');if(!select)return;const bet=state.bankroll.bets[Number(select.dataset.betResult)];if(!bet)return;bet.result=select.value;if(select.value==='pending'){delete bet.resolvedAt;bet.payoutAmount=null;bet.needsPayoutEntry=false;}else{bet.resolvedAt=new Date().toISOString();if(select.value==='won'||select.value==='cashout'){bet.payoutAmount=null;bet.needsPayoutEntry=true;}else{bet.payoutAmount=null;bet.needsPayoutEntry=false;}}updateBetAccounting(bet,(select.value==='cashout'?'Cash-out · ':'Résultat · ')+bet.ticket)});
 $('chartMetric').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
 $('chartGranularity').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
 $('chartRange').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
