@@ -745,6 +745,7 @@ function selectChartBucketFromPointer(event){
 }
 $('chartPlot').addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'&&e.buttons!==1)return;
+ try{$('chartPlot').setPointerCapture(e.pointerId)}catch(_){ }
  chartPointerActive=true;
  lastChartPointerBucket='';
  selectChartBucketFromPointer(e);
