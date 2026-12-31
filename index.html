@@ -539,7 +539,18 @@ body.dark-mode.app-shell .chart-detail-item{background:#172330;border-color:#2b3
 <section id="create" class="hidden"><div id="customTicketPanel" class="card"></div></section>
 <section id="bankroll" class="hidden"><div id="bankrollPanel" class="card"></div><div id="betHistory"></div></section>
 <section id="history" class="hidden"><div class="card"><h2>📚 Historique des journées</h2><p class="muted">Sauvegardé sur cet appareil, dans ce navigateur.</p><div id="archives"></div></div><div id="betTradeHistory"></div></section>
-<section id="chart" class="hidden"><div class="card chart-dashboard"><div class="chart-title-row"><div><h2>📈 Évolution du portefeuille</h2><p class="muted">Analyse ta bankroll, tes dépôts et tes résultats dans le temps.</p></div><div class="chart-title-actions"><span class="chart-live-tag">SUIVI PERSONNEL</span><button type="button" class="btn chart-expand-button" id="chartExpandButton" aria-expanded="false">⛶ Agrandir</button></div></div><div class="chart-controls"><div><label for="chartMetric">Indicateur</label><select id="chartMetric" class="field"><option value="balance">Solde disponible</option><option value="deposits">Dépôts</option><option value="results">Pertes totales</option><option value="bets">Paris gagnés / perdus</option></select></div><div><label for="chartRange">Période</label><select id="chartRange" class="field"><option value="7d" selected>7 derniers jours</option><option value="30d">30 derniers jours</option><option value="all">Depuis le début</option></select></div></div><div id="chartSummary" class="grid chart-kpis"></div><div id="chartPlot"></div><div id="chartDetail" class="chart-detail" aria-live="polite"></div><p class="muted chart-footnote"><b>Comment lire :</b> Choisis une période, puis fais glisser ton doigt sur le graphique pour parcourir les journées une par une. Les statistiques s'adaptent au jour sélectionné et reviennent à aujourd'hui quand tu relâches.</p></div></section>
+<section id="chart" class="hidden"><div class="card chart-dashboard">
+ <div class="chart-title-row"><div><h2>Portefeuille</h2><p class="muted">Évolution de ta bankroll</p></div><button type="button" class="btn chart-expand-button" id="chartExpandButton" aria-expanded="false">⛶ Plein écran</button></div>
+ <div class="chart-toolbar">
+  <div class="chart-metric-control"><label for="chartMetric">Afficher</label><select id="chartMetric" class="field"><option value="balance">Solde disponible</option><option value="deposits">Dépôts</option><option value="results">Pertes totales</option><option value="bets">Paris gagnés / perdus</option></select></div>
+  <div class="chart-period-control"><span class="chart-control-label">Période</span><div class="chart-range-switch" role="group" aria-label="Choisir la période"><button type="button" data-chart-range="7d" class="active">7J</button><button type="button" data-chart-range="30d">30J</button><button type="button" data-chart-range="all">Tout</button></div></div>
+  <select id="chartRange" class="hidden" aria-hidden="true" tabindex="-1"><option value="7d" selected>7 derniers jours</option><option value="30d">30 derniers jours</option><option value="all">Depuis le début</option></select>
+ </div>
+ <div id="chartPlot"></div>
+ <div id="chartSummary" class="grid chart-kpis"></div>
+ <div id="chartDetail" class="chart-detail" aria-live="polite"></div>
+ <p class="muted chart-footnote">Fais glisser horizontalement sur la courbe pour parcourir les journées. Relâche pour revenir à aujourd'hui.</p>
+ </div></section>
 <section id="manage" class="hidden">
 <div class="card"><h2>✏️ Mettre à jour un match</h2><label>Match</label><select id="matchSelect" class="field"></select><label>Projection équipe à domicile / extérieure</label><div class="row"><input id="homePts" class="field" type="number" placeholder="Points équipe 1"><input id="awayPts" class="field" type="number" placeholder="Points équipe 2"></div><label>Joueurs / marchés / analyse</label><textarea id="matchNotes" class="field" rows="4" placeholder="Joueurs à suivre, points, rebonds, passes, blessures..."></textarea><label>Statut</label><select id="matchStatus" class="field"><option>À confirmer</option><option>Compositions confirmées</option><option>Joueur incertain</option><option>Absence importante</option></select><button class="btn primary" id="saveMatch">Enregistrer le match</button></div>
 <div class="card"><h2>📥 Importer un rapport / une sauvegarde</h2><p class="small">Importe un fichier JSON exporté depuis cette application pour restaurer ou mettre à jour tes données.</p><input id="importFile" type="file" accept="application/json" class="field"><button class="btn" id="resetBtn">Réinitialiser les données</button></div>
@@ -680,7 +691,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v57 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v58 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -781,8 +792,8 @@ function recordSnapshot(label){if(!Array.isArray(state.bankroll.snapshots))state
 let activeChartInteraction=null;
 let chartPointerCache=null;
 function renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel){
-const periodLossStake=rangeSettledBets.filter(item=>item.raw.result==='lost').reduce((sum,item)=>sum+(Number(item.raw.stake)||0),0);
-const periodLostCount=rangeSettledBets.filter(item=>item.raw.result==='lost').length;
+ const periodLossStake=rangeSettledBets.filter(item=>item.raw.result==='lost').reduce((sum,item)=>sum+(Number(item.raw.stake)||0),0);
+ const periodLostCount=rangeSettledBets.filter(item=>item.raw.result==='lost').length;
  const selectedEnd=selected.next&&Number.isFinite(selected.next.getTime())?selected.next.getTime():Date.now()+1;
  const allSettledBets=(state.bankroll&&Array.isArray(state.bankroll.bets)?state.bankroll.bets:[]).filter(b=>{
   if(!b||!b.result||b.result==='pending')return false;
@@ -790,7 +801,6 @@ const periodLostCount=rangeSettledBets.filter(item=>item.raw.result==='lost').le
   return Number.isFinite(settledAt)&&settledAt<selectedEnd;
  });
  const allLostBets=allSettledBets.filter(b=>b.result==='lost');
- const allLossStake=allLostBets.reduce((sum,b)=>sum+(Number(b.stake)||0),0);
  const detailEvents=rangeSettledBets.slice().sort((a,b)=>(b.resolved||b.placed)-(a.resolved||a.placed));
  const eventRows=detailEvents.length?detailEvents.map(item=>{
   const b=item.raw,at=item.resolved||item.placed,stake=Number(b.stake)||0;
@@ -799,25 +809,17 @@ const periodLostCount=rangeSettledBets.filter(item=>item.raw.result==='lost').le
   const tone=amount>0?'good':(amount<0?'bad':'');
   return '<div class="chart-activity-row"><span>'+esc((b.ticket||'Paris')+' · '+result)+'<br><small>'+at.toLocaleDateString('fr-FR')+' · '+at.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></span><b class="'+tone+'">'+(amount>0?'+':'')+money(amount)+'</b></div>';
  }).join(''):'<p class="muted small">Aucun pari réglé sur cette période.</p>';
- const legacyNote=selected.legacy?'<p class="muted small">'+selected.legacy+' ancien(s) pari(s) sans date de règlement précise : affiché(s) à la date de placement.</p>':'';
- const detailDateLabel=dateDetail(selected.start)+(selected.next&&selected.next.getTime()>Date.now()?' · à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'');
- $('chartDetail').innerHTML='<div class="chart-detail-head"><strong>'+esc(detailDateLabel)+'</strong><span>'+esc(metricTitle)+'</span></div>'+
+ const detailDateLabel=dateDetail(selected.start)+(selected.next&&selected.next.getTime()>Date.now()?' · aujourd’hui':'');
+ $('chartDetail').innerHTML=
+  '<div class="chart-detail-head"><div><small>BILAN DU JOUR</small><strong>'+esc(detailDateLabel)+'</strong></div><span>'+esc(metricTitle)+'</span></div>'+
   '<div class="chart-detail-grid">'+
   '<div class="chart-detail-item"><small>Solde disponible</small><b>'+money(selected.balance)+'</b></div>'+
   '<div class="chart-detail-item"><small>Mises en cours</small><b>'+money(selected.pendingStake)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Capital total (solde + mises)</small><b>'+money(selected.totalValue)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Capital net déposé</small><b>'+money(selected.capitalNet)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Dépôts sur la période</small><b class="good">'+money(selected.depositTotal)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Retraits sur la période</small><b class="bad">'+money(selected.withdrawalTotal)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Perte totale · '+esc(rangeLabel)+'</small><b class="bad">'+(periodLossStake>0?'−':'')+money(periodLossStake)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris gagnés</small><b class="good">'+selected.wins+'</b></div>'+
+  '<div class="chart-detail-item"><small>Pertes · '+esc(rangeLabel)+'</small><b class="bad">'+(periodLossStake>0?'−':'')+money(periodLossStake)+'</b></div>'+
   '<div class="chart-detail-item"><small>Paris perdus · '+esc(rangeLabel)+'</small><b class="bad">'+periodLostCount+'</b></div>'+
-  '<div class="chart-detail-item"><small>Perte cumulée depuis le départ</small><b class="bad">'+(allLossStake>0?'−':'')+money(allLossStake)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris perdus depuis le départ</small><b class="bad">'+allLostBets.length+'</b></div>'+
-  '<div class="chart-detail-item"><small>Cash-outs</small><b>'+selected.cashouts+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris annulés</small><b>'+selected.voids+'</b></div>'+
-  '<div class="chart-detail-item"><small>Tickets en attente à cette date</small><b>'+selected.pending+'</b></div>'+
-  '</div><div class="chart-activity"><div class="chart-activity-title">Paris réglés sur la période</div>'+eventRows+'</div>'+legacyNote;
+  '<div class="chart-detail-item"><small>Paris gagnés ce jour</small><b class="good">'+selected.wins+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris perdus cumulés</small><b class="bad">'+allLostBets.length+'</b></div>'+
+  '</div><div class="chart-activity"><div class="chart-activity-title">Paris réglés · '+esc(rangeLabel)+'</div>'+eventRows+'</div>';
 }
 function renderPortfolioChart(){
  const bank=state.bankroll||{};
@@ -845,17 +847,16 @@ function renderPortfolioChart(){
  const balance=Number(bank.balance)||0;
  const pendingStake=pending.reduce((sum,item)=>sum+(Number(item.raw.stake)||0),0);
  $('chartSummary').innerHTML=[
-  '<div class="card chart-kpi"><div class="muted">Solde disponible</div><div class="stat">'+money(balance)+'</div><div class="chart-kpi-sub">Argent non engagé sur un pari</div></div>',
-  '<div class="card chart-kpi"><div class="muted">Mises en cours</div><div class="stat">'+money(pendingStake)+'</div><div class="chart-kpi-sub">'+pending.length+' ticket(s) en attente</div></div>',
-  '<div class="card chart-kpi"><div class="muted">Capital total (solde + mises)</div><div class="stat">'+money(balance+pendingStake)+'</div><div class="chart-kpi-sub">Valeur actuelle du portefeuille</div></div>',
-  '<div class="card chart-kpi"><div class="muted">Capital net déposé</div><div class="stat">'+money((Number(bank.initial)||0)+totalDeposits-totalWithdrawals)+'</div><div class="chart-kpi-sub">Initial '+money(bank.initial)+' · dépôts '+money(totalDeposits)+' · retraits −'+money(totalWithdrawals)+'</div></div>',
-  '<div class="card chart-kpi"><div class="muted">Perte totale des paris</div><div class="stat bad">'+(totalLostStake>0?'−':'')+money(totalLostStake)+'</div><div class="chart-kpi-sub">'+losses+' ticket(s) perdu(s) depuis le départ</div></div>',
-  '<div class="card chart-kpi"><div class="muted">Paris gagnés / perdus</div><div class="stat"><span class="good">'+wins+'</span> / <span class="bad">'+losses+'</span></div><div class="chart-kpi-sub">'+voids+' annulé(s)</div></div>'
+  '<div class="card chart-kpi"><div class="muted">Solde disponible</div><div class="stat">'+money(balance)+'</div></div>',
+  '<div class="card chart-kpi"><div class="muted">Mises en cours</div><div class="stat">'+money(pendingStake)+'</div><div class="chart-kpi-sub">'+pending.length+' ticket(s)</div></div>',
+  '<div class="card chart-kpi"><div class="muted">Pertes depuis le départ</div><div class="stat bad">'+(totalLostStake>0?'−':'')+money(totalLostStake)+'</div><div class="chart-kpi-sub">'+losses+' pari(s) perdu(s)</div></div>'
  ].join('');
 
  const metric=$('chartMetric')?$('chartMetric').value:'balance';
  const unit='day';
  const range=$('chartRange')?$('chartRange').value:'7d';
+  document.querySelectorAll('[data-chart-range]').forEach(button=>button.classList.toggle('active',button.dataset.chartRange===range));
+  document.querySelectorAll('[data-chart-range]').forEach(button=>button.classList.toggle('active',button.dataset.chartRange===range));
  const now=new Date();
  const rangeMs={'7d':7*86400000,'30d':30*86400000};
  const allDates=snapshots.map(item=>item.date.getTime()).concat([initialContributionTime],deposits.map(item=>item.date.getTime()),withdrawals.map(item=>item.date.getTime()),bets.map(item=>(item.resolved||item.placed).getTime()));
@@ -976,43 +977,38 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
  };
  const values=chartBuckets.map(item=>metric==='balance'?item.balance:(metric==='deposits'?item.depositTotal:(metric==='results'?-item.lossAmount:Math.max(item.wins,item.losses))));
  const capitalValues=chartBuckets.map(item=>item.capitalNet);
- const rangeValues=metric==='balance'?values.concat(capitalValues):values;
+ const rangeValues=values;
  let minValue=metric==='balance'?Math.min.apply(null,rangeValues):Math.min(0,Math.min.apply(null,values));
  let maxValue=Math.max(0,Math.max.apply(null,rangeValues));
  if(metric==='balance'){maxValue=Math.max.apply(null,rangeValues);const pad=Math.max(2,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
  else{const pad=Math.max(1,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
  if(!Number.isFinite(minValue)||!Number.isFinite(maxValue)||maxValue<=minValue){minValue=0;maxValue=1;}
- const W=900,H=chartExpanded?850:430,L=86,R=28,T=30,B=62,plotW=W-L-R,plotH=H-T-B;
+ const W=900,H=chartExpanded?610:360,L=22,R=22,T=18,B=42,plotW=W-L-R,plotH=H-T-B;
  const slot=plotW/chartBuckets.length;
  const x=index=>L+slot*(index+.5);
  const y=value=>T+(maxValue-value)*(plotH/(maxValue-minValue));
  activeChartInteraction={buckets:chartBuckets,values:values.slice(),capitalValues:capitalValues.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail,renderDetail:bucket=>renderChartDetail(bucket,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel)};
- const yTicks=[0,1,2,3,4].map(i=>minValue+(maxValue-minValue)*i/4);
- const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="#dfe8eb" stroke-width="2" stroke-dasharray="4 5"/><text x="'+(L-12)+'" y="'+(y(value)+5).toFixed(1)+'" text-anchor="end" font-size="16" font-weight="800" fill="#40516a">'+(metric==='bets'?Math.round(value).toLocaleString('fr-FR'):Math.round(value).toLocaleString('fr-FR')+' €')+'</text>').join('');
+ const yTicks=[0,0.5,1].map(i=>minValue+(maxValue-minValue)*i);
+ const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="currentColor" stroke-opacity=".09" stroke-width="1.5"/>').join('');
  const zeroY=y(0);
  let series='';
- if(metric==='balance'){
-  const coords=values.map((value,index)=>({x:x(index),y:y(value)}));
-  const capitalCoords=capitalValues.map((value,index)=>({x:x(index),y:y(value)}));
-  const makeCurve=points=>{
-   let path='M '+points[0].x.toFixed(1)+' '+points[0].y.toFixed(1);
-   for(let index=1;index<points.length;index++){
-    const previous=points[index-1],current=points[index];
-    const middle=(previous.x+current.x)/2;
-    path+=' C '+middle.toFixed(1)+' '+previous.y.toFixed(1)+' '+middle.toFixed(1)+' '+current.y.toFixed(1)+' '+current.x.toFixed(1)+' '+current.y.toFixed(1);
-   }
-   return path;
-  };
-  const curve=makeCurve(coords),capitalCurve=makeCurve(capitalCoords);
-  const areaPath=curve+' L '+coords[coords.length-1].x.toFixed(1)+' '+(H-B)+' L '+coords[0].x.toFixed(1)+' '+(H-B)+' Z';
-  const marker=coords.map((point,index)=>chartBuckets[index].key===selected.key
-   ?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="11" fill="#168b91" fill-opacity=".14"/><circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="5.5" fill="#087f86" stroke="#fff" stroke-width="3"/>'
-   :(index===0||index===coords.length-1?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="3" fill="#087f86" stroke="#fff" stroke-width="1.5"/>':'')).join('');
-  const capitalMarker=capitalCoords.map((point,index)=>chartBuckets[index].key===selected.key
-   ?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="9" fill="#f39a45" fill-opacity=".18"/><circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="5" fill="#f39a45" stroke="#fff" stroke-width="2.5"/>'
-   :(index===0||index===capitalCoords.length-1?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="3" fill="#f39a45" stroke="#fff" stroke-width="1.5"/>':'')).join('');
-  series='<path d="'+areaPath+'" fill="url(#chartAreaFill)"/><path d="'+curve+'" fill="none" stroke="#087f86" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".07"/><path d="'+curve+'" fill="none" stroke="url(#chartLineGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+marker+'<path d="'+capitalCurve+'" fill="none" stroke="#f39a45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="13 8"/>'+capitalMarker;
- }else if(metric==='bets'){
+ const chartLineColor=metric==='balance'?(values[values.length-1]>=values[0]?'#16a36a':'#e05d68'):(metric==='results'?'#e05d68':'#0b8790');
+  if(metric==='balance'){
+   const coords=values.map((value,index)=>({x:x(index),y:y(value)}));
+   const makeCurve=points=>{
+    if(!points.length)return '';
+    let path='M '+points[0].x.toFixed(1)+' '+points[0].y.toFixed(1);
+    for(let index=1;index<points.length;index++){
+     const previous=points[index-1],current=points[index],middle=(previous.x+current.x)/2;
+     path+=' C '+middle.toFixed(1)+' '+previous.y.toFixed(1)+' '+middle.toFixed(1)+' '+current.y.toFixed(1)+' '+current.x.toFixed(1)+' '+current.y.toFixed(1);
+    }
+    return path;
+   };
+   const curve=makeCurve(coords);
+   const areaPath=curve+' L '+coords[coords.length-1].x.toFixed(1)+' '+(H-B)+' L '+coords[0].x.toFixed(1)+' '+(H-B)+' Z';
+   const marker=coords.map((point,index)=>(index===0||index===coords.length-1)?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="4" fill="'+chartLineColor+'"/>':'').join('');
+   series='<path d="'+areaPath+'" fill="url(#chartAreaFill)"/><path d="'+curve+'" fill="none" stroke="'+chartLineColor+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'+marker;
+  }else if(metric==='bets'){
   const bw=Math.max(2,Math.min(12,slot*.23));
   series=chartBuckets.map((item,index)=>{
    const left=x(index)-bw-1,right=x(index)+1;
@@ -1041,11 +1037,11 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
   const label=dateDetail(item.start);
   return '<rect class="chart-hit" data-chart-point="'+item.key+'" x="'+hitX.toFixed(1)+'" y="'+T+'" width="'+Math.max(1,slot).toFixed(1)+'" height="'+plotH+'" fill="#fff" fill-opacity="0" tabindex="0" role="button" aria-label="Afficher le détail : '+esc(label)+'"/>';
  }).join('');
- const labelIndexes=[0,Math.floor((chartBuckets.length-1)/3),Math.floor((chartBuckets.length-1)*2/3),chartBuckets.length-1].filter((value,index,array)=>array.indexOf(value)===index);
+ const labelIndexes=[0,Math.floor((chartBuckets.length-1)/2),chartBuckets.length-1].filter((value,index,array)=>array.indexOf(value)===index);
  const xLabels=labelIndexes.map(index=>'<text x="'+x(index).toFixed(1)+'" y="'+(H-15)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#40516a">'+esc(dateLabel(chartBuckets[index].start))+'</text>').join('');
- const metricTitle=metric==='balance'?'Solde disponible':(metric==='deposits'?'Capital versé (initial + dépôts)':(metric==='results'?'Pertes totales':'Paris gagnés et perdus'));
- const legend=metric==='balance'?'<div class="chart-legend"><span><i style="background:#087f86"></i>Solde disponible</span><span><i style="background:#f39a45"></i>Capital net déposé</span></div>':(metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(metric==='results'?'<div class="chart-legend"><span><i style="background:#d95a62"></i>Pertes totales</span></div>':''));
- const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue" class="'+selectedValueTone+'">'+esc(selectedValueLabel)+'</strong>'+(metric==='balance'?'<small id="chartCurrentCapital">Capital net déposé : '+money(selected.capitalNet)+'</small>':'')+'</div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168b91" stop-opacity=".25"/><stop offset="68%" stop-color="#168b91" stop-opacity=".075"/><stop offset="100%" stop-color="#168b91" stop-opacity="0"/></linearGradient><linearGradient id="chartLineGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#35a9a0"/><stop offset="100%" stop-color="#087f86"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cbd6df" stroke-width="1.8"/>'+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".82"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="2.5" stroke-dasharray="5 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="13" fill="#168b91" fill-opacity=".19"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="7" fill="#087f86" stroke="#fff" stroke-width="3"/><circle id="chartTouchCapitalDot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selected.capitalNet).toFixed(2)+'" r="6" fill="#f39a45" stroke="#fff" stroke-width="2.5"/></g></svg>'+legend+'</div>';
+ const metricTitle=metric==='balance'?'Solde disponible':(metric==='deposits'?'Dépôts':(metric==='results'?'Pertes totales':'Paris gagnés / perdus'));
+ const legend=metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':'';
+ const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue" class="'+selectedValueTone+'">'+esc(selectedValueLabel)+'</strong></div><span>'+esc(metricTitle)+'</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+chartLineColor+'" stop-opacity=".18"/><stop offset="100%" stop-color="'+chartLineColor+'" stop-opacity="0"/></linearGradient></defs>'+yGrid+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".9"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="'+chartLineColor+'" stroke-width="1.5" stroke-dasharray="3 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="12" fill="'+chartLineColor+'" fill-opacity=".12"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="5.5" fill="'+chartLineColor+'" stroke="#fff" stroke-width="2.5"/></g></svg>'+legend+'</div>';
  $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+'Glisse horizontalement pour parcourir les périodes.</p>';
  chartPointerCache={
   svg:$('chartPlot').querySelector('svg'),
@@ -1307,6 +1303,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chartExpanded)setCh
 $('chartMetric').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
 
 $('chartRange').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
+document.querySelectorAll('[data-chart-range]').forEach(button=>button.addEventListener('click',()=>{
+ $('chartRange').value=button.dataset.chartRange;
+ document.querySelectorAll('[data-chart-range]').forEach(item=>item.classList.toggle('active',item===button));
+ selectedChartBucket='';
+ renderPortfolioChart();
+}));
+document.querySelectorAll('[data-chart-range]').forEach(button=>button.addEventListener('click',()=>{
+ $('chartRange').value=button.dataset.chartRange;
+ document.querySelectorAll('[data-chart-range]').forEach(item=>item.classList.toggle('active',item===button));
+ selectedChartBucket='';
+ renderPortfolioChart();
+}));
 let chartPointerActive=false;
 let chartPointerFrame=0;
 let latestChartPointerX=null;
@@ -1700,6 +1708,83 @@ body.app-shell .chart-dashboard.chart-expanded .chart-expand-button{position:sti
  #chart .chart-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  #chart .chart-controls>div:first-child{grid-column:auto}
  #chart .chart-controls>div{padding:9px}
+}
+</style>
+
+<style id="courtside-portfolio-chart-redesign-v58">
+body.app-shell .chart-dashboard{padding:18px!important;border-radius:24px!important;background:var(--panel,#fff)!important}
+body.app-shell .chart-title-row{align-items:center;margin-bottom:8px}
+body.app-shell .chart-title-row h2{font-size:20px!important;font-weight:850!important;letter-spacing:-.04em;margin:0!important;padding:0!important;border:0!important;color:var(--ink,#18283a)!important}
+body.app-shell .chart-title-row p{font-size:11px;margin-top:3px;color:var(--muted)!important}
+body.app-shell .chart-live-tag{display:none}
+body.app-shell .chart-expand-button{border:0!important;background:var(--soft,#f2f4f6)!important;color:var(--ink,#18283a)!important;box-shadow:none!important;border-radius:12px!important;font-size:10px!important;font-weight:800!important;min-height:34px;padding:8px 11px!important}
+body.app-shell .chart-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:12px 0 4px}
+body.app-shell .chart-metric-control{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+body.app-shell .chart-control-label,body.app-shell .chart-metric-control label{display:block;color:var(--muted)!important;font-size:9px!important;font-weight:800!important;letter-spacing:.04em;text-transform:uppercase}
+body.app-shell .chart-metric-control .field{width:auto;max-width:210px;min-height:34px;padding:6px 26px 6px 9px!important;margin:0!important;border:0!important;border-radius:9px!important;background:var(--soft,#f4f6f8)!important;color:var(--ink,#18283a)!important;font-size:11px!important;font-weight:800!important;box-shadow:none!important}
+body.app-shell .chart-period-control{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+body.app-shell .chart-range-switch{display:flex;align-items:center;gap:3px;padding:3px;border-radius:11px;background:var(--soft,#f1f3f5)}
+body.app-shell .chart-range-switch button{border:0;background:transparent;color:var(--muted);padding:7px 11px;min-width:39px;border-radius:8px;font-size:10px;font-weight:850;box-shadow:none}
+body.app-shell .chart-range-switch button.active{background:var(--panel,#fff);color:var(--ink,#18283a);box-shadow:0 1px 4px rgba(20,30,45,.12)}
+body.app-shell #chartSummary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 2px}
+body.app-shell #chartSummary .chart-kpi{padding:10px 9px!important;border:0!important;border-radius:12px!important;background:var(--soft,#f5f6f8)!important;box-shadow:none!important;margin:0!important}
+body.app-shell #chartSummary .chart-kpi .muted{font-size:9px!important;line-height:1.25;font-weight:750}
+body.app-shell #chartSummary .chart-kpi .stat{font-size:clamp(15px,4.1vw,20px)!important;margin-top:5px!important;letter-spacing:-.04em}
+body.app-shell #chartSummary .chart-kpi-sub{font-size:8px!important;margin-top:3px!important}
+body.app-shell .chart-current{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0;padding:15px 2px 8px;border:0!important;border-radius:0!important;background:transparent!important}
+body.app-shell .chart-current small{font-size:10px!important;color:var(--muted)!important;font-weight:700!important}
+body.app-shell .chart-current strong{font-size:clamp(31px,8vw,40px)!important;line-height:1.02!important;letter-spacing:-.055em!important;margin:4px 0 0!important;color:var(--ink,#18283a)!important;font-weight:900!important}
+body.app-shell .chart-current span{font-size:9px!important;color:var(--muted)!important;font-weight:750!important;max-width:100px}
+body.app-shell .chart-canvas{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+body.app-shell .chart-canvas svg{width:100%;height:auto;display:block;overflow:visible}
+body.app-shell .chart-hit{cursor:grab}
+body.app-shell .chart-hit:active{cursor:grabbing}
+body.app-shell .chart-legend{padding:6px 2px 0;font-size:9px;justify-content:flex-start}
+body.app-shell .chart-legend i{width:7px;height:7px}
+body.app-shell .chart-footnote{font-size:9px;line-height:1.45;color:var(--muted)!important;margin:8px 2px 0}
+body.app-shell .chart-detail{margin-top:14px!important;padding:13px!important;border:1px solid var(--line,#e6ebf2)!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important}
+body.app-shell .chart-detail-head{align-items:flex-end;margin-bottom:10px}
+body.app-shell .chart-detail-head strong{font-size:13px!important;color:var(--ink,#18283a)!important}
+body.app-shell .chart-detail-head strong:before{display:block;content:"BILAN DU JOUR";font-size:8px;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+body.app-shell .chart-detail-head span{font-size:9px!important;color:var(--muted)!important}
+body.app-shell .chart-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body.app-shell .chart-detail-item{padding:9px!important;border:0!important;border-radius:10px!important;background:var(--soft,#f5f6f8)!important;box-shadow:none!important}
+body.app-shell .chart-detail-item small{font-size:8px!important;line-height:1.25;color:var(--muted)!important}
+body.app-shell .chart-detail-item b{font-size:14px!important;line-height:1.2;color:var(--ink,#18283a)!important}
+body.app-shell .chart-detail-item b.bad{color:var(--app-bad,#d94350)!important}
+body.app-shell .chart-detail-item b.good{color:var(--app-good,#159b63)!important}
+body.app-shell .chart-activity{margin-top:13px;padding-top:10px;border-top:1px solid var(--line,#e7ebef)}
+body.app-shell .chart-activity-title{font-size:10px!important;font-weight:850!important;color:var(--ink,#18283a)!important;margin-bottom:5px}
+body.app-shell .chart-activity-row{padding:9px 0!important;border-bottom:1px solid var(--line,#e7ebef)!important;font-size:10px!important}
+body.app-shell .chart-activity-row span:first-child{color:var(--ink,#18283a)!important}
+body.app-shell .chart-activity-row span small{color:var(--muted)!important;font-size:9px}
+body.app-shell .chart-activity-row b{font-size:12px!important;font-weight:850!important}
+body.app-shell .chart-dashboard.chart-expanded{padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px)!important}
+body.app-shell .chart-dashboard.chart-expanded #chartSummary{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.app-shell .chart-dashboard.chart-expanded .chart-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.dark-mode.app-shell .chart-dashboard{background:#121c27!important;border-color:#263545!important}
+body.dark-mode.app-shell .chart-range-switch{background:#0d1620}
+body.dark-mode.app-shell .chart-range-switch button.active{background:#263545;color:#f2f6fb;box-shadow:none}
+body.dark-mode.app-shell .chart-metric-control .field{background:#1b2938!important}
+body.dark-mode.app-shell #chartSummary .chart-kpi,body.dark-mode.app-shell .chart-detail-item{background:#1b2938!important}
+body.dark-mode.app-shell .chart-detail{border-color:#2a3a4b!important}
+body.dark-mode.app-shell .chart-detail-head strong,body.dark-mode.app-shell .chart-activity-title,body.dark-mode.app-shell .chart-activity-row span:first-child{color:#eaf0f7!important}
+body.dark-mode.app-shell .chart-current strong{color:#f4f7fb!important}
+@media(max-width:520px){
+ body.app-shell .chart-dashboard{padding:14px!important}
+ body.app-shell .chart-title-row{margin-bottom:4px}
+ body.app-shell .chart-title-row h2{font-size:19px!important}
+ body.app-shell .chart-toolbar{align-items:flex-end;gap:6px}
+ body.app-shell .chart-range-switch button{padding:7px 9px;min-width:34px}
+ body.app-shell #chartSummary{gap:6px}
+ body.app-shell #chartSummary .chart-kpi{padding:9px 7px!important}
+ body.app-shell #chartSummary .chart-kpi .muted{font-size:8px!important}
+ body.app-shell .chart-detail{padding:10px!important}
+ body.app-shell .chart-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ body.app-shell .chart-detail-item{padding:9px!important}
+ body.app-shell .chart-detail-item b{font-size:13px!important}
+ body.app-shell .chart-dashboard.chart-expanded #chartSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.app-shell .chart-dashboard.chart-expanded .chart-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 
