@@ -1,5 +1,5 @@
-const CACHE_NAME = "nba-courtside-shell-v31";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/court-mark.svg"];
+const CACHE_NAME = "nba-courtside-shell-v32";
+const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/court-mark.svg", "/court-icon.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
