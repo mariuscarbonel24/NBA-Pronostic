@@ -329,7 +329,7 @@ body.dark-mode .live-score-status.error{color:#f0b77d}
 <body>
 <header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v24</div></div><div class="refresh-actions"><button class="btn" type="button" id="themeToggle" aria-pressed="false">🌙 Mode sombre</button><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></div></header>
 <main>
-<nav class="tabs" role="tablist" aria-label="Navigation principale"><button class="active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today">🏀 Matchs</button><button id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets">🎟️ Tickets</button><button id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll">💶 Bankroll</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="history" data-tab="history">📚 Historique</button><button id="tab-chart" role="tab" aria-selected="false" aria-controls="chart" data-tab="chart">📈 Évolution</button><button id="tab-manage" role="tab" aria-selected="false" aria-controls="manage" data-tab="manage">⚙️ Gérer</button></nav>
+<nav class="tabs" role="tablist" aria-label="Navigation principale"><button class="active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today">🏀 Matchs</button><button id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets">🎟️ Tickets</button><button id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll">💶 Bankroll</button><button id="tab-chart" role="tab" aria-selected="false" aria-controls="chart" data-tab="chart">📈 Évolution</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="history" data-tab="history">📚 Historique</button><button id="tab-manage" role="tab" aria-selected="false" aria-controls="manage" data-tab="manage">⚙️ Gérer</button></nav>
 <div id="pageViewport" class="page-viewport"><section id="today">
 <div class="grid"><div class="card"><div class="muted">Matchs du programme</div><div class="stat" id="matchCount">9</div></div><div class="card"><div class="muted">Tickets du jour</div><div class="stat">3</div></div><div class="card"><div class="muted">Journées archivées</div><div class="stat" id="archiveCount">0</div></div></div>
 <div class="card live-score-panel" id="liveScoresPanel">
@@ -611,6 +611,8 @@ function renderPortfolioChart(){
   const depositTotal=bucketDeposits.reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0)+initialCapitalInBucket;
   const withdrawalTotal=bucketWithdrawals.reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0);
   const capitalNet=netCapitalAt(to-1);
+  const cumulativeBetProfit=settled.filter(item=>item.resolved&&item.resolved.getTime()<to).reduce((sum,item)=>sum+betNetProfit(item.raw),0);
+  const portfolioValue=Number((capitalNet+cumulativeBetProfit).toFixed(2));
   const net=bucketSettled.reduce((sum,item)=>{
    const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
    return sum+betNetProfit(b);
@@ -636,7 +638,7 @@ function renderPortfolioChart(){
   snapshots.filter(item=>item.date.getTime()>=from&&item.date.getTime()<to&&/Solde ajusté|Correction/.test(String(item.raw.label||''))).forEach(item=>events.push({date:item.date,label:String(item.raw.label||'Mise à jour du solde'),detail:'Ajustement manuel',amount:null}));
   events.sort((a,b)=>a.date-b.date);
   return {
-   key:bucket.key,start:bucket.start,next:bucket.next,balance:lastBalance,
+   key:bucket.key,start:bucket.start,next:bucket.next,balance:portfolioValue,
    deposits:bucketDeposits,depositTotal:depositTotal,withdrawalTotal:withdrawalTotal,capitalNet:capitalNet,placed:bucketPlaced,
    settled:bucketSettled,net:net,wins:periodWins,losses:periodLosses,voids:periodVoids,cashouts:periodCashouts,
    pending:periodPending,legacy:legacyCount,events:events
@@ -753,7 +755,7 @@ function renderPortfolioChart(){
   '</div><div class="chart-activity"><div class="chart-activity-title">Activité de cette période</div>'+eventRows+'</div>'+legacyNote;
 }
 const stakeRates=[.03,.015,.005];
-const tabOrder=['today','tickets','bankroll','history','chart','manage'];
+const tabOrder=['today','tickets','bankroll','chart','history','manage'];
 function openTab(tab,options={}){
  if(!tabOrder.includes(tab))return;
  document.querySelectorAll('.tabs button[data-tab]').forEach(button=>{
