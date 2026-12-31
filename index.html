@@ -336,6 +336,23 @@ section:not(.hidden){animation:tabFadeIn .14s ease-out both}
 .page-viewport section.swipe-settling{transition:transform .19s cubic-bezier(.2,.72,.22,1)!important}
 @media(prefers-reduced-motion:reduce){section:not(.hidden){animation:none!important}.page-viewport,.page-viewport section.swipe-settling{transition:none!important}}
 </style>
+<style id="courtside-performance-v2">
+html{scroll-behavior:auto!important}
+.tabs,.refresh-bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tabs{box-shadow:none!important;background:var(--bg)!important}
+.tabs button{transition:background-color .12s ease,color .12s ease!important;box-shadow:none!important}
+.btn{transition:background-color .12s ease,color .12s ease,border-color .12s ease!important;box-shadow:none!important}
+button:active{transform:none!important}
+.card,.chart-canvas,.chart-detail,.chart-dashboard,.chart-kpi{box-shadow:none!important}
+section:not(.hidden){animation:none!important}
+.page-viewport{transition:none!important;will-change:auto!important}
+.page-viewport.is-dragging{transition:none!important}
+.page-viewport section.swipe-moving,.page-viewport section.swipe-settling{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.page-viewport section.swipe-settling{transition:transform .18s cubic-bezier(.2,.72,.22,1)!important}
+.chart-canvas{contain:layout paint}
+.chart-canvas svg{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(prefers-reduced-motion:reduce){.page-viewport section.swipe-settling{transition:none!important}}
+</style>
 </head>
 <body>
 <header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v24</div></div><div class="refresh-actions"><button class="btn" type="button" id="themeToggle" aria-pressed="false">🌙 Mode sombre</button><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></div></header>
@@ -442,7 +459,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v28 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v29 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);const potentialNet=pending.reduce((s,b)=>s+Number(b.stake||0)*(Number(b.odds||0)-1),0);const potentialReturns=pending.reduce((s,b)=>s+Number(b.stake||0)*Number(b.odds||0),0);const projectedBalance=Number((balance+potentialReturns).toFixed(2));
@@ -540,6 +557,7 @@ function updateBetAccounting(bet,label){
 }
 function recordSnapshot(label){if(!Array.isArray(state.bankroll.snapshots))state.bankroll.snapshots=[];const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==="pending").reduce((sum,b)=>sum+Number(b.stake||0),0);state.bankroll.snapshots.push({date:new Date().toISOString(),balance:Number(((Number(state.bankroll.balance)||0)+pendingValue).toFixed(2)),label:label||"Mise à jour"});}
 let activeChartInteraction=null;
+let chartPointerCache=null;
 function renderChartDetail(selected,dateDetail,metricTitle){
 const periodWinNet=selected.settled.reduce((sum,item)=>{
   const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
@@ -772,6 +790,15 @@ function renderPortfolioChart(){
  const legend=metric==='balance'?'<div class="chart-legend"><span><i style="background:#087f86"></i>Valeur du portefeuille</span><span><i style="background:#f39a45"></i>Capital net déposé</span></div>':(metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(metric==='results'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gain net</span><span><i style="background:#d95a62"></i>Perte nette</span></div>':''));
  const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue">'+esc(selectedValueLabel)+'</strong>'+(metric==='balance'?'<small id="chartCurrentCapital">Capital net déposé : '+money(selected.capitalNet)+'</small>':'')+'</div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168b91" stop-opacity=".25"/><stop offset="68%" stop-color="#168b91" stop-opacity=".075"/><stop offset="100%" stop-color="#168b91" stop-opacity="0"/></linearGradient><linearGradient id="chartLineGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#35a9a0"/><stop offset="100%" stop-color="#087f86"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cbd6df" stroke-width="1.8"/>'+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".82"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="2.5" stroke-dasharray="5 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="13" fill="#168b91" fill-opacity=".19"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="7" fill="#087f86" stroke="#fff" stroke-width="3"/><circle id="chartTouchCapitalDot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selected.capitalNet).toFixed(2)+'" r="6" fill="#f39a45" stroke="#fff" stroke-width="2.5"/></g></svg>'+legend+'</div>';
  $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+'Glisse horizontalement pour parcourir les périodes.</p>';
+ chartPointerCache={
+  svg:$('chartPlot').querySelector('svg'),
+  cursor:$('chartPlot').querySelector('#chartTouchCursor'),
+  line:$('chartPlot').querySelector('#chartTouchLine'),
+  dot:$('chartPlot').querySelector('#chartTouchDot'),
+  capitalDot:$('chartPlot').querySelector('#chartTouchCapitalDot'),
+  halo:$('chartPlot').querySelector('#chartTouchHalo'),
+  rect:null
+ };
 
  renderChartDetail(selected,dateDetail,metricTitle);
 }
@@ -779,7 +806,8 @@ const stakeRates=[.03,.015,.005];
 const tabOrder=['today','tickets','create','bankroll','chart','history','manage'];
 function openTab(tab,options={}){
  if(!tabOrder.includes(tab))return;
- document.querySelectorAll('.tabs button[data-tab]').forEach(button=>{
+ const buttons=document.querySelectorAll('.tabs button[data-tab]');
+ buttons.forEach(button=>{
   const selected=button.dataset.tab===tab;
   button.classList.toggle('active',selected);
   button.setAttribute('aria-selected',selected?'true':'false');
@@ -790,8 +818,12 @@ function openTab(tab,options={}){
   if(panel){panel.classList.toggle('hidden',id!==tab);panel.setAttribute('aria-hidden',id===tab?'false':'true');}
  });
  const activeButton=document.querySelector('.tabs button[data-tab="'+tab+'"]');
- if(activeButton)activeButton.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
- if(options.scroll!==false)window.scrollTo({top:0,behavior:'smooth'});
+ const nav=document.querySelector('.tabs');
+ if(activeButton&&nav){
+  const navRect=nav.getBoundingClientRect(),buttonRect=activeButton.getBoundingClientRect();
+  if(buttonRect.left<navRect.left||buttonRect.right>navRect.right)activeButton.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
+ }
+ if(options.scroll!==false&&window.scrollY>0)window.scrollTo({top:0,behavior:'auto'});
 }
 const tabsNav=document.querySelector('.tabs');
 tabsNav.addEventListener('click',e=>{const button=e.target.closest('[data-tab]');if(button)openTab(button.dataset.tab);});
@@ -976,47 +1008,38 @@ let chartPointerFrame=0;
 let latestChartPointerX=null;
 let lastChartPointerBucket='';
 function selectChartBucketFromPointer(clientX){
- const svg=$('chartPlot').querySelector('svg');
- const cursor=$('chartPlot').querySelector('#chartTouchCursor');
- const line=$('chartPlot').querySelector('#chartTouchLine');
- const dot=$('chartPlot').querySelector('#chartTouchDot');
- const capitalDot=$('chartPlot').querySelector('#chartTouchCapitalDot');
- const halo=$('chartPlot').querySelector('#chartTouchHalo');
- const interaction=activeChartInteraction;
- if(!svg||!cursor||!line||!dot||!halo||!interaction)return;
- const rect=svg.getBoundingClientRect();
+ const cache=chartPointerCache,interaction=activeChartInteraction;
+ if(!cache||!cache.svg||!cache.rect||!cache.cursor||!cache.line||!cache.dot||!cache.halo||!interaction)return;
+ const rect=cache.rect;
  const {buckets,values,capitalValues,minValue,maxValue,W,H,L,R,T,B,metric,dateDetail}=interaction;
  const count=Math.min(buckets.length,values.length);
  if(rect.width<=0||count===0)return;
  const scaledX=(clientX-rect.left)*(W/rect.width);
  const plotWidth=W-L-R;
  const slot=plotWidth/count;
- const rawPosition=(scaledX-(L+slot*.5))/slot;
- const position=Math.max(0,Math.min(count-1,rawPosition));
- const lower=Math.floor(position);
- const upper=Math.min(count-1,lower+1);
+ const position=Math.max(0,Math.min(count-1,(scaledX-(L+slot*.5))/slot));
+ const lower=Math.floor(position),upper=Math.min(count-1,lower+1);
  const fraction=position-lower;
  const blend=metric==='balance'?fraction*fraction*(3-2*fraction):fraction;
  const currentValue=values[lower]+(values[upper]-values[lower])*blend;
  const currentCapital=capitalValues&&capitalValues.length?capitalValues[lower]+(capitalValues[upper]-capitalValues[lower])*blend:0;
- const currentX=L+slot*(position+.5);
- const plotHeight=H-T-B;
+ const currentX=L+slot*(position+.5),plotHeight=H-T-B;
  const currentY=T+(maxValue-currentValue)*(plotHeight/(maxValue-minValue));
  const capitalY=T+(maxValue-currentCapital)*(plotHeight/(maxValue-minValue));
  const set=(el,name,value)=>el.setAttribute(name,String(Number(value).toFixed(2)));
- set(line,'x1',currentX);set(line,'x2',currentX);set(line,'y1',T);set(line,'y2',H-B);
- set(dot,'cx',currentX);set(dot,'cy',currentY);
- if(capitalDot&&metric==='balance'){set(capitalDot,'cx',currentX);set(capitalDot,'cy',capitalY);}
- set(halo,'cx',currentX);set(halo,'cy',currentY);
- cursor.setAttribute('opacity','1');
+ set(cache.line,'x1',currentX);set(cache.line,'x2',currentX);set(cache.line,'y1',T);set(cache.line,'y2',H-B);
+ set(cache.dot,'cx',currentX);set(cache.dot,'cy',currentY);
+ if(cache.capitalDot&&metric==='balance'){set(cache.capitalDot,'cx',currentX);set(cache.capitalDot,'cy',capitalY);}
+ set(cache.halo,'cx',currentX);set(cache.halo,'cy',currentY);
+ cache.cursor.setAttribute('opacity','1');
  const nearest=Math.max(0,Math.min(count-1,Math.round(position)));
  const bucket=buckets[nearest];
  const bucketChanged=bucket.key!==lastChartPointerBucket;
  selectedChartBucket=bucket.key;
  lastChartPointerBucket=bucket.key;
- const bucketValue=values[nearest]??0;
- const bucketCapital=capitalValues&&capitalValues.length?capitalValues[nearest]:0;
  if(bucketChanged){
+  const bucketValue=values[nearest]??0;
+  const bucketCapital=capitalValues&&capitalValues.length?capitalValues[nearest]:0;
   const currentDate=$('chartCurrentDate');
   const currentAmount=$('chartCurrentValue');
   if(currentDate)currentDate.textContent=dateDetail(bucket.start);
@@ -1036,6 +1059,7 @@ function queueChartPointer(clientX){
 }
 $('chartPlot').addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'&&e.buttons!==1)return;
+ if(chartPointerCache&&chartPointerCache.svg)chartPointerCache.rect=chartPointerCache.svg.getBoundingClientRect();
  try{$('chartPlot').setPointerCapture(e.pointerId)}catch(_){ }
  chartPointerActive=true;
  latestChartPointerX=e.clientX;
@@ -1053,25 +1077,25 @@ const stopChartPointer=e=>{
  else if(latestChartPointerX!==null)selectChartBucketFromPointer(latestChartPointerX);
  chartPointerActive=false;
  latestChartPointerX=null;
- renderPortfolioChart();
 };
 $('chartPlot').addEventListener('pointerup',stopChartPointer);
 $('chartPlot').addEventListener('pointercancel',stopChartPointer);
 $('chartPlot').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&chartPointerActive)stopChartPointer(e);});
-$('chartPlot').addEventListener('click',e=>{
- const point=e.target.closest('[data-chart-point]');
- if(!point)return;
- selectedChartBucket=point.dataset.chartPoint;
- lastChartPointerBucket=selectedChartBucket;
- renderPortfolioChart();
-});
 $('chartPlot').addEventListener('keydown',e=>{
  if(e.key!=='Enter'&&e.key!==' ')return;
  const point=e.target.closest('[data-chart-point]');
  if(!point)return;
  e.preventDefault();
- selectedChartBucket=point.dataset.chartPoint;
- renderPortfolioChart();
+ const index=activeChartInteraction&&activeChartInteraction.buckets.findIndex(bucket=>bucket.key===point.dataset.chartPoint);
+ if(index<0||!activeChartInteraction)return;
+ const rect=chartPointerCache&&chartPointerCache.rect;
+ if(chartPointerCache&&chartPointerCache.svg)chartPointerCache.rect=chartPointerCache.svg.getBoundingClientRect();
+ const box=chartPointerCache&&chartPointerCache.rect;
+ if(!box)return;
+ const count=activeChartInteraction.buckets.length;
+ const slot=(activeChartInteraction.W-activeChartInteraction.L-activeChartInteraction.R)/count;
+ const clientX=box.left+(activeChartInteraction.L+slot*(index+.5))*(box.width/activeChartInteraction.W);
+ selectChartBucketFromPointer(clientX);
 });
 
 render();loadMatch();
