@@ -1,58 +1,87 @@
 {
   "date": "2026-12-31",
-  "version": "2026-12-31-v6",
-  "updatedAt": "2026-12-31T13:14:29.459Z",
+  "version": "2026-12-31-v7",
+  "updatedAt": "2026-12-31T13:26:24.589Z",
   "bookmaker": "Winamax France",
-  "oddsStatus": "SAFE : cote publique Winamax référencée à confirmer. MI-FUN/FUN : cotes indicatives estimées à partir des marchés et lignes publiques ; à vérifier dans Winamax avant validation.",
+  "oddsStatus": "SAFE : cote de référence 1,74 à vérifier dans Winamax. MI-FUN et FUN : cotes indicatives estimées pour préparer les combinés ; la cote réelle combinée sera saisie par l'utilisateur avant enregistrement du pari.",
   "tickets": [
     {
       "name": "SAFE",
-      "target": "Pacers – Magic : total du match, moins de 217,5 points · cote indicative 1,74",
+      "minOdds": 0,
+      "target": "Pacers – Magic : total du match, moins de 217,5 points · cote de référence 1,74",
       "legs": [
         {
           "name": "Indiana Pacers – Orlando Magic",
-          "market": "TOTAL MATCH : moins de 217,5 points",
+          "market": "TOTAL DU MATCH : moins de 217,5 points",
           "odds": "1.74",
-          "oddsStatus": "Cote publique référencée Winamax via comparateur, à confirmer dans l'application"
+          "reason": "Les absences de Banchero, Franz Wagner et Haliburton pèsent sur les rotations offensives. La ligne reste à contrôler dans Winamax.",
+          "oddsStatus": "Cote de référence publique 1,74 ; à confirmer dans Winamax."
         }
       ]
     },
     {
       "name": "MI-FUN",
-      "target": "Combiné vainqueurs : Atlanta Hawks + Brooklyn Nets · cote indicative estimée 1,81",
+      "minOdds": 3,
+      "target": "Combiné 3 matchs : Atlanta HT/FT + Harden 19,5+ points + Wembanyama 11,5+ rebonds · cote indicative ~4,34 (minimum exigé 3,00)",
       "legs": [
         {
           "name": "Milwaukee Bucks – Atlanta Hawks",
-          "market": "VAINQUEUR DU MATCH : Atlanta Hawks",
-          "odds": "1.22",
-          "oddsStatus": "Cote indicative estimée depuis la cote publique du vainqueur, pas une cote Winamax vérifiée"
+          "market": "RÉSULTAT MI-TEMPS / FIN DE MATCH : Atlanta mène à la mi-temps ET gagne le match",
+          "odds": "1.49",
+          "reason": "Pronostic publié à 1,49 ; Atlanta était annoncé favori face à Milwaukee, qui restait sur une série de 11 défaites. Marché plus exigeant qu'une simple victoire.",
+          "oddsStatus": "Cote d'article de pronostic, pas une capture du coupon Winamax ; estimation à vérifier."
         },
         {
-          "name": "Sacramento Kings – Brooklyn Nets",
-          "market": "VAINQUEUR DU MATCH : Brooklyn Nets",
-          "odds": "1.48",
-          "oddsStatus": "Cote indicative estimée depuis une cote publique Betclic, à vérifier sur Winamax"
+          "name": "LA Clippers – Cleveland Cavaliers",
+          "market": "JOUEUR – James Harden : plus de 19,5 points",
+          "odds": "1.62",
+          "reason": "Ligne 19,5 ; Harden avait marqué au moins 24 points lors de ses trois matchs précédents selon le pronostic du jour. PropLab indiquait 7/10 au-dessus de 19,5 sur ses dix derniers matchs, moyenne 21,7.",
+          "oddsStatus": "1,62 publié par un pronostiqueur ; pas une cote Winamax confirmée."
+        },
+        {
+          "name": "San Antonio Spurs – Charlotte Hornets",
+          "market": "JOUEUR – Victor Wembanyama : plus de 11,5 rebonds",
+          "odds": "1.80",
+          "reason": "Moyenne 12,6 rebonds sur les dix derniers matchs ; ligne dépassée 8 fois sur 10 sur Oddsloft. À revalider avec le cinq de départ.",
+          "oddsStatus": "Prix indicatif estimé ; cote Winamax non vérifiée."
         }
       ]
     },
     {
       "name": "FUN",
-      "target": "Combiné joueurs : Danny Wolf 8,5+ points + Pascal Siakam plus de 19,5 points · cote indicative 3,15",
+      "minOdds": 6,
+      "target": "Combiné 4 matchs : Atlanta HT/FT + Booker 28,5+ points + Wembanyama 11,5+ rebonds + Randle 6,5+ rebonds · cote indicative ~8,68 (minimum exigé 6,00)",
       "legs": [
         {
-          "name": "Danny Wolf – Brooklyn Nets",
-          "market": "JOUEUR : 8,5 points ou plus (ligne publique de points)",
-          "odds": "1.75",
-          "oddsStatus": "Cote estimée, ligne publique de référence 8,5 points ; cote Winamax non vérifiée"
+          "name": "Milwaukee Bucks – Atlanta Hawks",
+          "market": "RÉSULTAT MI-TEMPS / FIN DE MATCH : Atlanta mène à la mi-temps ET gagne le match",
+          "odds": "1.49",
+          "reason": "Marché plus risqué qu'une victoire simple ; Atlanta était donné favori dans le pronostic du jour.",
+          "oddsStatus": "Cote indicative issue d'un pronostic publié ; à vérifier sur Winamax."
         },
         {
-          "name": "Pascal Siakam – Indiana Pacers",
-          "market": "JOUEUR : plus de 19,5 points",
+          "name": "New York Knicks – Phoenix Suns",
+          "market": "JOUEUR – Devin Booker : plus de 28,5 points",
+          "odds": "1.85",
+          "reason": "Moyenne 32,9 points sur ses dix derniers matchs et ligne dépassée 8 fois sur 10. Rapport de blessures NYK-PHX encore non soumis dans le rapport NBA de 6 h ET : vérifier la disponibilité avant de jouer.",
+          "oddsStatus": "Prix indicatif estimé ; cote et disponibilité à revalider dans Winamax."
+        },
+        {
+          "name": "San Antonio Spurs – Charlotte Hornets",
+          "market": "JOUEUR – Victor Wembanyama : plus de 11,5 rebonds",
           "odds": "1.80",
-          "oddsStatus": "Ligne de points proposée par un pronostiqueur ; cote Winamax estimée et non vérifiée"
+          "reason": "Moyenne 12,6 rebonds sur dix matchs ; over réalisé 8 fois sur 10. Cinq de départ à confirmer.",
+          "oddsStatus": "Prix indicatif estimé ; cote Winamax non vérifiée."
+        },
+        {
+          "name": "Brooklyn Nets – Sacramento Kings",
+          "market": "JOUEUR – Julius Randle : plus de 6,5 rebonds",
+          "odds": "1.75",
+          "reason": "Moyenne 8,2 rebonds sur dix matchs ; ligne dépassée 7 fois sur 10. Vérifier la disponibilité et les minutes annoncées.",
+          "oddsStatus": "Prix indicatif estimé ; cote Winamax non vérifiée."
         }
       ]
     }
   ],
-  "oddsCheckedAt": "2026-12-31T14:15:00+01:00"
+  "oddsCheckedAt": "2026-12-31T14:24:00+01:00"
 }
