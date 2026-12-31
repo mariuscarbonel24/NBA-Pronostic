@@ -135,67 +135,102 @@ $('archives').addEventListener('click',e=>{const b=e.target.closest('[data-view-
 $('bankrollPanel').addEventListener('click',e=>{if(e.target.closest('#resetBankroll50')){if(!confirm('Démarrer un nouveau suivi avec 50,00 € ? Les paris et résultats précédents seront effacés. Les archives de journées seront conservées.'))return;state.bankroll={initial:50,balance:50,funRate:state.bankroll.funRate||.015,bets:[],snapshots:[{date:new Date().toISOString(),balance:50,label:'Nouveau départ · 50 €'}]};state.ticketDecisions={};persist();alert('Nouvelle bankroll initialisée à 50,00 €. Bon suivi !');return;}if(!e.target.closest('#saveBankroll'))return;const value=Number($('bankrollValue').value);if(!Number.isFinite(value)||value<0){alert('Entre un solde valide.');return}state.bankroll.balance=Number(value.toFixed(2));const funRate=Number($('funRate').value);if([.01,.0125,.015].includes(funRate)){state.bankroll.funRate=funRate;stakeRates[2]=funRate}recordSnapshot('Solde ajusté');persist();alert('Solde et mise FUN mis à jour 👍')});
 $('betHistory').addEventListener('change',e=>{const select=e.target.closest('[data-bet-result]');if(!select)return;const bet=state.bankroll.bets[Number(select.dataset.betResult)];if(!bet)return;state.bankroll.balance-=Number(bet.appliedDelta||0);let delta=0;if(select.value==='won')delta=Number((Number(bet.stake)*(Number(bet.odds)-1)).toFixed(2));else if(select.value==='lost')delta=-Number(bet.stake);bet.result=select.value;bet.appliedDelta=delta;state.bankroll.balance=Number((state.bankroll.balance+delta).toFixed(2));recordSnapshot('Résultat '+bet.ticket);persist()});
 render();loadMatch();
+let refreshInProgress=false;
+
 async function syncDailyTickets(force=false){
- const button=$('forceSyncTickets');
- if(button)button.disabled=true;
- syncMessage='Synchronisation en cours…';
- render();
  try{
   const url='https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/main/daily-tickets.json?refresh='+Date.now();
   const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('GitHub répond avec le statut '+response.status);
+  if(!response.ok)throw new Error('GitHub tickets : HTTP '+response.status);
   const remote=await response.json();
-  if(!remote.date||!Array.isArray(remote.tickets)||remote.tickets.length!==3)throw new Error('Le fichier quotidien ne contient pas trois tickets valides.');
+  if(!remote.date||!Array.isArray(remote.tickets)||remote.tickets.length!==3)throw new Error('Le fichier tickets est incomplet.');
   const changed=force||state.ticketsVersion!==(remote.version||'')||JSON.stringify(state.tickets)!==JSON.stringify(remote.tickets);
-  if(changed){
-   state.tickets=remote.tickets;
-   state.ticketsDate=remote.date;
-   state.ticketsVersion=remote.version||'';
-   state.dailyTicketMeta={bookmaker:remote.bookmaker||'Winamax',oddsStatus:remote.oddsStatus||'Statut non communiqué',updatedAt:remote.oddsCheckedAt||remote.updatedAt||''};
-   try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){throw new Error('Les tickets ont été reçus mais la sauvegarde locale est bloquée.');}
-   syncMessage='Tickets mis à jour · '+(remote.version||remote.date);
-  }else{
-   syncMessage='Déjà à jour · '+(remote.version||remote.date);
-  }
+  state.tickets=remote.tickets;
+  state.ticketsDate=remote.date;
+  state.ticketsVersion=remote.version||'';
+  state.dailyTicketMeta={bookmaker:remote.bookmaker||'Winamax',oddsStatus:remote.oddsStatus||'Statut non communiqué',updatedAt:remote.oddsCheckedAt||remote.updatedAt||''};
+  syncMessage=(changed?'Tickets mis à jour':'Tickets déjà à jour')+' · '+(remote.version||remote.date);
+  localStorage.setItem(KEY,JSON.stringify(state));
   render();
+  return true;
  }catch(error){
   console.warn('Synchronisation des tickets indisponible',error);
-  syncMessage='Échec de synchronisation : '+(error&&error.message?error.message:'connexion indisponible');
+  syncMessage='Échec tickets : '+(error&&error.message?error.message:'connexion indisponible');
   render();
- }finally{if(button)button.disabled=false;}
+  return false;
+ }
 }
-$('forceSyncTickets').addEventListener('click',()=>syncDailyTickets(true));
-syncDailyTickets(false);
+
 async function syncDailyAnalysis(force=false){
- const button=$('refreshDailyAnalysis');
- if(button)button.disabled=true;
- state.analysisSyncMessage='Récupération des projections…';
- if($('analysisSyncInfo'))$('analysisSyncInfo').textContent=state.analysisSyncMessage;
  try{
   const url='https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/main/daily-matches.json?refresh='+Date.now();
   const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('GitHub répond avec le statut '+response.status);
+  if(!response.ok)throw new Error('GitHub analyses : HTTP '+response.status);
   const remote=await response.json();
   if(!remote.date||!Array.isArray(remote.matches)||remote.matches.length<1)throw new Error('Aucun match valide dans daily-matches.json.');
   const previousDate=state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||'';
   const isNewSlate=previousDate!==remote.date;
   const previousMatches=Array.isArray(state.matches)?state.matches:[];
-  state.matches=remote.matches.map((item,index)=>{const id=Number(item.matchId)||index+1;const old=previousMatches.find(match=>Number(match.id)===id);return {id,name:String(item.team1||'Équipe 1')+' – '+String(item.team2||'Équipe 2'),time:item.time||'À confirmer',a:isNewSlate?null:(old?old.a:null),b:isNewSlate?null:(old?old.b:null),winner:isNewSlate?'À analyser':(old&&old.winner||'À analyser'),notes:item.injury||'Statut à vérifier',status:isNewSlate?'À confirmer':(old&&old.status||'À confirmer')};});
+  state.matches=remote.matches.map((item,index)=>{
+   const id=Number(item.matchId)||index+1;
+   const old=previousMatches.find(match=>Number(match.id)===id);
+   return {
+    id:id,
+    name:String(item.team1||'Équipe 1')+' – '+String(item.team2||'Équipe 2'),
+    time:item.time||'À confirmer',
+    a:isNewSlate?null:(old?old.a:null),
+    b:isNewSlate?null:(old?old.b:null),
+    winner:isNewSlate?'À analyser':(old&&old.winner||'À analyser'),
+    notes:item.injury||'Statut à vérifier',
+    status:isNewSlate?'À confirmer':(old&&old.status||'À confirmer')
+   };
+  });
   state.analysisDate=remote.date;
   state.date=remote.date;
   state.gameAnalysis=remote;
   state.analysisVersion=remote.version||'';
-  state.analysisSyncMessage=(force?'Actualisé':'Synchronisé')+' · '+remote.matches.length+' match(s) · '+(remote.version||remote.date);
+  state.analysisSyncMessage=(force?'Projections actualisées':'Projections synchronisées')+' · '+remote.matches.length+' match(s) · '+(remote.version||remote.date);
   state.analysisLastUpdated=remote.updatedAt||new Date().toISOString();
-  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){throw new Error('Projections reçues mais sauvegarde locale bloquée.');}
+  localStorage.setItem(KEY,JSON.stringify(state));
   render();
+  return true;
  }catch(error){
   console.warn('Synchronisation des projections indisponible',error);
   state.analysisSyncMessage='Erreur projections : '+(error&&error.message?error.message:'connexion indisponible');
   render();
- }finally{if(button)button.disabled=false;}
+  return false;
+ }
 }
-$('refreshDailyAnalysis').addEventListener('click',()=>syncDailyAnalysis(true));
-syncDailyAnalysis(false);
+
+async function refreshAllData(force=false){
+ if(refreshInProgress)return;
+ refreshInProgress=true;
+ const button=$('refreshAllButton');
+ if(button)button.disabled=true;
+ state.lastRefreshStatus='Actualisation en cours…';
+ render();
+ try{
+  const results=await Promise.all([syncDailyTickets(force),syncDailyAnalysis(force)]);
+  state.lastRefreshAt=new Date().toISOString();
+  state.lastRefreshStatus=results[0]&&results[1]?'Tickets et analyses à jour':(results[0]?'Tickets OK · erreur analyses':(results[1]?'Analyses OK · erreur tickets':'Échec des deux synchronisations'));
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){state.lastRefreshStatus+=' · sauvegarde locale indisponible';}
+ }finally{
+  refreshInProgress=false;
+  if(button)button.disabled=false;
+  render();
+ }
+}
+
+$('refreshAllButton').addEventListener('click',()=>refreshAllData(true));
+$('forceSyncTickets').addEventListener('click',()=>refreshAllData(true));
+$('refreshDailyAnalysis').addEventListener('click',()=>refreshAllData(true));
+refreshAllData(false);
+setInterval(()=>refreshAllData(false),15*60*1000);
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){
+  const last=state.lastRefreshAt?new Date(state.lastRefreshAt).getTime():0;
+  if(Date.now()-last>10*60*1000)refreshAllData(false);
+ }
+});
 })();
 </script></body></html>
