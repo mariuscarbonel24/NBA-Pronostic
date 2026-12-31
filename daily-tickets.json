@@ -1,52 +1,58 @@
 {
   "date": "2026-12-31",
-  "version": "2026-12-31-v5",
-  "updatedAt": "2026-12-31T13:11:47.765Z",
+  "version": "2026-12-31-v6",
+  "updatedAt": "2026-12-31T13:14:29.459Z",
   "bookmaker": "Winamax France",
-  "oddsStatus": "SAFE et MI-FUN : cotes publiquement référencées Winamax ; FUN : marchés joueurs à rechercher et cotes à saisir depuis Winamax",
+  "oddsStatus": "SAFE : cote publique Winamax référencée à confirmer. MI-FUN/FUN : cotes indicatives estimées à partir des marchés et lignes publiques ; à vérifier dans Winamax avant validation.",
   "tickets": [
     {
       "name": "SAFE",
-      "target": "Total du match · moins de 217,5 points · cote indicative Winamax 1,74",
+      "target": "Pacers – Magic : total du match, moins de 217,5 points · cote indicative 1,74",
       "legs": [
         {
           "name": "Indiana Pacers – Orlando Magic",
           "market": "TOTAL MATCH : moins de 217,5 points",
           "odds": "1.74",
-          "oddsStatus": "Référence Winamax via comparateur, à recontrôler dans le coupon"
+          "oddsStatus": "Cote publique référencée Winamax via comparateur, à confirmer dans l'application"
         }
       ]
     },
     {
       "name": "MI-FUN",
-      "target": "Combiné vainqueurs Atlanta + Brooklyn · cote Winamax publiée 1,85",
+      "target": "Combiné vainqueurs : Atlanta Hawks + Brooklyn Nets · cote indicative estimée 1,81",
       "legs": [
         {
-          "name": "Atlanta Hawks + Brooklyn Nets",
-          "market": "COMBINÉ : victoire Atlanta Hawks ET victoire Brooklyn Nets",
-          "odds": "1.85",
-          "oddsStatus": "Cote 1,85 publiée dans la sélection Winamax/RueDesJoueurs du 31/12, à recontrôler"
+          "name": "Milwaukee Bucks – Atlanta Hawks",
+          "market": "VAINQUEUR DU MATCH : Atlanta Hawks",
+          "odds": "1.22",
+          "oddsStatus": "Cote indicative estimée depuis la cote publique du vainqueur, pas une cote Winamax vérifiée"
+        },
+        {
+          "name": "Sacramento Kings – Brooklyn Nets",
+          "market": "VAINQUEUR DU MATCH : Brooklyn Nets",
+          "odds": "1.48",
+          "oddsStatus": "Cote indicative estimée depuis une cote publique Betclic, à vérifier sur Winamax"
         }
       ]
     },
     {
       "name": "FUN",
-      "target": "Combiné joueurs · cotes à confirmer dans Winamax avant validation",
+      "target": "Combiné joueurs : Danny Wolf 8,5+ points + Pascal Siakam plus de 19,5 points · cote indicative 3,15",
       "legs": [
         {
           "name": "Danny Wolf – Brooklyn Nets",
-          "market": "JOUEUR : 20 points ou plus",
-          "odds": "",
-          "oddsStatus": "Sélection mentionnée dans l'article Winamax/RueDesJoueurs du 31/12 ; cote actuelle non vérifiée"
+          "market": "JOUEUR : 8,5 points ou plus (ligne publique de points)",
+          "odds": "1.75",
+          "oddsStatus": "Cote estimée, ligne publique de référence 8,5 points ; cote Winamax non vérifiée"
         },
         {
           "name": "Pascal Siakam – Indiana Pacers",
           "market": "JOUEUR : plus de 19,5 points",
-          "odds": "",
-          "oddsStatus": "Ligne recommandée par SportyTrader ; disponibilité et cote Winamax non vérifiées"
+          "odds": "1.80",
+          "oddsStatus": "Ligne de points proposée par un pronostiqueur ; cote Winamax estimée et non vérifiée"
         }
       ]
     }
   ],
-  "oddsCheckedAt": "2026-12-31T14:10:00+01:00"
+  "oddsCheckedAt": "2026-12-31T14:15:00+01:00"
 }
