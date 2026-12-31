@@ -1,30 +1,46 @@
 {
   "date": "2026-12-31",
-  "version": "2026-12-31-v3",
-  "updatedAt": "2026-12-31T13:04:15.374Z",
+  "version": "2026-12-31-v4",
+  "updatedAt": "2026-12-31T13:09:10.454Z",
   "bookmaker": "Winamax France",
-  "oddsStatus": "Cote publique relevée via comparateur, à recontrôler dans Winamax avant validation",
+  "oddsStatus": "Cotes publiques identifiées sur comparateur français ; à confirmer dans le coupon Winamax avant mise",
   "tickets": [
     {
       "name": "SAFE",
-      "target": "1 sélection · mise de référence 5 € sur 100 €",
+      "target": "Total du match · moins de 217,5 points · cote indicative Winamax 1,74",
       "legs": [
         {
-          "name": "Indiana Pacers – Orlando Magic : moins de 217,5 points (total match)",
-          "odds": "1.74"
+          "name": "INDIANA PACERS – ORLANDO MAGIC | TOTAL MATCH : MOINS DE 217,5 POINTS",
+          "market": "Total du match – moins de 217,5",
+          "odds": "1.74",
+          "oddsStatus": "Cote Winamax référencée sur comparateur ; à confirmer dans l'application"
         }
       ]
     },
     {
-      "name": "MI-SAFE",
-      "target": "Pas de 2e sélection suffisamment solide actuellement",
-      "legs": []
+      "name": "MI-FUN",
+      "target": "Vainqueur du match · New York Knicks · cote Winamax 1,70",
+      "legs": [
+        {
+          "name": "PHOENIX SUNS – NEW YORK KNICKS | VAINQUEUR : NEW YORK KNICKS",
+          "market": "Vainqueur du match – New York Knicks (prolongations incluses)",
+          "odds": "1.70",
+          "oddsStatus": "Cote Winamax référencée sur comparateur ; à confirmer dans l'application"
+        }
+      ]
     },
     {
       "name": "FUN",
-      "target": "Aucun pari spéculatif recommandé actuellement",
-      "legs": []
+      "target": "Vainqueur du match · New Orleans Pelicans · cote Winamax 5,80 · gros outsider",
+      "legs": [
+        {
+          "name": "NEW ORLEANS PELICANS – LOS ANGELES LAKERS | VAINQUEUR : NEW ORLEANS PELICANS",
+          "market": "Vainqueur du match – New Orleans Pelicans (prolongations incluses)",
+          "odds": "5.80",
+          "oddsStatus": "Cote Winamax référencée sur comparateur ; à confirmer dans l'application"
+        }
+      ]
     }
   ],
-  "oddsCheckedAt": "2026-12-31T12:05:00+01:00"
+  "oddsCheckedAt": "2026-12-31T13:15:00+01:00"
 }
