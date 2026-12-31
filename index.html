@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1020">
+<title>NBA Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--muted:#9ba8c2;--line:#293650;--accent:#70e1b5;--blue:#8eb7ff;--gold:#ffd27d;--red:#ff9292}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#111a2d);color:#f3f6ff;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}header{padding:24px 16px 14px;max-width:980px;margin:auto}h1{font-size:26px;margin:0 0 5px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{color:var(--muted);margin:6px 0}.muted{color:var(--muted);font-size:12px}main{max-width:980px;margin:auto;padding:0 12px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 12px;position:sticky;top:0;background:#0d1425;z-index:5}.tabs button,.btn{border:1px solid var(--line);background:#1b2740;color:#eaf0ff;padding:11px 13px;border-radius:12px;cursor:pointer;white-space:nowrap;font-weight:600}.tabs button.active,.btn.primary{background:var(--accent);color:#07150f;border-color:var(--accent)}button:active{transform:scale(.98)}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.card{background:rgba(21,29,50,.97);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 11px}.stat{font-size:23px;font-weight:800}.good{color:var(--accent)}.warn{color:var(--gold)}.bad{color:var(--red)}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#23334d;color:#cfe0ff;font-size:11px;margin:2px 3px 2px 0}.match{display:flex;justify-content:space-between;gap:10px;align-items:center}.score{font-size:21px;font-weight:800;color:var(--accent);white-space:nowrap}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{width:100%;background:#0d1527;color:white;border:1px solid var(--line);padding:11px;border-radius:10px;margin:5px 0 10px;font:inherit}.field:focus{outline:2px solid var(--blue)}label{font-size:12px;color:var(--muted)}.hidden{display:none!important}.ticket{border-left:4px solid var(--accent)}.ticket.mid{border-left-color:var(--gold)}.ticket.fun{border-left-color:#d29cff}.pickrow{display:grid;grid-template-columns:1fr 85px 36px;gap:6px;align-items:center;margin:6px 0}.pickrow input{margin:0;min-width:0}.pickrow button{padding:9px}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}footer{color:var(--muted);font-size:11px;padding:20px 2px;line-height:1.5}textarea{resize:vertical}.notice{border:1px solid #66552c;background:#302818;border-radius:12px;padding:11px;color:#ffe2a1;font-size:12px;margin:10px 0}.empty{padding:16px;text-align:center;color:var(--muted)}
+</style></head>
+<body>
+<header><h1>🏀 NBA Dashboard</h1><p>Analyses du jour · joueurs · tickets · historique</p><p class="muted" id="dateLabel"></p></header>
+<main>
+<nav class="tabs" aria-label="Navigation"><button class="active" data-tab="today">Matchs</button><button data-tab="tickets">🎟️ Tickets</button><button data-tab="history">Historique</button><button data-tab="manage">Gérer</button></nav>
+<section id="today">
+<div class="grid"><div class="card"><div class="muted">Matchs du programme</div><div class="stat" id="matchCount">9</div></div><div class="card"><div class="muted">Tickets du jour</div><div class="stat">3</div></div><div class="card"><div class="muted">Journées archivées</div><div class="stat" id="archiveCount">0</div></div></div>
+<div class="notice">Les horaires et le programme ci-dessous correspondent au 31 décembre 2026. Les statuts de blessures peuvent évoluer : vérifie le rapport officiel et les compositions avant le coup d’envoi.</div>
+<div id="matches"></div>
+<div class="actions"><button class="btn primary" id="archiveBtn">Archiver la journée</button><button class="btn" id="exportBtn">Exporter sauvegarde</button></div>
+</section>
+<section id="tickets" class="hidden">
+<div class="card"><h2>🎯 Les 3 tickets du jour</h2><p>Les tickets sont à construire à partir des analyses quotidiennes. Entre les sélections et les cotes réellement affichées par ton bookmaker : le total se calcule automatiquement.</p></div>
+<div id="ticketPanels"></div>
+</section>
+<section id="history" class="hidden"><div class="card"><h2>📚 Historique</h2><p class="muted">Sauvegardé sur cet appareil, dans ce navigateur.</p><div id="archives"></div></div></section>
+<section id="manage" class="hidden">
+<div class="card"><h2>✏️ Mettre à jour un match</h2><label>Match</label><select id="matchSelect" class="field"></select><label>Projection équipe à domicile / extérieure</label><div class="row"><input id="homePts" class="field" type="number" placeholder="Points équipe 1"><input id="awayPts" class="field" type="number" placeholder="Points équipe 2"></div><label>Joueurs / marchés / analyse</label><textarea id="matchNotes" class="field" rows="4" placeholder="Joueurs à suivre, points, rebonds, passes, blessures..."></textarea><label>Statut</label><select id="matchStatus" class="field"><option>À confirmer</option><option>Compositions confirmées</option><option>Joueur incertain</option><option>Absence importante</option></select><button class="btn primary" id="saveMatch">Enregistrer le match</button></div>
+<div class="card"><h2>📥 Importer un rapport / une sauvegarde</h2><p class="small">Importe un fichier JSON exporté depuis cette application pour restaurer ou mettre à jour tes données.</p><input id="importFile" type="file" accept="application/json" class="field"><button class="btn" id="resetBtn">Réinitialiser les données</button></div>
+</section>
+<footer>Important : l’application locale ne récupère pas seule les données NBA en direct et ne se synchronise pas automatiquement avec les rapports ChatGPT. L’analyse quotidienne est envoyée dans ChatGPT ; les mises à jour dans cette page nécessitent un import ou une saisie. Aucun pari n’est sûr : mise uniquement une somme que tu peux perdre.</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const KEY='nbaDashboardMariusV2';
+const schedule=[
+{name:'Spurs – Hornets',time:'19:00',note:'Spurs : De’Aaron Fox et Keldon Johnson annoncés absents au rapport consulté.'},
+{name:'Magic – Pacers',time:'21:00',note:'Magic : Paolo Banchero et Franz Wagner annoncés absents. Pacers : Tyrese Haliburton annoncé absent.'},
+{name:'Bucks – Hawks',time:'21:00',note:'Bucks : Ryan Rollins annoncé absent. Hawks : Jalen Johnson annoncé absent.'},
+{name:'Clippers – Cavaliers',time:'21:00',note:'Clippers : Darius Garland listé incertain dans le rapport consulté.'},
+{name:'Nuggets – Timberwolves',time:'22:00',note:'Nuggets : Rui Hachimura et Derrick Jones Jr. listés absents dans le rapport consulté.'},
+{name:'Nets – Kings',time:'00:00 (1 janv.)',note:'Kings : De’Andre Hunter et Keegan Murray listés incertains dans le rapport consulté.'},
+{name:'Heat – Thunder',time:'02:00 (1 janv.)',note:'Vérifier le dernier rapport officiel avant de retenir un joueur.'},
+{name:'Lakers – Pelicans',time:'02:00 (1 janv.)',note:'Prévision publiée : total proposé à moins de 226,5 ; Luka Dončić annoncé de retour dans l’aperçu consulté. À revalider.'},
+{name:'Knicks – Suns',time:'03:00 (1 janv.)',note:'Vérifier les compositions officielles avant les marchés joueurs.'}
+];
+const initial={date:'31/12/2026',matches:schedule.map((m,i)=>({id:i+1,name:m.name,time:m.time,a:null,b:null,winner:'À analyser',notes:m.note,status:'À confirmer'})),tickets:[{name:'SAFE',target:'≈ 4,00',legs:[]},{name:'MI-FUN',target:'8 à 10',legs:[]},{name:'FUN',target:'≈ 20,00',legs:[]}],archives:[]};
+let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')||initial}catch(e){state=initial}
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
+function render(){ $('dateLabel').textContent='Programme du 31 décembre 2026 · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;
+$('matches').innerHTML=state.matches.map((m,i)=>`<article class="card"><div class="match"><div><b>${esc(m.name)}</b><div class="muted">Début : ${esc(m.time||'À confirmer')}</div></div><div class="score">${m.a==null?'—':esc(m.a)} – ${m.b==null?'—':esc(m.b)}</div></div><p><span class="tag">${esc(m.status)}</span><span class="tag">Total projeté : ${m.a==null||m.b==null?'à définir':Number(m.a)+Number(m.b)}</span></p><p><b>Analyse / absences :</b> ${esc(m.notes||'À compléter après analyse')}</p><p class="muted">${m.winner&&m.winner!=='À analyser'?'Angle : '+esc(m.winner):'Projection et joueurs : à compléter dans le rapport du jour.'}</p><button class="btn" data-edit-match="${i}">Modifier ce match</button></article>`).join('');
+$('ticketPanels').innerHTML=state.tickets.map((t,i)=>`<article class="card ticket ${i===1?'mid':i===2?'fun':''}"><div class="match"><div><h2>${esc(t.name)}</h2><p class="muted">Objectif : ${esc(t.target)}</p></div><div class="score">${combined(t).toFixed(2)}</div></div><div class="muted">Cote combinée calculée</div><div>${(t.legs||[]).map((l,j)=>`<div class="pickrow"><input class="field" data-leg-name="${i}:${j}" value="${esc(l.name)}" placeholder="Sélection"><input class="field" data-leg-odds="${i}:${j}" type="number" min="1.01" step="0.01" value="${esc(l.odds)}" placeholder="Cote"><button class="btn" data-remove-leg="${i}:${j}" aria-label="Supprimer">×</button></div>`).join('')}</div><div class="actions"><button class="btn" data-add-leg="${i}">+ Ajouter une sélection</button><button class="btn" data-save-ticket="${i}">Enregistrer</button></div><p class="muted">${(t.legs||[]).length} sélection(s). Entre les cotes réellement affichées ; ne te fie pas à une cote théorique.</p></article>`).join('');
+$('archives').innerHTML=state.archives.length?state.archives.map((a,i)=>`<div class="card"><b>${esc(a.date)}</b> — ${a.matches.length} matchs <button class="btn" data-view-archive="${i}">Voir</button></div>`).join(''):'<div class="empty">Aucune journée archivée.</div>';
+$('matchSelect').innerHTML=state.matches.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');
+}
+function combined(t){return (t.legs||[]).reduce((v,l)=>v*(Number(l.odds)>1?Number(l.odds):1),1)}
+function openTab(tab){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['today','tickets','history','manage'].forEach(id=>$(id).classList.toggle('hidden',id!==tab))}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openTab(b.dataset.tab)});
+$('matches').addEventListener('click',e=>{const b=e.target.closest('[data-edit-match]');if(!b)return;$('matchSelect').value=b.dataset.editMatch;loadMatch();openTab('manage')});
+function loadMatch(){const m=state.matches[Number($('matchSelect').value)];if(!m)return;$('homePts').value=m.a??'';$('awayPts').value=m.b??'';$('matchNotes').value=m.notes||'';$('matchStatus').value=m.status||'À confirmer'}
+$('matchSelect').addEventListener('change',loadMatch);
+$('saveMatch').addEventListener('click',()=>{const i=Number($('matchSelect').value),m=state.matches[i];if(!m)return;const a=$('homePts').value,b=$('awayPts').value;m.a=a===''?null:Number(a);m.b=b===''?null:Number(b);m.notes=$('matchNotes').value;m.status=$('matchStatus').value;m.winner=m.a==null||m.b==null?'À analyser':(m.a>m.b?m.name.split(' – ')[0]:m.name.split(' – ')[1]);persist();alert('Match enregistré 👍')});
+$('ticketPanels').addEventListener('click',e=>{const add=e.target.closest('[data-add-leg]');if(add){state.tickets[Number(add.dataset.addLeg)].legs.push({name:'',odds:''});render();return}const del=e.target.closest('[data-remove-leg]');if(del){const [i,j]=del.dataset.removeLeg.split(':').map(Number);state.tickets[i].legs.splice(j,1);persist();return}const save=e.target.closest('[data-save-ticket]');if(save){const i=Number(save.dataset.saveTicket);state.tickets[i].legs.forEach((l,j)=>{const n=document.querySelector(`[data-leg-name="${i}:${j}"]`),o=document.querySelector(`[data-leg-odds="${i}:${j}"]`);if(n)l.name=n.value;if(o)l.odds=o.value});persist();alert('Ticket enregistré 👍')}});
+$('ticketPanels').addEventListener('change',e=>{const n=e.target.closest('[data-leg-name]'),o=e.target.closest('[data-leg-odds]');if(n||o){const el=n||o,[i,j]=el.dataset[n?'legName':'legOdds'].split(':').map(Number);state.tickets[i].legs[j][n?'name':'odds']=el.value;const score=el.closest('.ticket').querySelector('.score');score.textContent=combined(state.tickets[i]).toFixed(2);try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}}});
+$('archiveBtn').addEventListener('click',()=>{state.archives.unshift({date:new Date().toLocaleDateString('fr-FR'),matches:JSON.parse(JSON.stringify(state.matches)),tickets:JSON.parse(JSON.stringify(state.tickets))});persist();alert('Journée archivée 👍')});
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nba-dashboard-sauvegarde.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.matches||!data.tickets||!data.archives)throw Error('format');state=data;persist();alert('Importation réussie 👍')}catch(_){alert('Fichier invalide ou incompatible.')}});
+$('resetBtn').addEventListener('click',()=>{if(confirm('Réinitialiser les données de cette application ?')){state=JSON.parse(JSON.stringify(initial));persist();loadMatch()}});
+$('archives').addEventListener('click',e=>{const b=e.target.closest('[data-view-archive]');if(!b)return;const a=state.archives[Number(b.dataset.viewArchive)];alert(a.date+'\n'+a.matches.map(m=>m.name+' : '+(m.a??'—')+' - '+(m.b??'—')).join('\n'))});
+render();loadMatch();
+})();
+</script></body></html>
