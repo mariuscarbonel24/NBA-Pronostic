@@ -1009,7 +1009,7 @@ function renderLiveScores(events){
   const hasScores=homeScore!=='—'&&awayScore!=='—';
   const homeLeading=hasScores&&Number(homeScore)>Number(awayScore);
   const awayLeading=hasScores&&Number(awayScore)>Number(homeScore);
-  const teamName=team=>esc(team.team?.abbreviation||team.team?.shortDisplayName||team.team?.displayName||team.team?.name||'Équipe');
+  const teamName=team=>esc(team.team?.displayName||team.team?.name||team.team?.shortDisplayName||team.team?.abbreviation||'Équipe');
   return '<article class="live-score-game">'+
    '<div class="live-score-meta"><span class="live-score-state '+status.kind+'">'+(status.kind==='live'?'EN DIRECT':status.kind==='final'?'TERMINÉ':'PROGRAMMÉ')+'</span><span>'+esc(status.label)+'</span></div>'+
    '<div class="live-score-team"><span class="live-score-team-name">'+teamName(away)+'</span><b class="'+(awayLeading?'leader':'')+'">'+esc(awayScore)+'</b></div>'+
