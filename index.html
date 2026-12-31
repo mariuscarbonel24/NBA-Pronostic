@@ -152,35 +152,39 @@ section:not(.hidden){animation:sectionEnter .22s cubic-bezier(.2,.7,.25,1) both}
 .page-viewport.is-dragging{transition:none}
 .page-viewport section.swipe-moving{animation:none!important;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .page-viewport section.swipe-settling{transition:transform .28s cubic-bezier(.22,.75,.2,1);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.chart-dashboard{padding:17px}
-.chart-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.chart-dashboard{padding:18px}
+.chart-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
 .chart-title-row h2{margin-bottom:4px}
-.chart-title-row p{margin:0}
-.chart-live-tag{flex:none;padding:6px 8px;border-radius:8px;background:#fff2e4;color:#a55412;font-size:9px;font-weight:850;letter-spacing:.07em}
-.chart-controls{display:grid;grid-template-columns:1.15fr .85fr .95fr;gap:8px;margin:17px 0 14px}
-.chart-controls>div{min-width:0}
-.chart-controls label{display:block;margin:0 0 4px 2px;font-size:10px}
-.chart-controls .field{margin:0;min-width:0;padding:10px 9px;font-size:12px;background:#fbfcfe}
+.chart-title-row p{margin:0;max-width:290px;font-size:12px}
+.chart-live-tag{flex:none;padding:7px 9px;border-radius:10px;background:#fff2e4;color:#a55412;font-size:9px;font-weight:850;letter-spacing:.07em}
+.chart-controls{display:grid;grid-template-columns:1.2fr .85fr .95fr;gap:9px;margin:16px 0}
+.chart-controls>div{min-width:0;padding:9px;border:1px solid #e9edf3;border-radius:13px;background:#fafbfd}
+.chart-controls label{display:block;margin:0 0 5px 2px;font-size:10px}
+.chart-controls .field{margin:0;min-width:0;width:100%;padding:9px 8px;font-size:12px;background:#fff;border-color:#e4e9f0}
 .chart-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .chart-kpi{padding:11px 10px;margin:0;border-radius:14px;box-shadow:0 4px 12px rgba(24,38,58,.045)}
 .chart-kpi .muted{font-size:10px;font-weight:650;line-height:1.3}
 .chart-kpi .stat{font-size:clamp(16px,3.8vw,22px);margin-top:5px}
 .chart-kpi .chart-kpi-sub{font-size:9px;color:#8a95a5;margin-top:3px}
-.chart-canvas{position:relative;overflow:hidden;border:1px solid #e8edf3;border-radius:17px;background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%);padding:9px 5px 5px;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(24,38,58,.04)}
+.chart-canvas{position:relative;overflow:hidden;border:1px solid #e6ebf2;border-radius:19px;background:linear-gradient(180deg,#fff 0%,#f9fbfe 100%);padding:12px 7px 8px;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(24,38,58,.055)}
 .chart-canvas svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
-.chart-hit{cursor:pointer;outline:none}
+.chart-hit{cursor:crosshair;outline:none}
 .chart-hit:focus{stroke:#f07819;stroke-width:2;stroke-dasharray:4 3}
-.chart-detail{margin-top:12px;padding:14px;border:1px solid #e6ebf2;border-radius:15px;background:linear-gradient(145deg,#fbfcfe,#fff);box-shadow:0 5px 15px rgba(24,38,58,.04)}
+.chart-current{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 8px;padding:11px 13px;border-radius:14px;background:linear-gradient(135deg,#fff5eb,#fffaf5);border:1px solid #f5dfc9}
+.chart-current small{display:block;color:#8c684b;font-size:10px;font-weight:750}
+.chart-current strong{display:block;color:#27364a;font-size:23px;letter-spacing:-.04em;margin-top:2px}
+.chart-current span{flex:none;color:#a45a1e;font-size:10px;font-weight:800;text-align:right}
+.chart-detail{margin-top:12px;padding:14px;border:1px solid #e6ebf2;border-radius:16px;background:linear-gradient(145deg,#fbfcfe,#fff);box-shadow:0 5px 15px rgba(24,38,58,.04)}
 .chart-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:11px}
 .chart-detail-head strong{font-size:14px;color:#243247}
 .chart-detail-head span{font-size:10px;color:#8490a0;text-align:right}
 .chart-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.chart-detail-item{padding:9px;background:#fff;border:1px solid #edf0f4;border-radius:11px;min-width:0}
+.chart-detail-item{padding:10px;background:#fff;border:1px solid #edf0f4;border-radius:12px;min-width:0}
 .chart-detail-item small{display:block;color:#788497;font-size:9px;font-weight:700;line-height:1.3}
 .chart-detail-item b{display:block;color:#243247;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
 .chart-activity{margin-top:12px;border-top:1px solid #e9edf3;padding-top:10px}
 .chart-activity-title{font-size:11px;font-weight:800;color:#344054;margin-bottom:6px}
-.chart-activity-row{display:flex;justify-content:space-between;gap:9px;padding:7px 0;border-bottom:1px solid #f0f2f5;font-size:11px}
+.chart-activity-row{display:flex;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #f0f2f5;font-size:11px}
 .chart-activity-row:last-child{border-bottom:0}
 .chart-activity-row span:first-child{min-width:0;overflow-wrap:anywhere;color:#596579}
 .chart-activity-row b{flex:none;color:#27364a}
@@ -189,7 +193,7 @@ section:not(.hidden){animation:sectionEnter .22s cubic-bezier(.2,.7,.25,1) both}
 .chart-legend span{display:inline-flex;align-items:center;gap:5px}
 .chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
 @media(max-width:520px){
- .chart-dashboard{padding:14px}
+ .chart-dashboard{padding:13px}
  .chart-controls{grid-template-columns:1fr 1fr;gap:7px}
  .chart-controls>div:first-child{grid-column:1/-1}
  .chart-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -197,6 +201,7 @@ section:not(.hidden){animation:sectionEnter .22s cubic-bezier(.2,.7,.25,1) both}
  .chart-detail{padding:12px}
  .chart-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chart-live-tag{font-size:8px;padding:5px 6px}
+ .chart-current strong{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){
  .page-viewport,.page-viewport section.swipe-settling{transition:none!important}
@@ -224,7 +229,7 @@ section:not(.hidden){animation:sectionEnter .22s cubic-bezier(.2,.7,.25,1) both}
 </section>
 <section id="bankroll" class="hidden"><div id="bankrollPanel" class="card"></div><div id="betHistory"></div></section>
 <section id="history" class="hidden"><div class="card"><h2>📚 Historique</h2><p class="muted">Sauvegardé sur cet appareil, dans ce navigateur.</p><div id="archives"></div></div></section>
-<section id="chart" class="hidden"><div class="card chart-dashboard"><div class="chart-title-row"><div><h2>📈 Évolution du portefeuille</h2><p class="muted">Analyse ta bankroll, tes dépôts et tes résultats dans le temps.</p></div><span class="chart-live-tag">SUIVI PERSONNEL</span></div><div class="chart-controls"><div><label for="chartMetric">Indicateur</label><select id="chartMetric" class="field"><option value="balance">Valeur de la bankroll</option><option value="deposits">Dépôts</option><option value="results">Résultat net des paris</option><option value="bets">Paris gagnés / perdus</option></select></div><div><label for="chartGranularity">Afficher par</label><select id="chartGranularity" class="field"><option value="hour">Heures</option><option value="day" selected>Jours</option><option value="week">Semaines</option></select></div><div><label for="chartRange">Période</label><select id="chartRange" class="field"><option value="24h">Dernières 24 h</option><option value="7d">7 derniers jours</option><option value="30d" selected>30 derniers jours</option><option value="90d">90 derniers jours</option><option value="all">Depuis le début</option></select></div></div><div id="chartSummary" class="grid chart-kpis"></div><div id="chartPlot"></div><div id="chartDetail" class="chart-detail" aria-live="polite"></div><p class="muted chart-footnote">Fais glisser ton doigt sur le graphique : le repère et les détails suivent ton mouvement. Tu peux aussi toucher une période. Les dépôts sont séparés des gains et pertes des paris.</p></div></section>
+<section id="chart" class="hidden"><div class="card chart-dashboard"><div class="chart-title-row"><div><h2>📈 Évolution du portefeuille</h2><p class="muted">Analyse ta bankroll, tes dépôts et tes résultats dans le temps.</p></div><span class="chart-live-tag">SUIVI PERSONNEL</span></div><div class="chart-controls"><div><label for="chartMetric">Indicateur</label><select id="chartMetric" class="field"><option value="balance">Valeur de la bankroll</option><option value="deposits">Dépôts</option><option value="results">Résultat net des paris</option><option value="bets">Paris gagnés / perdus</option></select></div><div><label for="chartGranularity">Afficher par</label><select id="chartGranularity" class="field"><option value="hour">Heures</option><option value="day" selected>Jours</option><option value="week">Semaines</option></select></div><div><label for="chartRange">Période</label><select id="chartRange" class="field"><option value="24h">Dernières 24 h</option><option value="7d">7 derniers jours</option><option value="30d" selected>30 derniers jours</option><option value="90d">90 derniers jours</option><option value="all">Depuis le début</option></select></div></div><div id="chartSummary" class="grid chart-kpis"></div><div id="chartPlot"></div><div id="chartDetail" class="chart-detail" aria-live="polite"></div><p class="muted chart-footnote">Sélectionne une période en touchant ou en faisant glisser le graphique. Le montant principal et les détails se mettent à jour ensemble. Dépôts et résultats des paris restent séparés.</p></div></section>
 <section id="manage" class="hidden">
 <div class="card"><h2>✏️ Mettre à jour un match</h2><label>Match</label><select id="matchSelect" class="field"></select><label>Projection équipe à domicile / extérieure</label><div class="row"><input id="homePts" class="field" type="number" placeholder="Points équipe 1"><input id="awayPts" class="field" type="number" placeholder="Points équipe 2"></div><label>Joueurs / marchés / analyse</label><textarea id="matchNotes" class="field" rows="4" placeholder="Joueurs à suivre, points, rebonds, passes, blessures..."></textarea><label>Statut</label><select id="matchStatus" class="field"><option>À confirmer</option><option>Compositions confirmées</option><option>Joueur incertain</option><option>Absence importante</option></select><button class="btn primary" id="saveMatch">Enregistrer le match</button></div>
 <div class="card"><h2>📥 Importer un rapport / une sauvegarde</h2><p class="small">Importe un fichier JSON exporté depuis cette application pour restaurer ou mettre à jour tes données.</p><input id="importFile" type="file" accept="application/json" class="field"><button class="btn" id="resetBtn">Réinitialiser les données</button></div>
@@ -504,7 +509,10 @@ function renderPortfolioChart(){
  }
  const selectedIndex=chartBuckets.findIndex(item=>item.key===selected.key);
  const selectedX=x(selectedIndex);
- const selectedLine='<line x1="'+selectedX.toFixed(1)+'" y1="'+T+'" x2="'+selectedX.toFixed(1)+'" y2="'+(H-B)+'" stroke="#aab4c2" stroke-width="1" stroke-dasharray="3 4"/>';
+ const selectedValue=values[selectedIndex]??0;
+ const selectedValueLabel=metric==='bets'?String(Math.round(selectedValue)):(money(selectedValue));
+ const selectedLine='<line x1="'+selectedX.toFixed(1)+'" y1="'+T+'" x2="'+selectedX.toFixed(1)+'" y2="'+(H-B)+'" stroke="#f07819" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/>'+
+  (metric==='balance'?'<circle cx="'+selectedX.toFixed(1)+'" cy="'+y(selectedValue).toFixed(1)+'" r="10" fill="#f07819" fill-opacity=".14"/><circle cx="'+selectedX.toFixed(1)+'" cy="'+y(selectedValue).toFixed(1)+'" r="5.5" fill="#f07819" stroke="#fff" stroke-width="2.5"/>':'');
  const hits=chartBuckets.map((item,index)=>{
   const hitX=L+slot*index;
   const label=dateDetail(item.start);
@@ -514,8 +522,8 @@ function renderPortfolioChart(){
  const xLabels=labelIndexes.map(index=>'<text x="'+x(index).toFixed(1)+'" y="'+(H-15)+'" text-anchor="middle" font-size="10" fill="#8290a2">'+esc(dateLabel(chartBuckets[index].start))+'</text>').join('');
  const metricTitle=metric==='balance'?'Valeur de la bankroll':(metric==='deposits'?'Capital versé (initial + dépôts)':(metric==='results'?'Résultat net des paris':'Paris gagnés et perdus'));
  const legend=metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(metric==='results'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gain net</span><span><i style="background:#d95a62"></i>Perte nette</span></div>':'');
- const chartSvg='<div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f07819" stop-opacity=".24"/><stop offset="100%" stop-color="#f07819" stop-opacity="0"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cfd6e0" stroke-width="1"/>'+series+selectedLine+hits+xLabels+'</svg>'+legend+'</div>';
- $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+esc(metricTitle)+'</p>';
+ const chartSvg='<div class="chart-current"><div><small>'+esc(dateDetail(selected.start))+'</small><strong>'+esc(selectedValueLabel)+'</strong></div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f07819" stop-opacity=".28"/><stop offset="100%" stop-color="#f07819" stop-opacity=".015"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#d7dee8" stroke-width="1"/>'+series+selectedLine+hits+xLabels+'</svg>'+legend+'</div>';
+ $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+'Glisse horizontalement pour parcourir les périodes.</p>';
 
  const periodWinNet=selected.settled.reduce((sum,item)=>{
   const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
