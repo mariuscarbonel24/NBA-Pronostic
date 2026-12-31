@@ -325,7 +325,18 @@ body.dark-mode .live-score-status.error{color:#f0b77d}
  .refresh-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
  .refresh-actions .btn{width:100%!important;padding-left:9px;padding-right:9px;font-size:11px}
 }
-</style></head>
+</style><style id="courtside-performance">
+.tabs{background:rgba(246,248,251,.96);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.refresh-bar{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+section:not(.hidden){animation:tabFadeIn .14s ease-out both}
+@keyframes tabFadeIn{from{opacity:.84}to{opacity:1}}
+.page-viewport{transition:height .18s ease-out}
+.page-viewport.is-dragging{transition:none!important}
+.page-viewport section.swipe-moving,.page-viewport section.swipe-settling{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);contain:paint}
+.page-viewport section.swipe-settling{transition:transform .19s cubic-bezier(.2,.72,.22,1)!important}
+@media(prefers-reduced-motion:reduce){section:not(.hidden){animation:none!important}.page-viewport,.page-viewport section.swipe-settling{transition:none!important}}
+</style>
+</head>
 <body>
 <header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v24</div></div><div class="refresh-actions"><button class="btn" type="button" id="themeToggle" aria-pressed="false">🌙 Mode sombre</button><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></div></header>
 <main>
@@ -809,6 +820,7 @@ function clearSwipePanel(panel){
 }
 function finishSwipe(commit){
  if(!swipeState)return;
+ if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=null;}
  const current=swipeState.currentPanel,neighbor=swipeState.neighborPanel,target=swipeState.targetTab;
  if(swipeCleanupTimer)clearTimeout(swipeCleanupTimer);
  if(commit){openTab(target,{scroll:false});}
@@ -822,6 +834,8 @@ function finishSwipe(commit){
 }
 function settleSwipe(commit){
  if(!swipeState||!swipeState.horizontal)return;
+ if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=null;}
+ applySwipePosition();
  const stateAtRelease=swipeState;
  const width=swipeZone.clientWidth||window.innerWidth;
  const direction=stateAtRelease.targetIndex>stateAtRelease.currentIndex?1:-1;
@@ -834,11 +848,11 @@ function settleSwipe(commit){
  if(commit){
   current.style.transform='translate3d('+(direction===1?-width:width)+'px,0,0)';
   neighbor.style.transform='translate3d(0,0,0)';
-  swipeZone.style.height=neighbor.scrollHeight+'px';
+  swipeZone.style.height=stateAtRelease.neighborHeight+'px';
  }else{
   current.style.transform='translate3d(0,0,0)';
   neighbor.style.transform='translate3d('+(direction===1?width:-width)+'px,0,0)';
-  swipeZone.style.height=current.scrollHeight+'px';
+  swipeZone.style.height=stateAtRelease.currentHeight+'px';
  }
  swipeCleanupTimer=setTimeout(()=>finishSwipe(commit),300);
 }
@@ -849,6 +863,16 @@ swipeZone.addEventListener('touchstart',e=>{
  const touch=e.touches[0];
  swipeState={startX:touch.clientX,startY:touch.clientY,lastX:touch.clientX,startTime:Date.now(),horizontal:false};
 },{passive:true});
+function applySwipePosition(){
+ if(!swipeState||!swipeState.horizontal)return;
+ const width=swipeState.width;
+ const dxNow=swipeState.pendingX-swipeState.startX;
+ const direction=swipeState.targetIndex>swipeState.currentIndex?1:-1;
+ const limited=direction===1?Math.min(0,Math.max(-width,dxNow)):Math.max(0,Math.min(width,dxNow));
+ swipeState.currentPanel.style.transform='translate3d('+limited+'px,0,0)';
+ swipeState.neighborPanel.style.transform='translate3d('+(direction===1?width+limited:-width+limited)+'px,0,0)';
+}
+let swipeFrame=null;
 swipeZone.addEventListener('touchmove',e=>{
  if(!swipeState||!e.touches.length)return;
  const touch=e.touches[0],dx=touch.clientX-swipeState.startX,dy=touch.clientY-swipeState.startY;
@@ -867,6 +891,8 @@ swipeZone.addEventListener('touchmove',e=>{
   swipeState.targetTab=tabOrder[targetIndex];
   swipeState.currentPanel=currentPanel;
   swipeState.neighborPanel=neighborPanel;
+  swipeState.pendingX=touch.clientX;
+  swipeState.width=swipeZone.clientWidth||window.innerWidth;
   currentPanel.classList.add('swipe-moving');
   neighborPanel.classList.remove('hidden');
   neighborPanel.classList.add('swipe-moving');
@@ -877,29 +903,29 @@ swipeZone.addEventListener('touchmove',e=>{
   neighborPanel.style.top='0';
   neighborPanel.style.width='100%';
   neighborPanel.style.zIndex='2';
-  const width=swipeZone.clientWidth||window.innerWidth;
-  const direction=targetIndex>currentIndex?1:-1;
-  neighborPanel.style.transform='translate3d('+(direction===1?width:-width)+'px,0,0)';
+  const currentHeight=currentPanel.offsetHeight;
+  const nextHeight=neighborPanel.offsetHeight;
+  swipeState.currentHeight=currentHeight;
+  swipeState.neighborHeight=nextHeight;
+  swipeZone.style.height=Math.max(currentHeight,nextHeight)+'px';
   swipeZone.classList.add('is-dragging');
  }
  if(swipeState.horizontal){
   if(e.cancelable)e.preventDefault();
-  const width=swipeZone.clientWidth||window.innerWidth;
-  const dxNow=touch.clientX-swipeState.startX;
-  const direction=swipeState.targetIndex>swipeState.currentIndex?1:-1;
-  const limited=direction===1?Math.min(0,Math.max(-width,dxNow)):Math.max(0,Math.min(width,dxNow));
-  swipeState.currentPanel.style.transform='translate3d('+limited+'px,0,0)';
-  swipeState.neighborPanel.style.transform='translate3d('+(direction===1?width+limited:-width+limited)+'px,0,0)';
-  const progress=Math.min(1,Math.abs(limited)/width);
-  const currentHeight=swipeState.currentPanel.scrollHeight;
-  const nextHeight=swipeState.neighborPanel.scrollHeight;
-  swipeZone.style.height=(currentHeight+(nextHeight-currentHeight)*progress)+'px';
+  swipeState.pendingX=touch.clientX;
+  if(!swipeFrame){
+   swipeFrame=requestAnimationFrame(()=>{
+    swipeFrame=null;
+    applySwipePosition();
+   });
+  }
  }
 },{passive:false});
 swipeZone.addEventListener('touchend',e=>{
  if(!swipeState)return;
  if(!swipeState.horizontal){swipeState=null;return;}
  const touch=e.changedTouches&&e.changedTouches[0];
+ if(touch){swipeState.pendingX=touch.clientX;swipeState.lastX=touch.clientX;}
  const dx=touch?touch.clientX-swipeState.startX:swipeState.lastX-swipeState.startX;
  const elapsed=Math.max(1,Date.now()-swipeState.startTime);
  const width=swipeZone.clientWidth||window.innerWidth;
@@ -985,16 +1011,20 @@ function selectChartBucketFromPointer(clientX){
  cursor.setAttribute('opacity','1');
  const nearest=Math.max(0,Math.min(count-1,Math.round(position)));
  const bucket=buckets[nearest];
+ const bucketChanged=bucket.key!==lastChartPointerBucket;
  selectedChartBucket=bucket.key;
  lastChartPointerBucket=bucket.key;
- const currentDate=$('chartCurrentDate');
- const currentAmount=$('chartCurrentValue');
- if(currentDate)currentDate.textContent=dateDetail(bucket.start);
  const bucketValue=values[nearest]??0;
- if(currentAmount)currentAmount.textContent=metric==='bets'?String(Math.round(bucketValue)):money(bucketValue);
- const currentCapitalLabel=$('chartCurrentCapital');
- if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net déposé : '+money(bucketCapital);
- if(interaction.renderDetail)interaction.renderDetail(bucket);
+ const bucketCapital=capitalValues&&capitalValues.length?capitalValues[nearest]:0;
+ if(bucketChanged){
+  const currentDate=$('chartCurrentDate');
+  const currentAmount=$('chartCurrentValue');
+  if(currentDate)currentDate.textContent=dateDetail(bucket.start);
+  if(currentAmount)currentAmount.textContent=metric==='bets'?String(Math.round(bucketValue)):money(bucketValue);
+  const currentCapitalLabel=$('chartCurrentCapital');
+  if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net déposé : '+money(bucketCapital);
+  if(interaction.renderDetail)interaction.renderDetail(bucket);
+ }
 }
 function queueChartPointer(clientX){
  latestChartPointerX=clientX;
