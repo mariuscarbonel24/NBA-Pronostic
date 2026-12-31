@@ -61,6 +61,7 @@ if(state.bankroll.setupVersion!==bankrollSetupVersion){
  state.ticketDecisions={};
  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Initialisation bankroll 75 € non sauvegardée',e)}
 }
+if(!Array.isArray(state.bankroll.deposits))state.bankroll.deposits=[];
 if(!state.ticketDecisions||typeof state.ticketDecisions!=="object")state.ticketDecisions={};
 if(!Array.isArray(state.bankroll.snapshots)){let running=Number(state.bankroll.initial)||50;const baseDate=new Date(Date.now()-86400000).toISOString();state.bankroll.snapshots=[{date:baseDate,balance:running,label:"Départ"}];(state.bankroll.bets||[]).filter(b=>b.result&&b.result!=="pending").sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(b=>{running+=Number(b.appliedDelta)||0;state.bankroll.snapshots.push({date:b.date,balance:Number(running.toFixed(2)),label:b.ticket||"Résultat"})});if(Math.abs(running-Number(state.bankroll.balance))>0.009)state.bankroll.snapshots.push({date:new Date().toISOString(),balance:Number(state.bankroll.balance)||0,label:"Solde actuel"});}
 
