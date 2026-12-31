@@ -465,7 +465,8 @@ $('matches').innerHTML=orderedMatches.map(({m,i})=>{
 $('ticketPanels').innerHTML=state.tickets.map(renderTicket).join('');
 $('archives').innerHTML=state.archives.length?state.archives.map((a,i)=>`<div class="card"><b>${esc(a.date)}</b> — ${a.matches.length} matchs <button class="btn" data-view-archive="${i}">Voir</button></div>`).join(''):'<div class="empty">Aucune journée archivée.</div>';
 $('matchSelect').innerHTML=state.matches.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');
-renderPortfolioChart();
+selectedChartBucket='';
+ renderPortfolioChart();
 }
 function ticketDecisionKey(t){return `${state.ticketsDate||"current"}:${t.name}`}
 function renderTicket(t,i){
@@ -526,6 +527,31 @@ function updateBetAccounting(bet,label){
 }
 function recordSnapshot(label){if(!Array.isArray(state.bankroll.snapshots))state.bankroll.snapshots=[];const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==="pending").reduce((sum,b)=>sum+Number(b.stake||0),0);state.bankroll.snapshots.push({date:new Date().toISOString(),balance:Number(((Number(state.bankroll.balance)||0)+pendingValue).toFixed(2)),label:label||"Mise à jour"});}
 let activeChartInteraction=null;
+function renderChartDetail(selected,dateDetail,metricTitle){
+const periodWinNet=selected.settled.reduce((sum,item)=>{
+  const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
+  return sum+betNetProfit(b);
+ },0);
+ const detailEvents=selected.events.slice(-8).reverse();
+ const eventRows=detailEvents.length?detailEvents.map(item=>{
+  const amount=item.value||(item.amount===null?'':((item.amount>0?'+':'')+money(item.amount)));
+  const tone=item.amount>0?'good':(item.amount<0?'bad':'');
+  return '<div class="chart-activity-row"><span>'+esc(item.label)+'<br><small>'+esc(item.detail)+' · '+item.date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></span><b class="'+tone+'">'+amount+'</b></div>';
+ }).join(''):'<p class="muted small">Aucune opération enregistrée sur cette période.</p>';
+ const legacyNote=selected.legacy?'<p class="muted small">'+selected.legacy+' ancien(s) pari(s) sans date de règlement précise : affiché(s) à la date de placement.</p>':'';
+ $('chartDetail').innerHTML='<div class="chart-detail-head"><strong>'+esc(dateDetail(selected.start))+'</strong><span>'+esc(metricTitle)+'</span></div>'+
+  '<div class="chart-detail-grid">'+
+  '<div class="chart-detail-item"><small>Valeur du portefeuille</small><b>'+money(selected.balance)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Capital net déposé</small><b>'+money(selected.capitalNet)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Dépôts sur la période</small><b class="good">'+money(selected.depositTotal)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Retraits sur la période</small><b class="bad">'+money(selected.withdrawalTotal)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Résultat net des paris</small><b class="'+(periodWinNet>=0?'good':'bad')+'">'+(periodWinNet>0?'+':'')+money(periodWinNet)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris gagnés</small><b class="good">'+selected.wins+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris perdus</small><b class="bad">'+selected.losses+'</b></div>'+
+  '<div class="chart-detail-item"><small>Cash-outs</small><b>'+selected.cashouts+'</b></div>'+
+  '<div class="chart-detail-item"><small>Annulés · en attente placés</small><b>'+selected.voids+' · '+selected.pending+'</b></div>'+
+  '</div><div class="chart-activity"><div class="chart-activity-title">Activité de cette période</div>'+eventRows+'</div>'+legacyNote;
+}
 function renderPortfolioChart(){
  const bank=state.bankroll||{};
  const snapshots=(bank.snapshots||[]).map(item=>({raw:item,date:item&&item.date?new Date(item.date):null})).filter(item=>item.date&&Number.isFinite(item.date.getTime())).sort((a,b)=>a.date-b.date);
@@ -672,7 +698,7 @@ function renderPortfolioChart(){
  const slot=plotW/chartBuckets.length;
  const x=index=>L+slot*(index+.5);
  const y=value=>T+(maxValue-value)*(plotH/(maxValue-minValue));
- activeChartInteraction={buckets:chartBuckets,values:values.slice(),capitalValues:capitalValues.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail};
+ activeChartInteraction={buckets:chartBuckets,values:values.slice(),capitalValues:capitalValues.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail,renderDetail:bucket=>renderChartDetail(bucket,dateDetail,metricTitle)};
  const yTicks=[0,1,2,3,4].map(i=>minValue+(maxValue-minValue)*i/4);
  const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="#dfe8eb" stroke-width="2" stroke-dasharray="4 5"/><text x="'+(L-12)+'" y="'+(y(value)+5).toFixed(1)+'" text-anchor="end" font-size="16" font-weight="800" fill="#40516a">'+(metric==='bets'?Math.round(value).toLocaleString('fr-FR'):Math.round(value).toLocaleString('fr-FR')+' €')+'</text>').join('');
  const zeroY=y(0);
@@ -733,29 +759,7 @@ function renderPortfolioChart(){
  const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue">'+esc(selectedValueLabel)+'</strong>'+(metric==='balance'?'<small id="chartCurrentCapital">Capital net déposé : '+money(selected.capitalNet)+'</small>':'')+'</div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168b91" stop-opacity=".25"/><stop offset="68%" stop-color="#168b91" stop-opacity=".075"/><stop offset="100%" stop-color="#168b91" stop-opacity="0"/></linearGradient><linearGradient id="chartLineGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#35a9a0"/><stop offset="100%" stop-color="#087f86"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cbd6df" stroke-width="1.8"/>'+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".82"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="2.5" stroke-dasharray="5 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="13" fill="#168b91" fill-opacity=".19"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="7" fill="#087f86" stroke="#fff" stroke-width="3"/><circle id="chartTouchCapitalDot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selected.capitalNet).toFixed(2)+'" r="6" fill="#f39a45" stroke="#fff" stroke-width="2.5"/></g></svg>'+legend+'</div>';
  $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+'Glisse horizontalement pour parcourir les périodes.</p>';
 
- const periodWinNet=selected.settled.reduce((sum,item)=>{
-  const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
-  return sum+betNetProfit(b);
- },0);
- const detailEvents=selected.events.slice(-8).reverse();
- const eventRows=detailEvents.length?detailEvents.map(item=>{
-  const amount=item.value||(item.amount===null?'':((item.amount>0?'+':'')+money(item.amount)));
-  const tone=item.amount>0?'good':(item.amount<0?'bad':'');
-  return '<div class="chart-activity-row"><span>'+esc(item.label)+'<br><small>'+esc(item.detail)+' · '+item.date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></span><b class="'+tone+'">'+amount+'</b></div>';
- }).join(''):'<p class="muted small">Aucune opération enregistrée sur cette période.</p>';
- const legacyNote=selected.legacy?'<p class="muted small">'+selected.legacy+' ancien(s) pari(s) sans date de règlement précise : affiché(s) à la date de placement.</p>':'';
- $('chartDetail').innerHTML='<div class="chart-detail-head"><strong>'+esc(dateDetail(selected.start))+'</strong><span>'+esc(metricTitle)+'</span></div>'+
-  '<div class="chart-detail-grid">'+
-  '<div class="chart-detail-item"><small>Valeur du portefeuille</small><b>'+money(selected.balance)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Capital net déposé</small><b>'+money(selected.capitalNet)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Dépôts sur la période</small><b class="good">'+money(selected.depositTotal)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Retraits sur la période</small><b class="bad">'+money(selected.withdrawalTotal)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Résultat net des paris</small><b class="'+(periodWinNet>=0?'good':'bad')+'">'+(periodWinNet>0?'+':'')+money(periodWinNet)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris gagnés</small><b class="good">'+selected.wins+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris perdus</small><b class="bad">'+selected.losses+'</b></div>'+
-  '<div class="chart-detail-item"><small>Cash-outs</small><b>'+selected.cashouts+'</b></div>'+
-  '<div class="chart-detail-item"><small>Annulés · en attente placés</small><b>'+selected.voids+' · '+selected.pending+'</b></div>'+
-  '</div><div class="chart-activity"><div class="chart-activity-title">Activité de cette période</div>'+eventRows+'</div>'+legacyNote;
+ renderChartDetail(selected,dateDetail,metricTitle);
 }
 const stakeRates=[.03,.015,.005];
 const tabOrder=['today','tickets','create','bankroll','chart','history','manage'];
@@ -983,9 +987,11 @@ function selectChartBucketFromPointer(clientX){
  const currentDate=$('chartCurrentDate');
  const currentAmount=$('chartCurrentValue');
  if(currentDate)currentDate.textContent=dateDetail(bucket.start);
- if(currentAmount)currentAmount.textContent=metric==='bets'?String(Math.round(currentValue)):money(currentValue);
+ const bucketValue=values[nearest]??0;
+ if(currentAmount)currentAmount.textContent=metric==='bets'?String(Math.round(bucketValue)):money(bucketValue);
  const currentCapitalLabel=$('chartCurrentCapital');
  if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net déposé : '+money(currentCapital);
+ if(interaction.renderDetail)interaction.renderDetail(bucket);
 }
 function queueChartPointer(clientX){
  latestChartPointerX=clientX;
