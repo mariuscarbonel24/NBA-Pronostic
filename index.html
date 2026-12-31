@@ -624,6 +624,13 @@ if(state.bankroll.recoveredVisibleTicketsV1===true&&state.bankroll.recoveredVisi
  state.bankroll.recoveredVisibleTicketsV2=true;
  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Correction du capital initial non sauvegardée',e);}
 }
+// Correction ciblée des anciennes références du MI-FUN restauré, sans toucher au solde ni aux résultats.
+if(state.bankroll.miFunReferenceFixV1!==true){
+ const mi=(state.bankroll.bets||[]).find(b=>b.recovered===true&&b.ticket==='MI-FUN'&&Math.abs(Number(b.stake)-0.97)<0.001&&Math.abs(Number(b.odds)-5.39)<0.001);
+ if(mi){mi.balanceAtPlacement=100;mi.referencePct=1.5;mi.referenceStake=1.50;mi.stakePctOfBankroll=Number((Number(mi.stake)/100*100).toFixed(2));}
+ state.bankroll.miFunReferenceFixV1=true;
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Correction de la référence MI-FUN non sauvegardée',e);}
+}
 // Ajout ponctuel du FUN manuel perdu (31/12/2026) ; garde-fou anti-doublon.
 if(state.bankroll.recoveredVisibleTicketsV2===true&&state.bankroll.manualFunLost1068V1!==true){
  const already=Array.isArray(state.bankroll.bets)&&state.bankroll.bets.some(b=>b.recoveryId==='manual-fun-031-1068');
