@@ -58,7 +58,7 @@ if(!Array.isArray(state.bankroll.snapshots)){let running=Number(state.bankroll.i
 
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v8 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);
@@ -176,16 +176,18 @@ async function syncDailyAnalysis(force=false){
   const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'}});
   if(!response.ok)throw new Error('GitHub répond avec le statut '+response.status);
   const remote=await response.json();
-  if(!remote.date||!Array.isArray(remote.matches)||remote.matches.length!==9)throw new Error('Le fichier doit contenir les neuf matchs du jour.');
-  if(force||state.analysisVersion!==remote.version||!state.gameAnalysis){
-   state.gameAnalysis=remote;
-   state.analysisVersion=remote.version||'';
-   state.analysisSyncMessage='Projections à jour · '+(remote.version||remote.date);
-   try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){throw new Error('Projections reçues mais sauvegarde locale bloquée.');}
-  }else{
-   state.gameAnalysis=remote;
-   state.analysisSyncMessage='Déjà à jour · '+(remote.version||remote.date);
-  }
+  if(!remote.date||!Array.isArray(remote.matches)||remote.matches.length<1)throw new Error('Aucun match valide dans daily-matches.json.');
+  const previousDate=state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||'';
+  const isNewSlate=previousDate!==remote.date;
+  const previousMatches=Array.isArray(state.matches)?state.matches:[];
+  state.matches=remote.matches.map((item,index)=>{const id=Number(item.matchId)||index+1;const old=previousMatches.find(match=>Number(match.id)===id);return {id,name:String(item.team1||'Équipe 1')+' – '+String(item.team2||'Équipe 2'),time:item.time||'À confirmer',a:isNewSlate?null:(old?old.a:null),b:isNewSlate?null:(old?old.b:null),winner:isNewSlate?'À analyser':(old&&old.winner||'À analyser'),notes:item.injury||'Statut à vérifier',status:isNewSlate?'À confirmer':(old&&old.status||'À confirmer')};});
+  state.analysisDate=remote.date;
+  state.date=remote.date;
+  state.gameAnalysis=remote;
+  state.analysisVersion=remote.version||'';
+  state.analysisSyncMessage=(force?'Actualisé':'Synchronisé')+' · '+remote.matches.length+' match(s) · '+(remote.version||remote.date);
+  state.analysisLastUpdated=remote.updatedAt||new Date().toISOString();
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){throw new Error('Projections reçues mais sauvegarde locale bloquée.');}
   render();
  }catch(error){
   console.warn('Synchronisation des projections indisponible',error);
