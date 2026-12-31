@@ -1,24 +1,30 @@
 {
   "date": "2026-12-31",
-  "version": "2026-12-31-v2",
-  "updatedAt": "2026-12-31T12:58:29.216Z",
-  "bookmaker": "Winamax",
-  "oddsStatus": "Marchés Winamax à vérifier au moment de la sélection",
+  "version": "2026-12-31-v3",
+  "updatedAt": "2026-12-31T13:04:15.374Z",
+  "bookmaker": "Winamax France",
+  "oddsStatus": "Cote publique relevée via comparateur, à recontrôler dans Winamax avant validation",
   "tickets": [
     {
       "name": "SAFE",
-      "target": "Cote et marchés Winamax à vérifier",
-      "legs": []
+      "target": "1 sélection · mise de référence 5 € sur 100 €",
+      "legs": [
+        {
+          "name": "Indiana Pacers – Orlando Magic : moins de 217,5 points (total match)",
+          "odds": "1.74"
+        }
+      ]
     },
     {
       "name": "MI-SAFE",
-      "target": "Cote et marchés Winamax à vérifier",
+      "target": "Pas de 2e sélection suffisamment solide actuellement",
       "legs": []
     },
     {
       "name": "FUN",
-      "target": "Cote et marchés Winamax à vérifier",
+      "target": "Aucun pari spéculatif recommandé actuellement",
       "legs": []
     }
-  ]
+  ],
+  "oddsCheckedAt": "2026-12-31T12:05:00+01:00"
 }
