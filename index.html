@@ -461,6 +461,33 @@ body.app-shell .chart-current strong.good{color:var(--app-good)!important}
 body.app-shell .chart-current strong.bad{color:var(--app-bad)!important}
 body.app-shell .chart-detail-item b.good,body.app-shell .chart-detail-item b.bad,body.app-shell .stat.good,body.app-shell .stat.bad{font-weight:900!important}
 </style>
+<style id="courtside-color-hierarchy">
+/* Richer Courtside palette: clearer headings, section labels and navigation. */
+body.app-shell:not(.dark-mode){--app-accent:#e87924;--app-surface:#ffffff;--app-surface-2:#fff7ef;--app-ink:#18283a;--app-muted:#69788a;--app-line:#e4e8ee}
+body.app-shell:not(.dark-mode) header.app-header{background:linear-gradient(180deg,#fffaf4 0%,#f5f7fa 100%);border-bottom-color:#eadbc9}
+body.app-shell:not(.dark-mode) .app-brand-mark{background:linear-gradient(145deg,#f6a04d,#dc6818)}
+body.app-shell:not(.dark-mode) h1{color:#172b43!important}
+body.app-shell:not(.dark-mode) h2{color:#bd5c16!important}
+body.app-shell:not(.dark-mode) h3{color:#34516e!important}
+body.app-shell:not(.dark-mode) .card>h2,
+body.app-shell:not(.dark-mode) .chart-title-row h2{padding-bottom:8px;border-bottom:1px solid #f0dfce}
+body.app-shell:not(.dark-mode) .tabs.app-tabbar{background:#fffaf4;border-color:#eadbc9}
+body.app-shell:not(.dark-mode) .tabs.app-tabbar .nav-item.active{color:#c45d17;background:#ffead8}
+body.app-shell:not(.dark-mode) .tabs.app-tabbar .nav-create .nav-create-mark{background:linear-gradient(145deg,#f6a04d,#dc6818)}
+body.app-shell:not(.dark-mode) .chart-kpi,
+body.app-shell:not(.dark-mode) .chart-detail-item{background:#fffaf4;border-color:#f0e2d4}
+body.app-shell:not(.dark-mode) .notice{background:#fff4e8;border-color:#f2d2ad;color:#86501e}
+body.app-shell:not(.dark-mode) .tag{background:#edf2f7;color:#40546c}
+body.dark-mode.app-shell{--app-accent:#ff9a4d}
+body.dark-mode.app-shell h1{color:#f3f6fb!important}
+body.dark-mode.app-shell h2{color:#ffb36f!important}
+body.dark-mode.app-shell h3{color:#a9c2dc!important}
+body.dark-mode.app-shell .card>h2,
+body.dark-mode.app-shell .chart-title-row h2{padding-bottom:8px;border-bottom:1px solid #2b3a4b}
+body.dark-mode.app-shell .tabs.app-tabbar .nav-item.active{color:#ffb36f;background:rgba(255,154,77,.14)}
+body.dark-mode.app-shell .chart-kpi,
+body.dark-mode.app-shell .chart-detail-item{background:#172330;border-color:#2b3a4b}
+</style>
 </head>
 <body class="app-shell">
 <header class="app-header">
@@ -644,7 +671,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v43 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v44 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
