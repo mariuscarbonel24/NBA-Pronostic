@@ -1,9 +1,9 @@
 {
   "date": "2026-12-31",
-  "version": "2026-12-31-v7",
-  "updatedAt": "2026-12-31T13:26:24.589Z",
+  "version": "2026-12-31-v8",
+  "updatedAt": "2026-12-31T16:16:00+01:00",
   "bookmaker": "Winamax France",
-  "oddsStatus": "SAFE : cote de référence 1,74 à vérifier dans Winamax. MI-FUN et FUN : cotes indicatives estimées pour préparer les combinés ; la cote réelle combinée sera saisie par l'utilisateur avant enregistrement du pari.",
+  "oddsStatus": "SAFE : cote de référence 1,74 à vérifier dans Winamax. MI-FUN et FUN : cotes indicatives estimées ; les cotes réelles combinées doivent être vérifiées et saisies par l'utilisateur dans Winamax.",
   "tickets": [
     {
       "name": "SAFE",
@@ -22,28 +22,28 @@
     {
       "name": "MI-FUN",
       "minOdds": 3,
-      "target": "Combiné 3 matchs : Atlanta HT/FT + Harden 19,5+ points + Wembanyama 11,5+ rebonds · cote indicative ~4,34 (minimum exigé 3,00)",
+      "target": "NOUVEAU TICKET TEST – Combiné 3 totaux : Spurs–Hornets +207,5 · Nuggets–Timberwolves -230,5 · Heat–Thunder +229,5 · cote indicative ~5,12 (minimum exigé 3,00)",
       "legs": [
         {
-          "name": "Milwaukee Bucks – Atlanta Hawks",
-          "market": "RÉSULTAT MI-TEMPS / FIN DE MATCH : Atlanta mène à la mi-temps ET gagne le match",
-          "odds": "1.49",
-          "reason": "Pronostic publié à 1,49 ; Atlanta était annoncé favori face à Milwaukee, qui restait sur une série de 11 défaites. Marché plus exigeant qu'une simple victoire.",
-          "oddsStatus": "Cote d'article de pronostic, pas une capture du coupon Winamax ; estimation à vérifier."
-        },
-        {
-          "name": "LA Clippers – Cleveland Cavaliers",
-          "market": "JOUEUR – James Harden : plus de 19,5 points",
-          "odds": "1.62",
-          "reason": "Ligne 19,5 ; Harden avait marqué au moins 24 points lors de ses trois matchs précédents selon le pronostic du jour. PropLab indiquait 7/10 au-dessus de 19,5 sur ses dix derniers matchs, moyenne 21,7.",
-          "oddsStatus": "1,62 publié par un pronostiqueur ; pas une cote Winamax confirmée."
-        },
-        {
           "name": "San Antonio Spurs – Charlotte Hornets",
-          "market": "JOUEUR – Victor Wembanyama : plus de 11,5 rebonds",
-          "odds": "1.80",
-          "reason": "Moyenne 12,6 rebonds sur les dix derniers matchs ; ligne dépassée 8 fois sur 10 sur Oddsloft. À revalider avec le cinq de départ.",
-          "oddsStatus": "Prix indicatif estimé ; cote Winamax non vérifiée."
+          "market": "TOTAL DU MATCH : plus de 207,5 points",
+          "odds": "1.70",
+          "reason": "Projection du fichier NBA du jour : 109–100, soit 209 points, légèrement au-dessus de la référence de marché à 207,5. Écart limité : pari à considérer comme spéculatif.",
+          "oddsStatus": "Cote indicative de test, non vérifiée dans Winamax."
+        },
+        {
+          "name": "Denver Nuggets – Minnesota Timberwolves",
+          "market": "TOTAL DU MATCH : moins de 230,5 points",
+          "odds": "1.75",
+          "reason": "Projection du fichier NBA du jour : 114–116, soit 230 points, légèrement sous la référence de marché à 230,5. Statut OUT d'Anthony Edwards mentionné dans les données ; vérifier les compositions.",
+          "oddsStatus": "Cote indicative de test, non vérifiée dans Winamax."
+        },
+        {
+          "name": "Miami Heat – Oklahoma City Thunder",
+          "market": "TOTAL DU MATCH : plus de 229,5 points",
+          "odds": "1.72",
+          "reason": "Projection du fichier NBA du jour : 111–119, soit 230 points, juste au-dessus de la référence de marché à 229,5. Plusieurs absences du Thunder sont signalées ; vérifier les titulaires avant le match.",
+          "oddsStatus": "Cote indicative de test, non vérifiée dans Winamax."
         }
       ]
     },
@@ -83,5 +83,5 @@
       ]
     }
   ],
-  "oddsCheckedAt": "2026-12-31T14:24:00+01:00"
+  "oddsCheckedAt": "2026-12-31T16:16:00+01:00"
 }
