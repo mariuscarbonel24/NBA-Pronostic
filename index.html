@@ -364,7 +364,7 @@ section:not(.hidden){animation:none!important}
 <style id="courtside-native-app">
 :root{--app-bg:#f3f5f8;--app-surface:#fff;--app-surface-2:#f7f9fc;--app-ink:#172235;--app-muted:#7b8798;--app-line:#e4e9f0;--app-accent:#f07819;--app-good:#20a66b}
 html,body{min-height:100%;overscroll-behavior-y:none}
-body.app-shell{min-height:100vh;min-height:100dvh;padding-bottom:calc(86px + env(safe-area-inset-bottom));background:var(--app-bg);color:var(--app-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body.app-shell{min-height:100vh;min-height:100dvh;padding-bottom:0;background:var(--app-bg);color:var(--app-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
 body.dark-mode.app-shell{--app-bg:#0a1017;--app-surface:#121b25;--app-surface-2:#172330;--app-ink:#eff4fa;--app-muted:#91a0b4;--app-line:#263546;--app-accent:#ff8a36;background:var(--app-bg)}
 body.app-shell header.app-header{position:sticky;top:0;z-index:25;max-width:980px;width:100%;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;margin:0 auto;background:var(--app-bg);border-bottom:1px solid var(--app-line)}
 .app-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -540,7 +540,7 @@ function applyTheme(mode){
  const toggle=$('themeToggle');
  if(toggle){toggle.textContent=dark?'☀':'☾';toggle.setAttribute('aria-label',dark?'Passer en mode clair':'Passer en mode sombre');toggle.setAttribute('aria-pressed',dark?'true':'false');}
  const themeMeta=document.querySelector('meta[name="theme-color"]');
- if(themeMeta)themeMeta.setAttribute('content',dark?'#0b1118':'#ffffff');
+ if(themeMeta)themeMeta.setAttribute('content',dark?'#0a1017':'#f3f5f8');
 }
 let savedTheme='light';
 try{savedTheme=localStorage.getItem(THEME_KEY)==='dark'?'dark':'light'}catch(_){}
@@ -551,7 +551,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v30 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v31 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);const potentialNet=pending.reduce((s,b)=>s+Number(b.stake||0)*(Number(b.odds||0)-1),0);const potentialReturns=pending.reduce((s,b)=>s+Number(b.stake||0)*Number(b.odds||0),0);const projectedBalance=Number((balance+potentialReturns).toFixed(2));
