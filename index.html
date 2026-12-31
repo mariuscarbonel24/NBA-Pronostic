@@ -1,7 +1,15 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1118">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Courtside">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/court-mark.svg">
+<link rel="apple-touch-icon" href="/court-mark.svg">
 <title>NBA Courtside</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--panel:#ffffff;--muted:#626b76;--line:#dfe3e8;--accent:#ff7900;--blue:#ffad42;--gold:#9a6500;--red:#c62828}*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#171717;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}header{padding:24px 16px 14px;max-width:980px;margin:auto}h1{font-size:26px;margin:0 0 5px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{color:var(--muted);margin:6px 0}.muted{color:var(--muted);font-size:12px}main{max-width:980px;margin:auto;padding:0 12px 40px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 12px;position:sticky;top:0;background:#f5f6f8;z-index:5}.tabs button,.btn{border:1px solid var(--line);background:#ffffff;color:#171717;padding:11px 13px;border-radius:12px;cursor:pointer;white-space:nowrap;font-weight:600}.tabs button.active,.btn.primary{background:var(--accent);color:#171717;border-color:var(--accent)}button:active{transform:scale(.98)}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.card{background:#ffffff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 11px;box-shadow:0 2px 8px rgba(20,30,40,.04)}.stat{font-size:23px;font-weight:800}.good{color:#16803c}.warn{color:#9a6500}.bad{color:var(--red)}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#eef0f3;color:#303640;font-size:11px;margin:2px 3px 2px 0}.match{display:flex;justify-content:space-between;gap:10px;align-items:center}.score{font-size:21px;font-weight:800;color:var(--accent);white-space:nowrap}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{width:100%;background:#ffffff;color:#171717;border:1px solid var(--line);padding:11px;border-radius:10px;margin:5px 0 10px;font:inherit}.field:focus{outline:2px solid var(--blue)}label{font-size:12px;color:var(--muted)}.hidden{display:none!important}.ticket{border-left:4px solid var(--accent)}.ticket.mid{border-left-color:var(--gold)}.ticket.fun{border-left-color:#a66bd6}.pickrow{display:grid;grid-template-columns:1fr 85px 36px;gap:6px;align-items:center;margin:6px 0}.pickrow input{margin:0;min-width:0}.pickrow button{padding:9px}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}footer{color:var(--muted);font-size:11px;padding:20px 2px;line-height:1.5}textarea{resize:vertical}.notice{border:1px solid #f0c98e;background:#fff5e8;border-radius:12px;padding:11px;color:#70420b;font-size:12px;margin:10px 0}.empty{padding:16px;text-align:center;color:var(--muted)}.ticket-decision{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.take-panel{border:1px solid #f0c98e;background:#fffaf3;border-radius:12px;padding:12px;margin-top:10px}.take-panel .field{margin-bottom:8px}.decision-state{margin-top:10px;border-radius:10px;padding:10px;background:#eef7f0;color:#23613a;font-weight:650}.decision-state.pass{background:#f1f2f4;color:#59616b}.threshold-tag{background:#fff1df;color:#8a4700}
@@ -353,11 +361,95 @@ section:not(.hidden){animation:none!important}
 .chart-canvas svg{touch-action:none;user-select:none;-webkit-user-select:none}
 @media(prefers-reduced-motion:reduce){.page-viewport section.swipe-settling{transition:none!important}}
 </style>
+<style id="courtside-native-app">
+:root{--app-bg:#f3f5f8;--app-surface:#fff;--app-surface-2:#f7f9fc;--app-ink:#172235;--app-muted:#7b8798;--app-line:#e4e9f0;--app-accent:#f07819;--app-good:#20a66b}
+html,body{min-height:100%;overscroll-behavior-y:none}
+body.app-shell{min-height:100vh;min-height:100dvh;padding-bottom:calc(86px + env(safe-area-inset-bottom));background:var(--app-bg);color:var(--app-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body.dark-mode.app-shell{--app-bg:#0a1017;--app-surface:#121b25;--app-surface-2:#172330;--app-ink:#eff4fa;--app-muted:#91a0b4;--app-line:#263546;--app-accent:#ff8a36;background:var(--app-bg)}
+body.app-shell header.app-header{position:sticky;top:0;z-index:25;max-width:980px;width:100%;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;margin:0 auto;background:var(--app-bg);border-bottom:1px solid var(--app-line)}
+.app-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app-brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
+.app-brand-mark{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--app-accent);color:#fff;box-shadow:0 5px 13px rgba(240,120,25,.18)}
+.app-brand-copy{display:flex;flex-direction:column;min-width:0;gap:2px}
+.app-brand-copy strong{font-size:15px;line-height:1;font-weight:900;letter-spacing:.09em;color:var(--app-ink)}
+.app-brand-copy span{font-size:11px;color:var(--app-muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.app-icon-action{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--app-line);border-radius:14px;background:var(--app-surface);color:var(--app-ink);font-size:20px;font-weight:700;cursor:pointer;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+.app-icon-action:active{background:var(--app-surface-2)}
+.app-refresh-action{background:var(--app-accent);color:white;border-color:var(--app-accent);font-size:23px}
+.app-status-line{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:8px 2px 0;font-size:10px;line-height:1.3;color:var(--app-muted);font-weight:650}
+#lastRefreshLabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appBuildLabel{flex:none;font-size:9px;opacity:.72}
+body.app-shell main{max-width:980px;width:100%;margin:0 auto;padding:12px 14px calc(118px + env(safe-area-inset-bottom))}
+body.app-shell .page-viewport{overflow:hidden;touch-action:pan-y}
+body.app-shell .card{background:var(--app-surface);color:var(--app-ink);border:1px solid var(--app-line);border-radius:19px;box-shadow:none!important;padding:15px;margin-bottom:11px}
+body.app-shell h1,body.app-shell h2,body.app-shell h3,body.app-shell b,body.app-shell .stat{color:var(--app-ink)}
+body.app-shell p,body.app-shell .muted,body.app-shell label{color:var(--app-muted)}
+body.app-shell .stat{font-size:clamp(23px,6vw,30px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+body.app-shell .grid{gap:9px}
+body.app-shell .field{background:var(--app-surface-2);color:var(--app-ink);border:1px solid var(--app-line);border-radius:13px;min-height:46px}
+body.app-shell .btn{min-height:44px;border-radius:13px;border:1px solid var(--app-line);background:var(--app-surface-2);color:var(--app-ink);box-shadow:none!important;font-weight:750}
+body.app-shell .btn.primary{background:var(--app-accent);border-color:var(--app-accent);color:#fff}
+body.app-shell .notice,body.app-shell .take-panel{border-radius:15px}
+body.app-shell .analysis-projection>div,body.app-shell .analysis-team{border-radius:15px}
+body.app-shell .chart-dashboard{padding:16px}
+body.app-shell .chart-canvas{border-radius:18px;box-shadow:none!important}
+body.app-shell .chart-detail{border-radius:17px;box-shadow:none!important}
+body.app-shell footer{padding-bottom:10px}
+body.app-shell .tabs.app-tabbar{position:fixed!important;top:auto!important;bottom:0!important;left:50%!important;right:auto!important;transform:translateX(-50%);z-index:80;width:min(620px,calc(100% - 20px));max-width:620px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;overflow:visible;padding:8px 7px calc(8px + env(safe-area-inset-bottom));margin:0;border:1px solid var(--app-line);border-bottom:0;border-radius:21px 21px 0 0;background:var(--app-surface);box-shadow:0 -8px 30px rgba(13,23,37,.10)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.dark-mode.app-shell .tabs.app-tabbar{background:#121c27;border-color:#263648;box-shadow:0 -8px 28px rgba(0,0,0,.32)!important}
+body.app-shell .tabs.app-tabbar .nav-item{min-width:0;min-height:53px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border:0;border-radius:14px;background:transparent;color:var(--app-muted);font-size:10px;line-height:1.1;font-weight:750;transition:background .12s ease,color .12s ease!important;box-shadow:none!important;scroll-snap-align:none}
+body.app-shell .tabs.app-tabbar .nav-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.app-shell .tabs.app-tabbar .nav-item.active{color:var(--app-accent);background:color-mix(in srgb,var(--app-accent) 11%,transparent);border:0;box-shadow:none!important}
+body.app-shell .tabs.app-tabbar .nav-create .nav-create-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:var(--app-accent);color:#fff;font-size:23px;line-height:1;font-weight:500}
+body.app-shell .tabs.app-tabbar .nav-create.active{background:transparent;color:var(--app-accent)}
+body.app-shell .tabs.app-tabbar .nav-create.active .nav-create-mark{box-shadow:0 4px 11px rgba(240,120,25,.22)}
+.more-nav-backdrop{position:fixed;inset:0;z-index:69;background:rgba(4,9,15,.24);-webkit-tap-highlight-color:transparent}
+.more-nav-menu{position:fixed;z-index:85;right:12px;bottom:calc(81px + env(safe-area-inset-bottom));width:min(230px,calc(100% - 30px));padding:7px;border:1px solid var(--app-line);border-radius:17px;background:var(--app-surface);box-shadow:0 14px 40px rgba(0,0,0,.22)}
+.more-nav-menu button{width:100%;min-height:47px;display:flex;align-items:center;gap:11px;padding:9px 11px;border:0;border-radius:12px;background:transparent;color:var(--app-ink);text-align:left;font:inherit;font-weight:700}
+.more-nav-menu button:active{background:var(--app-surface-2)}
+.more-nav-menu button svg{width:20px;height:20px;fill:none;stroke:var(--app-muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more-nav-menu button.active{color:var(--app-accent);background:color-mix(in srgb,var(--app-accent) 10%,transparent)}
+body.app-shell .hidden{display:none!important}
+body.app-shell section:not(.hidden){animation:none!important}
+@media(min-width:700px){
+ body.app-shell main{padding-left:22px;padding-right:22px}
+ body.app-shell header.app-header{padding-left:22px;padding-right:22px}
+ body.app-shell .tabs.app-tabbar{bottom:12px!important;border-bottom:1px solid var(--app-line);border-radius:21px;padding-bottom:8px}
+ body.app-shell{padding-bottom:20px}
+ .more-nav-menu{bottom:calc(94px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){body.app-shell *,body.app-shell *::before,body.app-shell *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-<header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v24</div></div><div class="refresh-actions"><button class="btn" type="button" id="themeToggle" aria-pressed="false">🌙 Mode sombre</button><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></div></header>
+<body class="app-shell">
+<header class="app-header">
+ <div class="app-brand-row">
+  <div class="app-brand-lockup">
+   <div class="app-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="13"/><path d="M3.5 13h25M3.5 19h25M16 3v26M9 5.5c5 5 5 16 0 21M23 5.5c-5 5-5 16 0 21"/></svg></div>
+   <div class="app-brand-copy"><strong>COURTSIDE</strong><span id="dateLabel"></span></div>
+  </div>
+  <div class="app-header-actions">
+   <button class="app-icon-action" type="button" id="themeToggle" aria-label="Changer le thème" aria-pressed="false">☾</button>
+   <button class="app-icon-action app-refresh-action" type="button" id="refreshAllButton" aria-label="Actualiser les données">↻</button>
+  </div>
+ </div>
+ <div class="app-status-line"><span id="lastRefreshLabel">Dernière actualisation : au démarrage</span><span id="appBuildLabel">NBA Courtside · version 30</span></div>
+</header>
 <main>
-<nav class="tabs" role="tablist" aria-label="Navigation principale"><button class="active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today">🏀 Matchs</button><button id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets">🎟️ Tickets</button><button id="tab-create" role="tab" aria-selected="false" aria-controls="create" data-tab="create">✍️ Créer un ticket</button><button id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll">💶 Bankroll</button><button id="tab-chart" role="tab" aria-selected="false" aria-controls="chart" data-tab="chart">📈 Évolution</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="history" data-tab="history">📚 Historique</button><button id="tab-manage" role="tab" aria-selected="false" aria-controls="manage" data-tab="manage">⚙️ Gérer</button></nav>
+<nav class="tabs app-tabbar" role="tablist" aria-label="Navigation principale">
+ <button class="nav-item active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 19h16M12 3v18M5.5 4.5c5 4 5 11 0 15M18.5 4.5c-5 4-5 11 0 15"/></svg><span>Matchs</span></button>
+ <button class="nav-item" id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4h16a2 2 0 0 0 0-4v-2a2 2 0 0 0 0-4H4z"/><path d="M9 8v2m0 4v2m6-8v2m0 4v2"/></svg><span>Tickets</span></button>
+ <button class="nav-item nav-create" id="tab-create" role="tab" aria-selected="false" aria-controls="create" data-tab="create"><span class="nav-create-mark">＋</span><span>Créer</span></button>
+ <button class="nav-item" id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M8 15h.01M16 15h.01"/></svg><span>Bankroll</span></button>
+ <button class="nav-item" id="moreNavToggle" type="button" data-more-toggle aria-expanded="false" aria-controls="moreNavMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Plus</span></button>
+</nav>
+<div class="more-nav-backdrop hidden" id="moreNavBackdrop"></div>
+<div class="more-nav-menu hidden" id="moreNavMenu" aria-hidden="true">
+ <button type="button" data-tab="chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-5 3 2 5-7"/></svg><span>Évolution</span></button>
+ <button type="button" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Historique</span></button>
+ <button type="button" data-tab="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.6 2.8-2-.5a7.5 7.5 0 0 1-1.5.9l-.4 2h-3.2l-.4-2a7.5 7.5 0 0 1-1.5-.9l-2 .5-1.6-2.8 1-1.7A7.5 7.5 0 0 1 7 12l.3-2-1-1.7L7.9 5.5l2 .5a7.5 7.5 0 0 1 1.5-.9l.4-2H15l.4 2a7.5 7.5 0 0 1 1.5.9l2-.5 1.6 2.8-1 1.7.3 2z"/></svg><span>Gérer</span></button>
+</div>
 <div id="pageViewport" class="page-viewport"><section id="today">
 <div class="grid"><div class="card"><div class="muted">Matchs du programme</div><div class="stat" id="matchCount">9</div></div><div class="card"><div class="muted">Tickets du jour</div><div class="stat">3</div></div><div class="card"><div class="muted">Journées archivées</div><div class="stat" id="archiveCount">0</div></div></div>
 <div class="card live-score-panel" id="liveScoresPanel">
@@ -446,7 +538,7 @@ function applyTheme(mode){
  const dark=mode==='dark';
  document.body.classList.toggle('dark-mode',dark);
  const toggle=$('themeToggle');
- if(toggle){toggle.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';toggle.setAttribute('aria-pressed',dark?'true':'false');}
+ if(toggle){toggle.textContent=dark?'☀':'☾';toggle.setAttribute('aria-label',dark?'Passer en mode clair':'Passer en mode sombre');toggle.setAttribute('aria-pressed',dark?'true':'false');}
  const themeMeta=document.querySelector('meta[name="theme-color"]');
  if(themeMeta)themeMeta.setAttribute('content',dark?'#0b1118':'#ffffff');
 }
@@ -459,7 +551,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v29 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2026.12.31-v30 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);const potentialNet=pending.reduce((s,b)=>s+Number(b.stake||0)*(Number(b.odds||0)-1),0);const potentialReturns=pending.reduce((s,b)=>s+Number(b.stake||0)*Number(b.odds||0),0);const projectedBalance=Number((balance+potentialReturns).toFixed(2));
@@ -804,36 +896,60 @@ function renderPortfolioChart(){
 }
 const stakeRates=[.03,.015,.005];
 const tabOrder=['today','tickets','create','bankroll','chart','history','manage'];
+function closeMoreNavigation(){
+ const menu=$('moreNavMenu'),backdrop=$('moreNavBackdrop'),toggle=$('moreNavToggle');
+ if(menu)menu.classList.add('hidden');
+ if(backdrop)backdrop.classList.add('hidden');
+ if(menu)menu.setAttribute('aria-hidden','true');
+ if(toggle)toggle.setAttribute('aria-expanded','false');
+}
+function toggleMoreNavigation(){
+ const menu=$('moreNavMenu'),backdrop=$('moreNavBackdrop'),toggle=$('moreNavToggle');
+ const opening=menu.classList.contains('hidden');
+ menu.classList.toggle('hidden',!opening);
+ backdrop.classList.toggle('hidden',!opening);
+ menu.setAttribute('aria-hidden',opening?'false':'true');
+ toggle.setAttribute('aria-expanded',opening?'true':'false');
+}
 function openTab(tab,options={}){
  if(!tabOrder.includes(tab))return;
- const buttons=document.querySelectorAll('.tabs button[data-tab]');
- buttons.forEach(button=>{
+ document.querySelectorAll('.tabs button[data-tab],#moreNavMenu button[data-tab]').forEach(button=>{
   const selected=button.dataset.tab===tab;
   button.classList.toggle('active',selected);
   button.setAttribute('aria-selected',selected?'true':'false');
   button.tabIndex=selected?0:-1;
  });
+ const moreActive=['chart','history','manage'].includes(tab);
+ const moreToggle=$('moreNavToggle');
+ if(moreToggle){moreToggle.classList.toggle('active',moreActive);moreToggle.setAttribute('aria-pressed',moreActive?'true':'false');}
+ closeMoreNavigation();
  tabOrder.forEach(id=>{
   const panel=$(id);
   if(panel){panel.classList.toggle('hidden',id!==tab);panel.setAttribute('aria-hidden',id===tab?'false':'true');}
  });
- const activeButton=document.querySelector('.tabs button[data-tab="'+tab+'"]');
- const nav=document.querySelector('.tabs');
- if(activeButton&&nav){
-  const navRect=nav.getBoundingClientRect(),buttonRect=activeButton.getBoundingClientRect();
-  if(buttonRect.left<navRect.left||buttonRect.right>navRect.right)activeButton.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
- }
  if(options.scroll!==false&&window.scrollY>0)window.scrollTo({top:0,behavior:'auto'});
 }
 const tabsNav=document.querySelector('.tabs');
-tabsNav.addEventListener('click',e=>{const button=e.target.closest('[data-tab]');if(button)openTab(button.dataset.tab);});
+tabsNav.addEventListener('click',e=>{
+ const button=e.target.closest('[data-tab]');
+ if(button){openTab(button.dataset.tab);return;}
+ if(e.target.closest('[data-more-toggle]'))toggleMoreNavigation();
+});
+$('moreNavMenu').addEventListener('click',e=>{
+ const button=e.target.closest('[data-tab]');
+ if(button)openTab(button.dataset.tab);
+});
+$('moreNavBackdrop').addEventListener('click',closeMoreNavigation);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoreNavigation();});
 tabsNav.addEventListener('keydown',e=>{
  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
- const current=tabOrder.indexOf(document.querySelector('.tabs button.active')?.dataset.tab);
+ const primary=['today','tickets','create','bankroll'];
+ const current=primary.indexOf(document.querySelector('.tabs button[data-tab].active')?.dataset.tab);
+ if(current<0)return;
  const direction=e.key==='ArrowRight'?1:-1;
- const next=Math.min(tabOrder.length-1,Math.max(0,current+direction));
- const button=document.querySelector('.tabs button[data-tab="'+tabOrder[next]+'"]');
- if(button){e.preventDefault();openTab(tabOrder[next]);button.focus();}
+ const next=Math.min(primary.length-1,Math.max(0,current+direction));
+ const button=document.querySelector('.tabs button[data-tab="'+primary[next]+'"]');
+ if(button){e.preventDefault();openTab(primary[next]);button.focus();}
 });
 const swipeZone=$('pageViewport');
 let swipeState=null;
@@ -1277,5 +1393,12 @@ document.addEventListener('visibilitychange',()=>{
   if(Date.now()-last>10*60*1000)refreshAllData(false);
  }
 });
-})();
+})(); 
+</script>
+<script>
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(error=>console.warn('Installation Courtside indisponible',error));
+ });
+}
 </script></body></html>
