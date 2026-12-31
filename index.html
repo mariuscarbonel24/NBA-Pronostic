@@ -140,12 +140,73 @@ section:not(.hidden){animation:sectionEnter .22s cubic-bezier(.2,.7,.25,1) both}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* NBA COURTSIDE · depth, chart and true finger-following transitions */
+.card{box-shadow:0 10px 28px rgba(24,38,58,.075),0 2px 6px rgba(24,38,58,.035);border-color:#e1e7ef}
+.tabs{box-shadow:0 9px 24px rgba(24,38,58,.085),0 2px 5px rgba(24,38,58,.035)}
+.refresh-bar{box-shadow:0 8px 22px rgba(24,38,58,.07)}
+.btn{box-shadow:0 3px 8px rgba(24,38,58,.065),0 1px 2px rgba(24,38,58,.035)}
+.btn.primary{box-shadow:0 6px 15px rgba(232,108,18,.24),0 2px 5px rgba(232,108,18,.12)}
+.analysis-team,.analysis-projection>div{box-shadow:0 3px 10px rgba(24,38,58,.035)}
+.page-viewport{position:relative;overflow:hidden;touch-action:pan-y;transition:height .28s cubic-bezier(.22,.7,.25,1);will-change:height}
+.page-viewport.is-dragging{transition:none}
+.page-viewport section.swipe-moving{animation:none!important;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.page-viewport section.swipe-settling{transition:transform .28s cubic-bezier(.22,.75,.2,1);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.chart-dashboard{padding:17px}
+.chart-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.chart-title-row h2{margin-bottom:4px}
+.chart-title-row p{margin:0}
+.chart-live-tag{flex:none;padding:6px 8px;border-radius:8px;background:#fff2e4;color:#a55412;font-size:9px;font-weight:850;letter-spacing:.07em}
+.chart-controls{display:grid;grid-template-columns:1.15fr .85fr .95fr;gap:8px;margin:17px 0 14px}
+.chart-controls>div{min-width:0}
+.chart-controls label{display:block;margin:0 0 4px 2px;font-size:10px}
+.chart-controls .field{margin:0;min-width:0;padding:10px 9px;font-size:12px;background:#fbfcfe}
+.chart-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.chart-kpi{padding:11px 10px;margin:0;border-radius:14px;box-shadow:0 4px 12px rgba(24,38,58,.045)}
+.chart-kpi .muted{font-size:10px;font-weight:650;line-height:1.3}
+.chart-kpi .stat{font-size:clamp(16px,3.8vw,22px);margin-top:5px}
+.chart-kpi .chart-kpi-sub{font-size:9px;color:#8a95a5;margin-top:3px}
+.chart-canvas{position:relative;overflow:hidden;border:1px solid #e8edf3;border-radius:17px;background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%);padding:9px 5px 5px;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(24,38,58,.04)}
+.chart-canvas svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.chart-hit{cursor:pointer;outline:none}
+.chart-hit:focus{stroke:#f07819;stroke-width:2;stroke-dasharray:4 3}
+.chart-detail{margin-top:12px;padding:14px;border:1px solid #e6ebf2;border-radius:15px;background:linear-gradient(145deg,#fbfcfe,#fff);box-shadow:0 5px 15px rgba(24,38,58,.04)}
+.chart-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:11px}
+.chart-detail-head strong{font-size:14px;color:#243247}
+.chart-detail-head span{font-size:10px;color:#8490a0;text-align:right}
+.chart-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.chart-detail-item{padding:9px;background:#fff;border:1px solid #edf0f4;border-radius:11px;min-width:0}
+.chart-detail-item small{display:block;color:#788497;font-size:9px;font-weight:700;line-height:1.3}
+.chart-detail-item b{display:block;color:#243247;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.chart-activity{margin-top:12px;border-top:1px solid #e9edf3;padding-top:10px}
+.chart-activity-title{font-size:11px;font-weight:800;color:#344054;margin-bottom:6px}
+.chart-activity-row{display:flex;justify-content:space-between;gap:9px;padding:7px 0;border-bottom:1px solid #f0f2f5;font-size:11px}
+.chart-activity-row:last-child{border-bottom:0}
+.chart-activity-row span:first-child{min-width:0;overflow-wrap:anywhere;color:#596579}
+.chart-activity-row b{flex:none;color:#27364a}
+.chart-footnote{font-size:10px;line-height:1.5;margin:10px 2px 0}
+.chart-legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 5px 0;font-size:10px;color:#707d90}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+@media(max-width:520px){
+ .chart-dashboard{padding:14px}
+ .chart-controls{grid-template-columns:1fr 1fr;gap:7px}
+ .chart-controls>div:first-child{grid-column:1/-1}
+ .chart-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .chart-kpi{padding:10px}
+ .chart-detail{padding:12px}
+ .chart-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chart-live-tag{font-size:8px;padding:5px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-viewport,.page-viewport section.swipe-settling{transition:none!important}
+}
 </style></head>
 <body>
 <header><h1>🏀 NBA COURTSIDE</h1><p>Analyses · tickets · bankroll · historique</p><p class="muted" id="dateLabel"></p><div class="refresh-bar"><div><b id="lastRefreshLabel">Dernière actualisation : au démarrage</b><div class="muted" id="appBuildLabel">Version 2026.12.31-v9</div></div><button class="btn primary" id="refreshAllButton">↻ Tout actualiser</button></div></header>
 <main>
 <nav class="tabs" role="tablist" aria-label="Navigation principale"><button class="active" id="tab-today" role="tab" aria-selected="true" aria-controls="today" data-tab="today">🏀 Matchs</button><button id="tab-tickets" role="tab" aria-selected="false" aria-controls="tickets" data-tab="tickets">🎟️ Tickets</button><button id="tab-bankroll" role="tab" aria-selected="false" aria-controls="bankroll" data-tab="bankroll">💶 Bankroll</button><button id="tab-history" role="tab" aria-selected="false" aria-controls="history" data-tab="history">📚 Historique</button><button id="tab-chart" role="tab" aria-selected="false" aria-controls="chart" data-tab="chart">📈 Évolution</button><button id="tab-manage" role="tab" aria-selected="false" aria-controls="manage" data-tab="manage">⚙️ Gérer</button></nav>
-<section id="today">
+<div id="pageViewport" class="page-viewport"><section id="today">
 <div class="grid"><div class="card"><div class="muted">Matchs du programme</div><div class="stat" id="matchCount">9</div></div><div class="card"><div class="muted">Tickets du jour</div><div class="stat">3</div></div><div class="card"><div class="muted">Journées archivées</div><div class="stat" id="archiveCount">0</div></div></div>
 <div class="notice" id="analysisNotice">Projections et statistiques à actualiser. Vérifie les compositions officielles avant le coup d’envoi.</div>
 <div class="row analysis-toolbar"><button class="btn primary" id="refreshDailyAnalysis">↻ Actualiser projections</button><span class="muted small" id="analysisSyncInfo">Chargement des projections…</span></div>
@@ -158,11 +219,11 @@ section:not(.hidden){animation:sectionEnter .22s cubic-bezier(.2,.7,.25,1) both}
 </section>
 <section id="bankroll" class="hidden"><div id="bankrollPanel" class="card"></div><div id="betHistory"></div></section>
 <section id="history" class="hidden"><div class="card"><h2>📚 Historique</h2><p class="muted">Sauvegardé sur cet appareil, dans ce navigateur.</p><div id="archives"></div></div></section>
-<section id="chart" class="hidden"><div class="card"><h2>📈 Évolution du portefeuille</h2><p class="muted">Suivi de ta bankroll depuis le capital de départ, avec les dépôts complémentaires suivis séparément des gains et pertes de paris.</p><div id="chartSummary" class="grid"></div><div id="chartPlot"></div><p class="muted">Le graphique est enregistré localement sur cet appareil. Les paris en attente ne modifient pas la courbe.</p></div></section>
+<section id="chart" class="hidden"><div class="card chart-dashboard"><div class="chart-title-row"><div><h2>📈 Évolution du portefeuille</h2><p class="muted">Analyse ta bankroll, tes dépôts et tes résultats dans le temps.</p></div><span class="chart-live-tag">SUIVI PERSONNEL</span></div><div class="chart-controls"><div><label for="chartMetric">Indicateur</label><select id="chartMetric" class="field"><option value="balance">Valeur de la bankroll</option><option value="deposits">Dépôts</option><option value="results">Résultat net des paris</option><option value="bets">Paris gagnés / perdus</option></select></div><div><label for="chartGranularity">Afficher par</label><select id="chartGranularity" class="field"><option value="hour">Heures</option><option value="day" selected>Jours</option><option value="week">Semaines</option></select></div><div><label for="chartRange">Période</label><select id="chartRange" class="field"><option value="24h">Dernières 24 h</option><option value="7d">7 derniers jours</option><option value="30d" selected>30 derniers jours</option><option value="90d">90 derniers jours</option><option value="all">Depuis le début</option></select></div></div><div id="chartSummary" class="grid chart-kpis"></div><div id="chartPlot"></div><div id="chartDetail" class="chart-detail" aria-live="polite"></div><p class="muted chart-footnote">Touche un point ou une barre du graphique pour afficher le détail de la période. Les dépôts sont séparés des gains et pertes des paris.</p></div></section>
 <section id="manage" class="hidden">
 <div class="card"><h2>✏️ Mettre à jour un match</h2><label>Match</label><select id="matchSelect" class="field"></select><label>Projection équipe à domicile / extérieure</label><div class="row"><input id="homePts" class="field" type="number" placeholder="Points équipe 1"><input id="awayPts" class="field" type="number" placeholder="Points équipe 2"></div><label>Joueurs / marchés / analyse</label><textarea id="matchNotes" class="field" rows="4" placeholder="Joueurs à suivre, points, rebonds, passes, blessures..."></textarea><label>Statut</label><select id="matchStatus" class="field"><option>À confirmer</option><option>Compositions confirmées</option><option>Joueur incertain</option><option>Absence importante</option></select><button class="btn primary" id="saveMatch">Enregistrer le match</button></div>
 <div class="card"><h2>📥 Importer un rapport / une sauvegarde</h2><p class="small">Importe un fichier JSON exporté depuis cette application pour restaurer ou mettre à jour tes données.</p><input id="importFile" type="file" accept="application/json" class="field"><button class="btn" id="resetBtn">Réinitialiser les données</button></div>
-</section>
+</section></div>
 <footer>Les tickets du jour sont synchronisés depuis le fichier quotidien publié sur GitHub à l’ouverture ou à l’actualisation de la page. La bankroll et l’historique des résultats restent enregistrés localement sur cet appareil. Les données NBA et les cotes ne sont pas un flux temps réel. Aucun pari n’est sûr : ne mise jamais pour récupérer une perte.</footer>
 </main>
 <script>
@@ -183,6 +244,7 @@ const schedule=[
 const initial={date:'31/12/2026',matches:schedule.map((m,i)=>({id:i+1,name:m.name,time:m.time,a:null,b:null,winner:'À analyser',notes:m.note,status:'À confirmer'})),tickets:[{name:'SAFE',target:'Cote à confirmer sur Winamax',legs:[]},{name:'MI-FUN',target:'Cote à confirmer sur Winamax',legs:[]},{name:'FUN',target:'Cote à confirmer sur Winamax',legs:[]}],archives:[],bankroll:{initial:65,balance:65,bets:[],deposits:[],snapshots:[{date:new Date().toISOString(),balance:65,label:'Départ · 65 €'}]}};
 let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')||initial}catch(e){state=initial}
 let syncMessage='';
+let selectedChartBucket='';
 if(!state.bankroll)state.bankroll={initial:50,balance:50,bets:[]};
 if(!Array.isArray(state.bankroll.bets))state.bankroll.bets=[];
 if(!Array.isArray(state.bankroll.deposits))state.bankroll.deposits=[];
@@ -274,16 +336,211 @@ function renderTicket(t,i){
 function combined(t){const legs=t.legs||[];if(!legs.length||legs.some(l=>!(Number(l.odds)>1)))return null;return legs.reduce((v,l)=>v*Number(l.odds),1)}
 function money(n){return Number(n||0).toFixed(2).replace('.',',')+' €'}
 function recordSnapshot(label){if(!Array.isArray(state.bankroll.snapshots))state.bankroll.snapshots=[];const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==="pending").reduce((sum,b)=>sum+Number(b.stake||0),0);state.bankroll.snapshots.push({date:new Date().toISOString(),balance:Number(((Number(state.bankroll.balance)||0)+pendingValue).toFixed(2)),label:label||"Mise à jour"});}
-function renderPortfolioChart(){const snapshots=(state.bankroll.snapshots||[]).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));const balance=Number(state.bankroll.balance)||0;const depositsTotal=(state.bankroll.deposits||[]).reduce((sum,d)=>sum+Number(d.amount||0),0);const contributed=Number(state.bankroll.initial||0)+depositsTotal;const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==='pending').reduce((sum,b)=>sum+Number(b.stake||0),0);const change=balance+pendingValue-contributed;const pct=contributed>0?change/contributed*100:0;$('chartSummary').innerHTML=`<div class="card"><div class="muted">Capital de départ</div><div class="stat">${money(state.bankroll.initial)}</div></div><div class="card"><div class="muted">Dépôts complémentaires</div><div class="stat">${money(depositsTotal)}</div></div><div class="card"><div class="muted">Total versé</div><div class="stat">${money(contributed)}</div></div><div class="card"><div class="muted">Portefeuille actuel</div><div class="stat">${money(balance)}</div></div><div class="card"><div class="muted">Performance nette hors dépôts</div><div class="stat ${change>=0?'good':'bad'}">${change>=0?'+':''}${money(change)} (${pct>=0?'+':''}${pct.toFixed(1).replace('.',',')} %)</div></div>`;if(!snapshots.length){$('chartPlot').innerHTML='<div class="empty">Aucune donnée à afficher.</div>';return;}const values=snapshots.map(p=>Number(p.balance)||0);const min=Math.min(...values,Number(state.bankroll.initial)||100);const max=Math.max(...values,Number(state.bankroll.initial)||100);const pad=Math.max((max-min)*.22,2);const lo=min-pad,hi=max+pad;const W=720,H=290,L=58,R=20,T=24,B=44;const x=i=>L+(snapshots.length===1?(W-L-R)/2:i*(W-L-R)/(snapshots.length-1));const y=v=>T+(hi-v)*(H-T-B)/(hi-lo);const pts=snapshots.map((p,i)=>`${x(i).toFixed(1)},${y(Number(p.balance)||0).toFixed(1)}`).join(' ');const area=`${L},${H-B} ${pts} ${x(snapshots.length-1).toFixed(1)},${H-B}`;const ticks=[lo,(lo+hi)/2,hi];const ygrid=ticks.map(v=>`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e8ebef" stroke-dasharray="4 5"/><text x="${L-9}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#77808b">${Math.round(v)}€</text>`).join('');const circles=snapshots.map((p,i)=>`<circle cx="${x(i)}" cy="${y(Number(p.balance)||0)}" r="${i===snapshots.length-1?6:3.5}" fill="#ff7900" stroke="#fff" stroke-width="2"><title>${new Date(p.date).toLocaleString('fr-FR')} · ${money(p.balance)} · ${esc(p.label||'')}</title></circle>`).join('');const first=new Date(snapshots[0].date).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});const last=new Date(snapshots[snapshots.length-1].date).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});$('chartPlot').innerHTML=`<div style="width:100%;overflow:hidden;border:1px solid #edf0f3;border-radius:16px;background:linear-gradient(180deg,#fff,#fffaf5);padding:8px 4px"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique de l'évolution de la bankroll" style="width:100%;height:auto;display:block"><defs><linearGradient id="portfolioFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff7900" stop-opacity=".25"/><stop offset="100%" stop-color="#ff7900" stop-opacity="0"/></linearGradient></defs>${ygrid}<polygon points="${area}" fill="url(#portfolioFill)"/><polyline points="${pts}" fill="none" stroke="#ff7900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${circles}<text x="${L}" y="${H-12}" font-size="11" fill="#77808b">${first}</text><text x="${W-R}" y="${H-12}" text-anchor="end" font-size="11" fill="#77808b">${last}</text></svg></div><p class="muted">${snapshots.length} point(s) de suivi · Dernier solde : <b>${money(balance)}</b></p>`;}
+function renderPortfolioChart(){
+ const bank=state.bankroll||{};
+ const snapshots=(bank.snapshots||[]).map(item=>({raw:item,date:item&&item.date?new Date(item.date):null})).filter(item=>item.date&&Number.isFinite(item.date.getTime())).sort((a,b)=>a.date-b.date);
+ const deposits=(bank.deposits||[]).map(item=>({raw:item,date:item&&item.date?new Date(item.date):null})).filter(item=>item.date&&Number.isFinite(item.date.getTime()));
+ const bets=(bank.bets||[]).map(item=>{
+  const placed=item&&item.date?new Date(item.date):null;
+  const hasResolved=!!(item&&item.resolvedAt);
+  const resolved=hasResolved?new Date(item.resolvedAt):placed;
+  return {raw:item,placed:placed&&Number.isFinite(placed.getTime())?placed:null,resolved:resolved&&Number.isFinite(resolved.getTime())?resolved:null,legacy:!!(item&&item.result!=='pending'&&!hasResolved)};
+ }).filter(item=>item.placed);
+ const settled=bets.filter(item=>item.raw.result&&item.raw.result!=='pending');
+ const pending=bets.filter(item=>item.raw.result==='pending');
+ const allNet=settled.reduce((sum,item)=>{
+  const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
+  if(b.result==='won')return sum+stake*Math.max(0,odds-1);
+  if(b.result==='lost')return sum-stake;
+  return sum;
+ },0);
+ const totalDeposits=deposits.reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0);
+ const wins=settled.filter(item=>item.raw.result==='won').length;
+ const losses=settled.filter(item=>item.raw.result==='lost').length;
+ const voids=settled.filter(item=>item.raw.result==='void').length;
+ const balance=Number(bank.balance)||0;
+ const pendingStake=pending.reduce((sum,item)=>sum+(Number(item.raw.stake)||0),0);
+ $('chartSummary').innerHTML=[
+  '<div class="card chart-kpi"><div class="muted">Total des dépôts</div><div class="stat">'+money(totalDeposits)+'</div><div class="chart-kpi-sub">'+deposits.length+' versement(s)</div></div>',
+  '<div class="card chart-kpi"><div class="muted">Gains nets des paris</div><div class="stat '+(allNet>=0?'good':'bad')+'">'+(allNet>0?'+':'')+money(allNet)+'</div><div class="chart-kpi-sub">hors dépôts</div></div>',
+  '<div class="card chart-kpi"><div class="muted">Paris gagnés</div><div class="stat good">'+wins+'</div><div class="chart-kpi-sub">réglés</div></div>',
+  '<div class="card chart-kpi"><div class="muted">Paris perdus</div><div class="stat bad">'+losses+'</div><div class="chart-kpi-sub">'+voids+' annulé(s)</div></div>'
+ ].join('');
+
+ const metric=$('chartMetric')?$('chartMetric').value:'balance';
+ const unit=$('chartGranularity')?$('chartGranularity').value:'day';
+ const range=$('chartRange')?$('chartRange').value:'30d';
+ const now=new Date();
+ const rangeMs={'24h':86400000,'7d':7*86400000,'30d':30*86400000,'90d':90*86400000};
+ const allDates=snapshots.map(item=>item.date.getTime()).concat(deposits.map(item=>item.date.getTime()),bets.map(item=>(item.resolved||item.placed).getTime()));
+ let rangeStart=range==='all'?(allDates.length?Math.min.apply(null,allDates):now.getTime()-86400000):now.getTime()-(rangeMs[range]||30*86400000);
+ if(rangeStart>now.getTime())rangeStart=now.getTime()-86400000;
+ const floorBucket=date=>{
+  const d=new Date(date);
+  if(unit==='hour'){d.setMinutes(0,0,0);}
+  else if(unit==='day'){d.setHours(0,0,0,0);}
+  else{d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));}
+  return d;
+ };
+ const nextBucket=date=>{
+  const d=new Date(date);
+  if(unit==='hour')d.setHours(d.getHours()+1);
+  else if(unit==='day')d.setDate(d.getDate()+1);
+  else d.setDate(d.getDate()+7);
+  return d;
+ };
+ let cursor=floorBucket(new Date(rangeStart));
+ const buckets=[];
+ let guard=0;
+ while(cursor.getTime()<=now.getTime()&&guard<20000){
+  const next=nextBucket(cursor);
+  buckets.push({key:String(cursor.getTime()),start:new Date(cursor),next:next});
+  cursor=next;guard++;
+ }
+ let capped=false;
+ if(buckets.length>240){buckets.splice(0,buckets.length-240);capped=true;}
+ if(!buckets.length){
+  const base=floorBucket(now);
+  buckets.push({key:String(base.getTime()),start:base,next:nextBucket(base)});
+ }
+ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
+ let snapshotIndex=0,lastBalance=Number(bank.initial)||0;
+ const chartBuckets=buckets.map(bucket=>{
+  const from=Math.max(effectiveStart,bucket.start.getTime());
+  const to=Math.min(now.getTime()+1,bucket.next.getTime());
+  while(snapshotIndex<snapshots.length&&snapshots[snapshotIndex].date.getTime()<to){
+   lastBalance=Number(snapshots[snapshotIndex].raw.balance)||0;
+   snapshotIndex++;
+  }
+  const bucketDeposits=deposits.filter(item=>item.date.getTime()>=from&&item.date.getTime()<to);
+  const bucketPlaced=bets.filter(item=>item.placed.getTime()>=from&&item.placed.getTime()<to);
+  const bucketSettled=settled.filter(item=>item.resolved&&item.resolved.getTime()>=from&&item.resolved.getTime()<to);
+  const depositTotal=bucketDeposits.reduce((sum,item)=>sum+(Number(item.raw.amount)||0),0);
+  const net=bucketSettled.reduce((sum,item)=>{
+   const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
+   if(b.result==='won')return sum+stake*Math.max(0,odds-1);
+   if(b.result==='lost')return sum-stake;
+   return sum;
+  },0);
+  const periodWins=bucketSettled.filter(item=>item.raw.result==='won').length;
+  const periodLosses=bucketSettled.filter(item=>item.raw.result==='lost').length;
+  const periodVoids=bucketSettled.filter(item=>item.raw.result==='void').length;
+  const periodPending=bucketPlaced.filter(item=>item.raw.result==='pending').length;
+  const legacyCount=bucketSettled.filter(item=>item.legacy).length;
+  const events=[];
+  bucketDeposits.forEach(item=>events.push({date:item.date,label:'Dépôt ajouté',detail:'Versement',amount:Number(item.raw.amount)||0}));
+  bucketPlaced.filter(item=>item.raw.result==='pending').forEach(item=>events.push({date:item.placed,label:'Ticket engagé · '+(item.raw.ticket||'Paris'),detail:'En attente',amount:-(Number(item.raw.stake)||0)}));
+  bucketSettled.forEach(item=>{
+   const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
+   const result=b.result==='won'?'Gagné':(b.result==='lost'?'Perdu':'Annulé');
+   const netChange=b.result==='won'?stake*Math.max(0,odds-1):(b.result==='lost'?-stake:0);
+   events.push({date:item.resolved,label:(b.ticket||'Paris')+' · '+result,detail:item.legacy?'Date estimée (date du pari)':'Résultat enregistré',amount:netChange});
+  });
+  snapshots.filter(item=>item.date.getTime()>=from&&item.date.getTime()<to&&/Solde ajusté|Correction/.test(String(item.raw.label||''))).forEach(item=>events.push({date:item.date,label:String(item.raw.label||'Mise à jour du solde'),detail:'Ajustement manuel',amount:null}));
+  events.sort((a,b)=>a.date-b.date);
+  return {
+   key:bucket.key,start:bucket.start,next:bucket.next,balance:lastBalance,
+   deposits:bucketDeposits,depositTotal:depositTotal,placed:bucketPlaced,
+   settled:bucketSettled,net:net,wins:periodWins,losses:periodLosses,voids:periodVoids,
+   pending:periodPending,legacy:legacyCount,events:events
+  };
+ });
+ if(!selectedChartBucket||!chartBuckets.some(item=>item.key===selectedChartBucket))selectedChartBucket=chartBuckets[chartBuckets.length-1].key;
+ let selected=chartBuckets.find(item=>item.key===selectedChartBucket)||chartBuckets[chartBuckets.length-1];
+ const unitLabel=unit==='hour'?'heure':(unit==='week'?'semaine':'jour');
+ const dateLabel=date=>{
+  if(unit==='hour')return date.toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit'});
+  if(unit==='week')return 'Sem. '+date.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});
+  return date.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});
+ };
+ const dateDetail=date=>{
+  if(unit==='hour')return date.toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit'});
+  if(unit==='week')return 'Semaine du '+date.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  return date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ };
+ const values=chartBuckets.map(item=>metric==='balance'?item.balance:(metric==='deposits'?item.depositTotal:(metric==='results'?item.net:item.wins)));
+ let minValue=metric==='balance'?Math.min.apply(null,values):Math.min(0,Math.min.apply(null,values));
+ let maxValue=Math.max(0,Math.max.apply(null,values));
+ if(metric==='balance'){maxValue=Math.max.apply(null,values);const pad=Math.max(2,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
+ else{const pad=Math.max(1,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
+ if(!Number.isFinite(minValue)||!Number.isFinite(maxValue)||maxValue<=minValue){minValue=0;maxValue=1;}
+ const W=760,H=310,L=58,R=22,T=24,B=48,plotW=W-L-R,plotH=H-T-B;
+ const slot=plotW/chartBuckets.length;
+ const x=index=>L+slot*(index+.5);
+ const y=value=>T+(maxValue-value)*(plotH/(maxValue-minValue));
+ const yTicks=[0,1,2,3].map(i=>minValue+(maxValue-minValue)*i/3);
+ const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="#e9edf3" stroke-dasharray="4 5"/><text x="'+(L-9)+'" y="'+(y(value)+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="#8490a0">'+(metric==='bets'?Math.round(value):Math.round(value)+' €')+'</text>').join('');
+ const zeroY=y(0);
+ let series='';
+ if(metric==='balance'){
+  const points=values.map((value,index)=>x(index).toFixed(1)+','+y(value).toFixed(1)).join(' ');
+  const area=L+','+(H-B)+' '+points+' '+x(values.length-1).toFixed(1)+','+(H-B);
+  series='<polygon points="'+area+'" fill="url(#chartAreaFill)"/><polyline points="'+points+'" fill="none" stroke="#f07819" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+   values.map((value,index)=>'<circle cx="'+x(index).toFixed(1)+'" cy="'+y(value).toFixed(1)+'" r="'+(chartBuckets[index].key===selected.key?6:3.3)+'" fill="#f07819" stroke="#fff" stroke-width="2"/>').join('');
+ }else if(metric==='bets'){
+  const bw=Math.max(2,Math.min(12,slot*.23));
+  series=chartBuckets.map((item,index)=>{
+   const left=x(index)-bw-1,right=x(index)+1;
+   const winY=y(item.wins),lossY=y(item.losses);
+   const winH=Math.max(0,zeroY-winY),lossH=Math.max(0,zeroY-lossY);
+   return '<rect x="'+left.toFixed(1)+'" y="'+winY.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,winH).toFixed(1)+'" rx="3" fill="#20a46b"/><rect x="'+right.toFixed(1)+'" y="'+lossY.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,lossH).toFixed(1)+'" rx="3" fill="#d95a62"/>';
+  }).join('');
+ }else{
+  const bw=Math.max(3,Math.min(18,slot*.56));
+  series=chartBuckets.map((item,index)=>{
+   const value=metric==='deposits'?item.depositTotal:item.net;
+   const barY=Math.min(y(value),zeroY),barH=Math.max(1,Math.abs(zeroY-y(value)));
+   const color=metric==='deposits'?'#f39a45':(value>=0?'#20a46b':'#d95a62');
+   return '<rect x="'+(x(index)-bw/2).toFixed(1)+'" y="'+barY.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+barH.toFixed(1)+'" rx="3" fill="'+color+'"/>';
+  }).join('');
+ }
+ const selectedIndex=chartBuckets.findIndex(item=>item.key===selected.key);
+ const selectedX=x(selectedIndex);
+ const selectedLine='<line x1="'+selectedX.toFixed(1)+'" y1="'+T+'" x2="'+selectedX.toFixed(1)+'" y2="'+(H-B)+'" stroke="#aab4c2" stroke-width="1" stroke-dasharray="3 4"/>';
+ const hits=chartBuckets.map((item,index)=>{
+  const hitX=L+slot*index;
+  const label=dateDetail(item.start);
+  return '<rect class="chart-hit" data-chart-point="'+item.key+'" x="'+hitX.toFixed(1)+'" y="'+T+'" width="'+Math.max(1,slot).toFixed(1)+'" height="'+plotH+'" fill="#fff" fill-opacity="0" tabindex="0" role="button" aria-label="Afficher le détail : '+esc(label)+'"/>';
+ }).join('');
+ const labelIndexes=[0,Math.floor((chartBuckets.length-1)/3),Math.floor((chartBuckets.length-1)*2/3),chartBuckets.length-1].filter((value,index,array)=>array.indexOf(value)===index);
+ const xLabels=labelIndexes.map(index=>'<text x="'+x(index).toFixed(1)+'" y="'+(H-15)+'" text-anchor="middle" font-size="10" fill="#8290a2">'+esc(dateLabel(chartBuckets[index].start))+'</text>').join('');
+ const metricTitle=metric==='balance'?'Valeur de la bankroll':(metric==='deposits'?'Dépôts ajoutés':(metric==='results'?'Résultat net des paris':'Paris gagnés et perdus'));
+ const legend=metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(metric==='results'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gain net</span><span><i style="background:#d95a62"></i>Perte nette</span></div>':'');
+ const chartSvg='<div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f07819" stop-opacity=".24"/><stop offset="100%" stop-color="#f07819" stop-opacity="0"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cfd6e0" stroke-width="1"/>'+series+selectedLine+hits+xLabels+'</svg>'+legend+'</div>';
+ $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+esc(metricTitle)+'</p>';
+
+ const periodWinNet=selected.settled.reduce((sum,item)=>{
+  const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
+  if(b.result==='won')return sum+stake*Math.max(0,odds-1);
+  if(b.result==='lost')return sum-stake;
+  return sum;
+ },0);
+ const detailEvents=selected.events.slice(-8).reverse();
+ const eventRows=detailEvents.length?detailEvents.map(item=>{
+  const amount=item.amount===null?'':((item.amount>0?'+':'')+money(item.amount));
+  const tone=item.amount>0?'good':(item.amount<0?'bad':'');
+  return '<div class="chart-activity-row"><span>'+esc(item.label)+'<br><small>'+esc(item.detail)+' · '+item.date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></span><b class="'+tone+'">'+amount+'</b></div>';
+ }).join(''):'<p class="muted small">Aucune opération enregistrée sur cette période.</p>';
+ const legacyNote=selected.legacy?'<p class="muted small">'+selected.legacy+' ancien(s) pari(s) sans date de règlement précise : affiché(s) à la date de placement.</p>':'';
+ $('chartDetail').innerHTML='<div class="chart-detail-head"><strong>'+esc(dateDetail(selected.start))+'</strong><span>'+esc(metricTitle)+'</span></div>'+
+  '<div class="chart-detail-grid">'+
+  '<div class="chart-detail-item"><small>Valeur du portefeuille</small><b>'+money(selected.balance)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Dépôts sur la période</small><b>'+money(selected.depositTotal)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Résultat net des paris</small><b class="'+(periodWinNet>=0?'good':'bad')+'">'+(periodWinNet>0?'+':'')+money(periodWinNet)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris gagnés</small><b class="good">'+selected.wins+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris perdus</small><b class="bad">'+selected.losses+'</b></div>'+
+  '<div class="chart-detail-item"><small>Annulés · en attente placés</small><b>'+selected.voids+' · '+selected.pending+'</b></div>'+
+  '</div><div class="chart-activity"><div class="chart-activity-title">Activité de cette période</div>'+eventRows+'</div>'+legacyNote;
+}
 const stakeRates=[.03,.015,.005];
 const tabOrder=['today','tickets','bankroll','history','chart','manage'];
 function openTab(tab,options={}){
  if(!tabOrder.includes(tab))return;
- document.querySelectorAll('.tabs button[data-tab]').forEach(b=>{
-  const selected=b.dataset.tab===tab;
-  b.classList.toggle('active',selected);
-  b.setAttribute('aria-selected',selected?'true':'false');
-  b.tabIndex=selected?0:-1;
+ document.querySelectorAll('.tabs button[data-tab]').forEach(button=>{
+  const selected=button.dataset.tab===tab;
+  button.classList.toggle('active',selected);
+  button.setAttribute('aria-selected',selected?'true':'false');
+  button.tabIndex=selected?0:-1;
  });
  tabOrder.forEach(id=>{
   const panel=$(id);
@@ -294,7 +551,7 @@ function openTab(tab,options={}){
  if(options.scroll!==false)window.scrollTo({top:0,behavior:'smooth'});
 }
 const tabsNav=document.querySelector('.tabs');
-tabsNav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openTab(b.dataset.tab)});
+tabsNav.addEventListener('click',e=>{const button=e.target.closest('[data-tab]');if(button)openTab(button.dataset.tab);});
 tabsNav.addEventListener('keydown',e=>{
  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
  const current=tabOrder.indexOf(document.querySelector('.tabs button.active')?.dataset.tab);
@@ -303,25 +560,123 @@ tabsNav.addEventListener('keydown',e=>{
  const button=document.querySelector('.tabs button[data-tab="'+tabOrder[next]+'"]');
  if(button){e.preventDefault();openTab(tabOrder[next]);button.focus();}
 });
-let swipeStart=null;
-const swipeZone=document.querySelector('main');
+const swipeZone=$('pageViewport');
+let swipeState=null;
+let swipeCleanupTimer=null;
+function panelByTab(tab){return $(tab);}
+function clearSwipePanel(panel){
+ if(!panel)return;
+ panel.classList.remove('swipe-moving','swipe-settling');
+ panel.style.transform='';
+ panel.style.transition='';
+ panel.style.position='';
+ panel.style.left='';
+ panel.style.top='';
+ panel.style.width='';
+ panel.style.zIndex='';
+}
+function finishSwipe(commit){
+ if(!swipeState)return;
+ const current=swipeState.currentPanel,neighbor=swipeState.neighborPanel,target=swipeState.targetTab;
+ if(swipeCleanupTimer)clearTimeout(swipeCleanupTimer);
+ if(commit){openTab(target,{scroll:false});}
+ else if(neighbor){neighbor.classList.add('hidden');}
+ clearSwipePanel(current);
+ clearSwipePanel(neighbor);
+ swipeZone.classList.remove('is-dragging');
+ swipeZone.style.height='';
+ swipeState=null;
+ swipeCleanupTimer=null;
+}
+function settleSwipe(commit){
+ if(!swipeState||!swipeState.horizontal)return;
+ const stateAtRelease=swipeState;
+ const width=swipeZone.clientWidth||window.innerWidth;
+ const direction=stateAtRelease.targetIndex>stateAtRelease.currentIndex?1:-1;
+ const current=stateAtRelease.currentPanel,neighbor=stateAtRelease.neighborPanel;
+ swipeZone.classList.remove('is-dragging');
+ current.classList.add('swipe-settling');
+ neighbor.classList.add('swipe-settling');
+ current.style.transition='transform .28s cubic-bezier(.22,.75,.2,1)';
+ neighbor.style.transition='transform .28s cubic-bezier(.22,.75,.2,1)';
+ if(commit){
+  current.style.transform='translate3d('+(direction===1?-width:width)+'px,0,0)';
+  neighbor.style.transform='translate3d(0,0,0)';
+  swipeZone.style.height=neighbor.scrollHeight+'px';
+ }else{
+  current.style.transform='translate3d(0,0,0)';
+  neighbor.style.transform='translate3d('+(direction===1?width:-width)+'px,0,0)';
+  swipeZone.style.height=current.scrollHeight+'px';
+ }
+ swipeCleanupTimer=setTimeout(()=>finishSwipe(commit),300);
+}
 swipeZone.addEventListener('touchstart',e=>{
- if(e.touches.length!==1){swipeStart=null;return;}
+ if(e.touches.length!==1||swipeState)return;
  const target=e.target;
- if(target.closest('input,textarea,select,button,a,[contenteditable="true"],.tabs,[data-no-swipe]')){swipeStart=null;return;}
+ if(target.closest('input,textarea,select,button,a,[contenteditable="true"],.tabs,[data-no-swipe],#chartPlot,svg'))return;
  const touch=e.touches[0];
- swipeStart={x:touch.clientX,y:touch.clientY};
+ swipeState={startX:touch.clientX,startY:touch.clientY,lastX:touch.clientX,startTime:Date.now(),horizontal:false};
 },{passive:true});
+swipeZone.addEventListener('touchmove',e=>{
+ if(!swipeState||!e.touches.length)return;
+ const touch=e.touches[0],dx=touch.clientX-swipeState.startX,dy=touch.clientY-swipeState.startY;
+ swipeState.lastX=touch.clientX;
+ if(!swipeState.horizontal){
+  if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>12){swipeState=null;return;}
+  if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.12)return;
+  const currentIndex=tabOrder.findIndex(id=>!$(id).classList.contains('hidden'));
+  const targetIndex=Math.min(tabOrder.length-1,Math.max(0,currentIndex+(dx<0?1:-1)));
+  if(targetIndex===currentIndex){swipeState=null;return;}
+  const currentPanel=panelByTab(tabOrder[currentIndex]),neighborPanel=panelByTab(tabOrder[targetIndex]);
+  if(!currentPanel||!neighborPanel){swipeState=null;return;}
+  swipeState.horizontal=true;
+  swipeState.currentIndex=currentIndex;
+  swipeState.targetIndex=targetIndex;
+  swipeState.targetTab=tabOrder[targetIndex];
+  swipeState.currentPanel=currentPanel;
+  swipeState.neighborPanel=neighborPanel;
+  currentPanel.classList.add('swipe-moving');
+  neighborPanel.classList.remove('hidden');
+  neighborPanel.classList.add('swipe-moving');
+  currentPanel.style.position='relative';
+  currentPanel.style.zIndex='1';
+  neighborPanel.style.position='absolute';
+  neighborPanel.style.left='0';
+  neighborPanel.style.top='0';
+  neighborPanel.style.width='100%';
+  neighborPanel.style.zIndex='2';
+  const width=swipeZone.clientWidth||window.innerWidth;
+  const direction=targetIndex>currentIndex?1:-1;
+  neighborPanel.style.transform='translate3d('+(direction===1?width:-width)+'px,0,0)';
+  swipeZone.classList.add('is-dragging');
+ }
+ if(swipeState.horizontal){
+  if(e.cancelable)e.preventDefault();
+  const width=swipeZone.clientWidth||window.innerWidth;
+  const dxNow=touch.clientX-swipeState.startX;
+  const direction=swipeState.targetIndex>swipeState.currentIndex?1:-1;
+  const limited=direction===1?Math.min(0,Math.max(-width,dxNow)):Math.max(0,Math.min(width,dxNow));
+  swipeState.currentPanel.style.transform='translate3d('+limited+'px,0,0)';
+  swipeState.neighborPanel.style.transform='translate3d('+(direction===1?width+limited:-width+limited)+'px,0,0)';
+  const progress=Math.min(1,Math.abs(limited)/width);
+  const currentHeight=swipeState.currentPanel.scrollHeight;
+  const nextHeight=swipeState.neighborPanel.scrollHeight;
+  swipeZone.style.height=(currentHeight+(nextHeight-currentHeight)*progress)+'px';
+ }
+},{passive:false});
 swipeZone.addEventListener('touchend',e=>{
- if(!swipeStart||!e.changedTouches.length)return;
- const touch=e.changedTouches[0],dx=touch.clientX-swipeStart.x,dy=touch.clientY-swipeStart.y;
- swipeStart=null;
- if(Math.abs(dx)<58||Math.abs(dx)<Math.abs(dy)*1.3)return;
- const active=tabOrder.findIndex(id=>!$(id).classList.contains('hidden'));
- const next=Math.min(tabOrder.length-1,Math.max(0,active+(dx<0?1:-1)));
- if(next!==active)openTab(tabOrder[next]);
+ if(!swipeState)return;
+ if(!swipeState.horizontal){swipeState=null;return;}
+ const touch=e.changedTouches&&e.changedTouches[0];
+ const dx=touch?touch.clientX-swipeState.startX:swipeState.lastX-swipeState.startX;
+ const elapsed=Math.max(1,Date.now()-swipeState.startTime);
+ const width=swipeZone.clientWidth||window.innerWidth;
+ const progress=Math.abs(dx)/width;
+ const velocity=Math.abs(dx)/elapsed;
+ const commit=progress>.22||(progress>.08&&velocity>.55);
+ settleSwipe(commit);
 },{passive:true});
-swipeZone.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
+swipeZone.addEventListener('touchcancel',()=>{if(swipeState&&swipeState.horizontal)settleSwipe(false);else swipeState=null;},{passive:true});
 $('matches').addEventListener('click',e=>{const b=e.target.closest('[data-edit-match]');if(!b)return;$('matchSelect').value=b.dataset.editMatch;loadMatch();openTab('manage')});
 function loadMatch(){const m=state.matches[Number($('matchSelect').value)];if(!m)return;$('homePts').value=m.a??'';$('awayPts').value=m.b??'';$('matchNotes').value=m.notes||'';$('matchStatus').value=m.status||'À confirmer'}
 $('matchSelect').addEventListener('change',loadMatch);
@@ -353,7 +708,24 @@ $('archives').addEventListener('click',e=>{const b=e.target.closest('[data-view-
 document.addEventListener('click',e=>{if(e.target.closest('#createCustomTicket')){const name=$('customTicketName').value.trim();const odds=Number($('customTicketOdds').value);const pct=Number($('customStakeRate').value);const allowedRates=[0.005,0.01,0.02,0.05];const available=Number(state.bankroll.balance)||0;if(!name){alert('Donne un nom à ton ticket personnel.');return;}if(!(odds>1)){alert('Entre une cote finale valide, supérieure à 1.');return;}if(!allowedRates.includes(pct)){alert('Choisis un pourcentage de mise valide.');return;}const stake=Number((available*pct).toFixed(2));if(!(stake>0)||stake>available){alert('Le solde disponible est insuffisant pour cette mise.');return;}const now=new Date().toISOString();const customBet={date:now,ticket:'Perso · '+name,stake,odds:Number(odds.toFixed(2)),referenceOdds:Number(odds.toFixed(2)),balanceAtPlacement:available,referencePct:Number((pct*100).toFixed(2)),referenceStake:stake,stakePctOfBankroll:Number((pct*100).toFixed(2)),legs:[],result:'pending',stakeDebited:true,appliedDelta:0,custom:true};state.bankroll.bets.unshift(customBet);state.bankroll.balance=Number((available-stake).toFixed(2));recordSnapshot('Ticket personnel engagé · '+name);persist();alert('Ticket personnel enregistré. Mise débitée : '+money(stake)+'. Le pari est maintenant en attente.');return;}if(e.target.closest('#addDeposit')){const amount=Number($('depositValue').value);if(!Number.isFinite(amount)||amount<=0){alert('Entre un montant de dépôt valide, supérieur à 0 €.');return;}const rounded=Number(amount.toFixed(2));state.bankroll.deposits.push({date:new Date().toISOString(),amount:rounded});state.bankroll.balance=Number(((Number(state.bankroll.balance)||0)+rounded).toFixed(2));recordSnapshot('Dépôt complémentaire +'+money(rounded));persist();alert('Dépôt de '+money(rounded)+' ajouté à la bankroll.');return;}if(e.target.closest('#resetBankroll65')){if(!confirm('Démarrer un nouveau suivi avec 65,00 € ? Les paris et résultats précédents seront effacés. Les archives de journées seront conservées.'))return;state.bankroll={initial:65,balance:65,bets:[],deposits:[],setupVersion:'65-eur-3-1.5-0.5',snapshots:[{date:new Date().toISOString(),balance:65,label:'Nouveau départ · 65 €'}]};state.ticketDecisions={};persist();alert('Nouvelle bankroll initialisée à 65,00 €. Mises de référence : 3 %, 1,5 % et 0,5 %.');return;}if(!e.target.closest('#saveBankroll'))return;const value=Number($('bankrollValue').value);if(!Number.isFinite(value)||value<0){alert('Entre un solde valide.');return}state.bankroll.balance=Number(value.toFixed(2));recordSnapshot('Solde ajusté');persist();alert('Solde mis à jour 👍')});
 $('bankrollPanel').addEventListener('input',e=>{if(e.target.id==='customStakeRate'){const pct=Number(e.target.value)||0;const amount=Number(((Number(state.bankroll.balance)||0)*pct).toFixed(2));const preview=$('customStakePreview');if(preview)preview.textContent=money(amount);}});
 $('bankrollPanel').addEventListener('change',e=>{if(e.target.id==='customStakeRate'){const pct=Number(e.target.value)||0;const amount=Number(((Number(state.bankroll.balance)||0)*pct).toFixed(2));const preview=$('customStakePreview');if(preview)preview.textContent=money(amount);}});
-$('betHistory').addEventListener('change',e=>{const select=e.target.closest('[data-bet-result]');if(!select)return;const bet=state.bankroll.bets[Number(select.dataset.betResult)];if(!bet)return;state.bankroll.balance=Number((Number(state.bankroll.balance)-Number(bet.appliedDelta||0)).toFixed(2));let delta=0;if(bet.stakeDebited){if(select.value==='won')delta=Number((Number(bet.stake)*Number(bet.odds)).toFixed(2));else if(select.value==='void')delta=Number(Number(bet.stake).toFixed(2));}else{if(select.value==='won')delta=Number((Number(bet.stake)*(Number(bet.odds)-1)).toFixed(2));else if(select.value==='lost')delta=-Number(bet.stake);}bet.result=select.value;bet.appliedDelta=delta;state.bankroll.balance=Number((state.bankroll.balance+delta).toFixed(2));recordSnapshot('Résultat '+bet.ticket);persist()});
+$('betHistory').addEventListener('change',e=>{const select=e.target.closest('[data-bet-result]');if(!select)return;const bet=state.bankroll.bets[Number(select.dataset.betResult)];if(!bet)return;state.bankroll.balance=Number((Number(state.bankroll.balance)-Number(bet.appliedDelta||0)).toFixed(2));let delta=0;if(bet.stakeDebited){if(select.value==='won')delta=Number((Number(bet.stake)*Number(bet.odds)).toFixed(2));else if(select.value==='void')delta=Number(Number(bet.stake).toFixed(2));}else{if(select.value==='won')delta=Number((Number(bet.stake)*(Number(bet.odds)-1)).toFixed(2));else if(select.value==='lost')delta=-Number(bet.stake);}bet.result=select.value;if(select.value==='pending'){delete bet.resolvedAt;}else{bet.resolvedAt=new Date().toISOString();}bet.appliedDelta=delta;state.bankroll.balance=Number((state.bankroll.balance+delta).toFixed(2));recordSnapshot('Résultat '+bet.ticket);persist()});
+$('chartMetric').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
+$('chartGranularity').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
+$('chartRange').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
+$('chartPlot').addEventListener('click',e=>{
+ const point=e.target.closest('[data-chart-point]');
+ if(!point)return;
+ selectedChartBucket=point.dataset.chartPoint;
+ renderPortfolioChart();
+});
+$('chartPlot').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const point=e.target.closest('[data-chart-point]');
+ if(!point)return;
+ e.preventDefault();
+ selectedChartBucket=point.dataset.chartPoint;
+ renderPortfolioChart();
+});
 render();loadMatch();
 let refreshInProgress=false;
 
