@@ -18,7 +18,7 @@
 </section>
 <section id="tickets" class="hidden">
 <div class="card"><h2>🎯 Les 3 tickets du jour</h2><p>Les marchés et cotes doivent être vérifiés sur Winamax au moment de la préparation. Aucune cote ne sera devinée : une sélection non vérifiable restera signalée comme telle.</p><p class="muted">« SAFE » signifie seulement risque relatif plus faible, jamais pari sans risque.</p></div>
-<div id="bankrollPanel" class="card"></div><div id="betHistory"></div><div id="ticketPanels"></div>
+<p id="ticketSourceInfo" class="muted"></p><div id="bankrollPanel" class="card"></div><div id="betHistory"></div><div id="ticketPanels"></div>
 </section>
 <section id="history" class="hidden"><div class="card"><h2>📚 Historique</h2><p class="muted">Sauvegardé sur cet appareil, dans ce navigateur.</p><div id="archives"></div></div></section>
 <section id="manage" class="hidden">
@@ -52,11 +52,13 @@ if(!Number.isFinite(Number(state.bankroll.initial)))state.bankroll.initial=100;
 if(state.tickets&&state.tickets[0]&&(!state.tickets[0].legs||state.tickets[0].legs.length===0)){state.tickets[0].target='2 sélections · cotes à saisir';state.tickets[0].legs=[{name:'Spurs – Hornets : moins de 206,5 points (total match)',odds:''},{name:'Magic – Pacers : moins de 217,5 points (total match)',odds:''}];try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme du 31 décembre 2026 · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);
 const performance=bank.initial>0?((balance-bank.initial)/bank.initial*100):0;
+const meta=state.dailyTicketMeta||{};
+$('ticketSourceInfo').textContent=meta.oddsStatus?'Winamax : '+meta.oddsStatus+(meta.updatedAt?' · mise à jour '+meta.updatedAt:''):'Statut des cotes Winamax non confirmé pour cette journée.';
 $('bankrollPanel').innerHTML=`<h2>💶 Bankroll</h2><div class="grid"><div><div class="muted">Solde actuel</div><div class="stat">${money(balance)}</div></div><div><div class="muted">Évolution depuis départ</div><div class="stat ${performance>=0?'good':'bad'}">${performance>=0?'+':''}${performance.toFixed(1).replace('.',',')} %</div></div><div><div class="muted">Mises en attente</div><div class="stat">${money(exposure)}</div></div></div><p class="muted">Départ : ${money(bank.initial)} · Exposition ouverte : ${pending.length} ticket(s)</p><div class="row"><input id="bankrollValue" class="field" type="number" min="0" step="0.01" value="${balance.toFixed(2)}" style="max-width:170px;margin:0"><button class="btn" id="saveBankroll">Mettre à jour le solde</button></div><p class="notice">Mises calculées sur le solde actuel : SAFE 10 % (${money(balance*stakeRates[0])}), MI-FUN 5 % (${money(balance*stakeRates[1])}), FUN 1 % (${money(balance*stakeRates[2])}). Les trois réunies représentent 16 % de la bankroll : exposition élevée, ne les joue pas automatiquement toutes.</p>`;
 $('betHistory').innerHTML=bank.bets.length?`<div class="card"><h2>📒 Suivi des paris</h2>${bank.bets.map((b,i)=>`<div class="card"><div class="match"><b>${esc(b.ticket)} · ${money(b.stake)}</b><span class="tag">Cote ${Number(b.odds).toFixed(2)}</span></div><p class="small">${esc(b.legs.map(l=>l.name).join(' + '))}</p><p class="muted">${new Date(b.date).toLocaleString('fr-FR')}</p><label>Résultat</label><select class="field" data-bet-result="${i}"><option value="pending" ${b.result==='pending'?'selected':''}>En attente</option><option value="won" ${b.result==='won'?'selected':''}>Gagné</option><option value="lost" ${b.result==='lost'?'selected':''}>Perdu</option><option value="void" ${b.result==='void'?'selected':''}>Annulé / remboursé</option></select><p class="muted">Impact enregistré : ${Number(b.appliedDelta||0)>=0?'+':''}${money(b.appliedDelta||0)}</p></div>`).join('')}</div>`:'<div class="card"><h2>📒 Suivi des paris</h2><p class="muted">Aucun pari enregistré pour le moment. Enregistre uniquement les tickets réellement joués.</p></div>';
 $('matches').innerHTML=state.matches.map((m,i)=>`<article class="card"><div class="match"><div><b>${esc(m.name)}</b><div class="muted">Début : ${esc(m.time||'À confirmer')}</div></div><div class="score">${m.a==null?'—':esc(m.a)} – ${m.b==null?'—':esc(m.b)}</div></div><p><span class="tag">${esc(m.status)}</span><span class="tag">Total projeté : ${m.a==null||m.b==null?'à définir':Number(m.a)+Number(m.b)}</span></p><p><b>Analyse / absences :</b> ${esc(m.notes||'À compléter après analyse')}</p><p class="muted">${m.winner&&m.winner!=='À analyser'?'Angle : '+esc(m.winner):'Projection et joueurs : à compléter dans le rapport du jour.'}</p><button class="btn" data-edit-match="${i}">Modifier ce match</button></article>`).join('');
@@ -92,6 +94,7 @@ async function syncDailyTickets(){
    state.tickets=remote.tickets;
    state.ticketsDate=remote.date;
    state.ticketsVersion=remote.version||'';
+   state.dailyTicketMeta={bookmaker:remote.bookmaker||'Winamax',oddsStatus:remote.oddsStatus||'Statut non communiqué',updatedAt:remote.oddsCheckedAt||remote.updatedAt||''};
    persist();
   }
  }catch(error){console.warn('Synchronisation des tickets indisponible',error)}
