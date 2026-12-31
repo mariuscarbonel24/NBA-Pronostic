@@ -25,7 +25,7 @@
 <div class="card"><h2>✏️ Mettre à jour un match</h2><label>Match</label><select id="matchSelect" class="field"></select><label>Projection équipe à domicile / extérieure</label><div class="row"><input id="homePts" class="field" type="number" placeholder="Points équipe 1"><input id="awayPts" class="field" type="number" placeholder="Points équipe 2"></div><label>Joueurs / marchés / analyse</label><textarea id="matchNotes" class="field" rows="4" placeholder="Joueurs à suivre, points, rebonds, passes, blessures..."></textarea><label>Statut</label><select id="matchStatus" class="field"><option>À confirmer</option><option>Compositions confirmées</option><option>Joueur incertain</option><option>Absence importante</option></select><button class="btn primary" id="saveMatch">Enregistrer le match</button></div>
 <div class="card"><h2>📥 Importer un rapport / une sauvegarde</h2><p class="small">Importe un fichier JSON exporté depuis cette application pour restaurer ou mettre à jour tes données.</p><input id="importFile" type="file" accept="application/json" class="field"><button class="btn" id="resetBtn">Réinitialiser les données</button></div>
 </section>
-<footer>Important : l’application locale ne récupère pas seule les données NBA en direct et ne se synchronise pas automatiquement avec les rapports ChatGPT. L’analyse quotidienne est envoyée dans ChatGPT ; les mises à jour dans cette page nécessitent un import ou une saisie. Aucun pari n’est sûr : mise uniquement une somme que tu peux perdre.</footer>
+<footer>Les tickets du jour sont synchronisés depuis le fichier quotidien publié sur GitHub à l’ouverture ou à l’actualisation de la page. La bankroll et l’historique des résultats restent enregistrés localement sur cet appareil. Les données NBA et les cotes ne sont pas un flux temps réel. Aucun pari n’est sûr : ne mise jamais pour récupérer une perte.</footer>
 </main>
 <script>
 (()=>{
@@ -83,5 +83,19 @@ $('archives').addEventListener('click',e=>{const b=e.target.closest('[data-view-
 $('bankrollPanel').addEventListener('click',e=>{if(!e.target.closest('#saveBankroll'))return;const value=Number($('bankrollValue').value);if(!Number.isFinite(value)||value<0){alert('Entre un solde valide.');return}state.bankroll.balance=Number(value.toFixed(2));persist();alert('Solde mis à jour 👍')});
 $('betHistory').addEventListener('change',e=>{const select=e.target.closest('[data-bet-result]');if(!select)return;const bet=state.bankroll.bets[Number(select.dataset.betResult)];if(!bet)return;state.bankroll.balance-=Number(bet.appliedDelta||0);let delta=0;if(select.value==='won')delta=Number((Number(bet.stake)*(Number(bet.odds)-1)).toFixed(2));else if(select.value==='lost')delta=-Number(bet.stake);bet.result=select.value;bet.appliedDelta=delta;state.bankroll.balance=Number((state.bankroll.balance+delta).toFixed(2));persist()});
 render();loadMatch();
+async function syncDailyTickets(){
+ try{
+  const response=await fetch('https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/main/daily-tickets.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)return;
+  const remote=await response.json();
+  if(remote.date&&state.ticketsDate!==remote.date&&Array.isArray(remote.tickets)&&remote.tickets.length===3){
+   state.tickets=remote.tickets;
+   state.ticketsDate=remote.date;
+   state.ticketsVersion=remote.version||'';
+   persist();
+  }
+ }catch(error){console.warn('Synchronisation des tickets indisponible',error)}
+}
+syncDailyTickets();
 })();
 </script></body></html>
