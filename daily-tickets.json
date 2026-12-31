@@ -1,46 +1,52 @@
 {
   "date": "2026-12-31",
-  "version": "2026-12-31-v4",
-  "updatedAt": "2026-12-31T13:09:10.454Z",
+  "version": "2026-12-31-v5",
+  "updatedAt": "2026-12-31T13:11:47.765Z",
   "bookmaker": "Winamax France",
-  "oddsStatus": "Cotes publiques identifiées sur comparateur français ; à confirmer dans le coupon Winamax avant mise",
+  "oddsStatus": "SAFE et MI-FUN : cotes publiquement référencées Winamax ; FUN : marchés joueurs à rechercher et cotes à saisir depuis Winamax",
   "tickets": [
     {
       "name": "SAFE",
       "target": "Total du match · moins de 217,5 points · cote indicative Winamax 1,74",
       "legs": [
         {
-          "name": "INDIANA PACERS – ORLANDO MAGIC | TOTAL MATCH : MOINS DE 217,5 POINTS",
-          "market": "Total du match – moins de 217,5",
+          "name": "Indiana Pacers – Orlando Magic",
+          "market": "TOTAL MATCH : moins de 217,5 points",
           "odds": "1.74",
-          "oddsStatus": "Cote Winamax référencée sur comparateur ; à confirmer dans l'application"
+          "oddsStatus": "Référence Winamax via comparateur, à recontrôler dans le coupon"
         }
       ]
     },
     {
       "name": "MI-FUN",
-      "target": "Vainqueur du match · New York Knicks · cote Winamax 1,70",
+      "target": "Combiné vainqueurs Atlanta + Brooklyn · cote Winamax publiée 1,85",
       "legs": [
         {
-          "name": "PHOENIX SUNS – NEW YORK KNICKS | VAINQUEUR : NEW YORK KNICKS",
-          "market": "Vainqueur du match – New York Knicks (prolongations incluses)",
-          "odds": "1.70",
-          "oddsStatus": "Cote Winamax référencée sur comparateur ; à confirmer dans l'application"
+          "name": "Atlanta Hawks + Brooklyn Nets",
+          "market": "COMBINÉ : victoire Atlanta Hawks ET victoire Brooklyn Nets",
+          "odds": "1.85",
+          "oddsStatus": "Cote 1,85 publiée dans la sélection Winamax/RueDesJoueurs du 31/12, à recontrôler"
         }
       ]
     },
     {
       "name": "FUN",
-      "target": "Vainqueur du match · New Orleans Pelicans · cote Winamax 5,80 · gros outsider",
+      "target": "Combiné joueurs · cotes à confirmer dans Winamax avant validation",
       "legs": [
         {
-          "name": "NEW ORLEANS PELICANS – LOS ANGELES LAKERS | VAINQUEUR : NEW ORLEANS PELICANS",
-          "market": "Vainqueur du match – New Orleans Pelicans (prolongations incluses)",
-          "odds": "5.80",
-          "oddsStatus": "Cote Winamax référencée sur comparateur ; à confirmer dans l'application"
+          "name": "Danny Wolf – Brooklyn Nets",
+          "market": "JOUEUR : 20 points ou plus",
+          "odds": "",
+          "oddsStatus": "Sélection mentionnée dans l'article Winamax/RueDesJoueurs du 31/12 ; cote actuelle non vérifiée"
+        },
+        {
+          "name": "Pascal Siakam – Indiana Pacers",
+          "market": "JOUEUR : plus de 19,5 points",
+          "odds": "",
+          "oddsStatus": "Ligne recommandée par SportyTrader ; disponibilité et cote Winamax non vérifiées"
         }
       ]
     }
   ],
-  "oddsCheckedAt": "2026-12-31T13:15:00+01:00"
+  "oddsCheckedAt": "2026-12-31T14:10:00+01:00"
 }
