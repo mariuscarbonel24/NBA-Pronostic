@@ -597,6 +597,20 @@ if(state.bankroll.recoveredVisibleTicketsV1===true&&state.bankroll.recoveredVisi
  state.bankroll.recoveredVisibleTicketsV2=true;
  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Correction du capital initial non sauvegardée',e);}
 }
+// Ajout ponctuel du FUN manuel perdu (31/12/2026) ; garde-fou anti-doublon.
+if(state.bankroll.recoveredVisibleTicketsV2===true&&state.bankroll.manualFunLost1068V1!==true){
+ const already=Array.isArray(state.bankroll.bets)&&state.bankroll.bets.some(b=>b.recoveryId==='manual-fun-031-1068');
+ if(!already){
+  const now=new Date().toISOString();
+  state.bankroll.bets.push({recoveryId:'manual-fun-031-1068',date:now,resolvedAt:now,ticket:'FUN manuel',stake:0.31,odds:10.68,referenceOdds:10.68,balanceAtPlacement:Number(state.bankroll.balance)||0,referencePct:0.5,referenceStake:0.31,stakePctOfBankroll:0.31/Math.max(1,Number(state.bankroll.initial)||100)*100,legs:[],result:'lost',stakeDebited:true,appliedDelta:0,recovered:true,recoveryNote:'Ticket FUN manuel ajouté à la demande : mise de 0,31 €, cote 10,68, perdu.'});
+  state.bankroll.balance=Number(((Number(state.bankroll.balance)||0)-0.31).toFixed(2));
+  const pendingTotal=state.bankroll.bets.filter(b=>b.result==='pending').reduce((sum,b)=>sum+Number(b.stake||0),0);
+  state.bankroll.snapshots.push({date:now,balance:Number(((Number(state.bankroll.balance)||0)+pendingTotal).toFixed(2)),label:'FUN manuel perdu · 0,31 €'});
+ }
+ state.bankroll.manualFunLost1068V1=true;
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Ajout du FUN manuel non sauvegardé',e);}
+}
+
 if(!state.bankroll.pendingStakeMigrationV14){
  const legacyPending=(state.bankroll.bets||[]).filter(b=>b.result==="pending"&&b.stakeDebited!==true);
  const legacyDebit=legacyPending.reduce((sum,b)=>sum+Number(b.stake||0),0);
@@ -630,7 +644,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v40 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v41 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
 const exposure=pending.reduce((s,b)=>s+Number(b.stake||0),0);const potentialNet=pending.reduce((s,b)=>s+Number(b.stake||0)*(Number(b.odds||0)-1),0);const potentialReturns=pending.reduce((s,b)=>s+Number(b.stake||0)*Number(b.odds||0),0);const projectedBalance=Number((balance+potentialReturns).toFixed(2));
