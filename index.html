@@ -541,7 +541,8 @@ const periodWinNet=selected.settled.reduce((sum,item)=>{
   return '<div class="chart-activity-row"><span>'+esc(item.label)+'<br><small>'+esc(item.detail)+' · '+item.date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></span><b class="'+tone+'">'+amount+'</b></div>';
  }).join(''):'<p class="muted small">Aucune opération enregistrée sur cette période.</p>';
  const legacyNote=selected.legacy?'<p class="muted small">'+selected.legacy+' ancien(s) pari(s) sans date de règlement précise : affiché(s) à la date de placement.</p>':'';
- $('chartDetail').innerHTML='<div class="chart-detail-head"><strong>'+esc(dateDetail(selected.start))+'</strong><span>'+esc(metricTitle)+'</span></div>'+
+ const detailDateLabel=dateDetail(selected.start)+(selected.next&&selected.next.getTime()>Date.now()?' · à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'');
+ $('chartDetail').innerHTML='<div class="chart-detail-head"><strong>'+esc(detailDateLabel)+'</strong><span>'+esc(metricTitle)+'</span></div>'+
   '<div class="chart-detail-grid">'+
   '<div class="chart-detail-item"><small>Valeur du portefeuille</small><b>'+money(selected.balance)+'</b></div>'+
   '<div class="chart-detail-item"><small>Capital net déposé</small><b>'+money(selected.capitalNet)+'</b></div>'+
@@ -992,7 +993,7 @@ function selectChartBucketFromPointer(clientX){
  const bucketValue=values[nearest]??0;
  if(currentAmount)currentAmount.textContent=metric==='bets'?String(Math.round(bucketValue)):money(bucketValue);
  const currentCapitalLabel=$('chartCurrentCapital');
- if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net déposé : '+money(currentCapital);
+ if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net déposé : '+money(bucketCapital);
  if(interaction.renderDetail)interaction.renderDetail(bucket);
 }
 function queueChartPointer(clientX){
