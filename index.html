@@ -655,33 +655,43 @@ function renderPortfolioChart(){
   return date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  };
  const values=chartBuckets.map(item=>metric==='balance'?item.balance:(metric==='deposits'?item.depositTotal:(metric==='results'?item.net:Math.max(item.wins,item.losses))));
- let minValue=metric==='balance'?Math.min.apply(null,values):Math.min(0,Math.min.apply(null,values));
- let maxValue=Math.max(0,Math.max.apply(null,values));
- if(metric==='balance'){maxValue=Math.max.apply(null,values);const pad=Math.max(2,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
+ const capitalValues=chartBuckets.map(item=>item.capitalNet);
+ const rangeValues=metric==='balance'?values.concat(capitalValues):values;
+ let minValue=metric==='balance'?Math.min.apply(null,rangeValues):Math.min(0,Math.min.apply(null,values));
+ let maxValue=Math.max(0,Math.max.apply(null,rangeValues));
+ if(metric==='balance'){maxValue=Math.max.apply(null,rangeValues);const pad=Math.max(2,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
  else{const pad=Math.max(1,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
  if(!Number.isFinite(minValue)||!Number.isFinite(maxValue)||maxValue<=minValue){minValue=0;maxValue=1;}
  const W=900,H=430,L=86,R=28,T=30,B=62,plotW=W-L-R,plotH=H-T-B;
  const slot=plotW/chartBuckets.length;
  const x=index=>L+slot*(index+.5);
  const y=value=>T+(maxValue-value)*(plotH/(maxValue-minValue));
- activeChartInteraction={buckets:chartBuckets,values:values.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail};
+ activeChartInteraction={buckets:chartBuckets,values:values.slice(),capitalValues:capitalValues.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail};
  const yTicks=[0,1,2,3,4].map(i=>minValue+(maxValue-minValue)*i/4);
  const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="#dfe8eb" stroke-width="2" stroke-dasharray="4 5"/><text x="'+(L-12)+'" y="'+(y(value)+5).toFixed(1)+'" text-anchor="end" font-size="16" font-weight="800" fill="#40516a">'+(metric==='bets'?Math.round(value).toLocaleString('fr-FR'):Math.round(value).toLocaleString('fr-FR')+' €')+'</text>').join('');
  const zeroY=y(0);
  let series='';
  if(metric==='balance'){
   const coords=values.map((value,index)=>({x:x(index),y:y(value)}));
-  let curve='M '+coords[0].x.toFixed(1)+' '+coords[0].y.toFixed(1);
-  for(let index=1;index<coords.length;index++){
-   const previous=coords[index-1],current=coords[index];
-   const middle=(previous.x+current.x)/2;
-   curve+=' C '+middle.toFixed(1)+' '+previous.y.toFixed(1)+' '+middle.toFixed(1)+' '+current.y.toFixed(1)+' '+current.x.toFixed(1)+' '+current.y.toFixed(1);
-  }
+  const capitalCoords=capitalValues.map((value,index)=>({x:x(index),y:y(value)}));
+  const makeCurve=points=>{
+   let path='M '+points[0].x.toFixed(1)+' '+points[0].y.toFixed(1);
+   for(let index=1;index<points.length;index++){
+    const previous=points[index-1],current=points[index];
+    const middle=(previous.x+current.x)/2;
+    path+=' C '+middle.toFixed(1)+' '+previous.y.toFixed(1)+' '+middle.toFixed(1)+' '+current.y.toFixed(1)+' '+current.x.toFixed(1)+' '+current.y.toFixed(1);
+   }
+   return path;
+  };
+  const curve=makeCurve(coords),capitalCurve=makeCurve(capitalCoords);
   const areaPath=curve+' L '+coords[coords.length-1].x.toFixed(1)+' '+(H-B)+' L '+coords[0].x.toFixed(1)+' '+(H-B)+' Z';
   const marker=coords.map((point,index)=>chartBuckets[index].key===selected.key
    ?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="11" fill="#168b91" fill-opacity=".14"/><circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="5.5" fill="#087f86" stroke="#fff" stroke-width="3"/>'
    :(index===0||index===coords.length-1?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="3" fill="#087f86" stroke="#fff" stroke-width="1.5"/>':'')).join('');
-  series='<path d="'+areaPath+'" fill="url(#chartAreaFill)"/><path d="'+curve+'" fill="none" stroke="#087f86" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".08"/><path d="'+curve+'" fill="none" stroke="url(#chartLineGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+marker;
+  const capitalMarker=capitalCoords.map((point,index)=>chartBuckets[index].key===selected.key
+   ?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="9" fill="#f39a45" fill-opacity=".18"/><circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="5" fill="#f39a45" stroke="#fff" stroke-width="2.5"/>'
+   :(index===0||index===capitalCoords.length-1?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="3" fill="#f39a45" stroke="#fff" stroke-width="1.5"/>':'')).join('');
+  series='<path d="'+areaPath+'" fill="url(#chartAreaFill)"/><path d="'+curve+'" fill="none" stroke="#087f86" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".07"/><path d="'+curve+'" fill="none" stroke="url(#chartLineGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+marker+'<path d="'+capitalCurve+'" fill="none" stroke="#f39a45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="13 8"/>'+capitalMarker;
  }else if(metric==='bets'){
   const bw=Math.max(2,Math.min(12,slot*.23));
   series=chartBuckets.map((item,index)=>{
@@ -713,8 +723,8 @@ function renderPortfolioChart(){
  const labelIndexes=[0,Math.floor((chartBuckets.length-1)/3),Math.floor((chartBuckets.length-1)*2/3),chartBuckets.length-1].filter((value,index,array)=>array.indexOf(value)===index);
  const xLabels=labelIndexes.map(index=>'<text x="'+x(index).toFixed(1)+'" y="'+(H-15)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#40516a">'+esc(dateLabel(chartBuckets[index].start))+'</text>').join('');
  const metricTitle=metric==='balance'?'Valeur de la bankroll':(metric==='deposits'?'Capital versé (initial + dépôts)':(metric==='results'?'Résultat net des paris':'Paris gagnés et perdus'));
- const legend=metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(metric==='results'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gain net</span><span><i style="background:#d95a62"></i>Perte nette</span></div>':'');
- const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue">'+esc(selectedValueLabel)+'</strong></div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168b91" stop-opacity=".25"/><stop offset="68%" stop-color="#168b91" stop-opacity=".075"/><stop offset="100%" stop-color="#168b91" stop-opacity="0"/></linearGradient><linearGradient id="chartLineGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#35a9a0"/><stop offset="100%" stop-color="#087f86"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cbd6df" stroke-width="1.8"/>'+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".82"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="2.5" stroke-dasharray="5 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="13" fill="#168b91" fill-opacity=".19"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="7" fill="#087f86" stroke="#fff" stroke-width="3"/></g></svg>'+legend+'</div>';
+ const legend=metric==='balance'?'<div class="chart-legend"><span><i style="background:#087f86"></i>Valeur du portefeuille</span><span><i style="background:#f39a45"></i>Capital net déposé</span></div>':(metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(metric==='results'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gain net</span><span><i style="background:#d95a62"></i>Perte nette</span></div>':''));
+ const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue">'+esc(selectedValueLabel)+'</strong>'+(metric==='balance'?'<small id="chartCurrentCapital">Capital net déposé : '+money(selected.capitalNet)+'</small>':'')+'</div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168b91" stop-opacity=".25"/><stop offset="68%" stop-color="#168b91" stop-opacity=".075"/><stop offset="100%" stop-color="#168b91" stop-opacity="0"/></linearGradient><linearGradient id="chartLineGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#35a9a0"/><stop offset="100%" stop-color="#087f86"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cbd6df" stroke-width="1.8"/>'+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".82"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="2.5" stroke-dasharray="5 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="13" fill="#168b91" fill-opacity=".19"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="7" fill="#087f86" stroke="#fff" stroke-width="3"/><circle id="chartTouchCapitalDot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selected.capitalNet).toFixed(2)+'" r="6" fill="#f39a45" stroke="#fff" stroke-width="2.5"/></g></svg>'+legend+'</div>';
  $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+'Glisse horizontalement pour parcourir les périodes.</p>';
 
  const periodWinNet=selected.settled.reduce((sum,item)=>{
@@ -731,7 +741,9 @@ function renderPortfolioChart(){
  $('chartDetail').innerHTML='<div class="chart-detail-head"><strong>'+esc(dateDetail(selected.start))+'</strong><span>'+esc(metricTitle)+'</span></div>'+
   '<div class="chart-detail-grid">'+
   '<div class="chart-detail-item"><small>Valeur du portefeuille</small><b>'+money(selected.balance)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Dépôts sur la période</small><b>'+money(selected.depositTotal)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Capital net déposé</small><b>'+money(selected.capitalNet)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Dépôts sur la période</small><b class="good">'+money(selected.depositTotal)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Retraits sur la période</small><b class="bad">'+money(selected.withdrawalTotal)+'</b></div>'+
   '<div class="chart-detail-item"><small>Résultat net des paris</small><b class="'+(periodWinNet>=0?'good':'bad')+'">'+(periodWinNet>0?'+':'')+money(periodWinNet)+'</b></div>'+
   '<div class="chart-detail-item"><small>Paris gagnés</small><b class="good">'+selected.wins+'</b></div>'+
   '<div class="chart-detail-item"><small>Paris perdus</small><b class="bad">'+selected.losses+'</b></div>'+
