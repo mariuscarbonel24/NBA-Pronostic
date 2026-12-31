@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-31",
+  "version": "2026-12-31-v1",
+  "updatedAt": "2026-12-31T14:00:00+01:00",
+  "bookmaker": "Winamax",
+  "oddsStatus": "À vérifier avant proposition",
+  "tickets": [
+    {
+      "name": "SAFE",
+      "target": "Cote et marchés Winamax à vérifier",
+      "legs": []
+    },
+    {
+      "name": "MI-FUN",
+      "target": "Cote et marchés Winamax à vérifier",
+      "legs": []
+    },
+    {
+      "name": "FUN",
+      "target": "Cote et marchés Winamax à vérifier",
+      "legs": []
+    }
+  ]
+}
