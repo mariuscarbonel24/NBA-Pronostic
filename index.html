@@ -429,7 +429,7 @@ function renderPortfolioChart(){
   const legacyCount=bucketSettled.filter(item=>item.legacy).length;
   const events=[];
   bucketDeposits.forEach(item=>events.push({date:item.date,label:'Dépôt ajouté',detail:'Versement',amount:Number(item.raw.amount)||0}));
-  bucketPlaced.filter(item=>item.raw.result==='pending').forEach(item=>events.push({date:item.placed,label:'Ticket engagé · '+(item.raw.ticket||'Paris'),detail:'En attente',amount:-(Number(item.raw.stake)||0)}));
+  bucketPlaced.filter(item=>item.raw.result==='pending').forEach(item=>events.push({date:item.placed,label:'Ticket engagé · '+(item.raw.ticket||'Paris'),detail:'En attente',amount:null,value:'Mise : '+money(item.raw.stake)}));
   bucketSettled.forEach(item=>{
    const b=item.raw,stake=Number(b.stake)||0,odds=Number(b.odds)||0;
    const result=b.result==='won'?'Gagné':(b.result==='lost'?'Perdu':'Annulé');
@@ -458,7 +458,7 @@ function renderPortfolioChart(){
   if(unit==='week')return 'Semaine du '+date.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
   return date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  };
- const values=chartBuckets.map(item=>metric==='balance'?item.balance:(metric==='deposits'?item.depositTotal:(metric==='results'?item.net:item.wins)));
+ const values=chartBuckets.map(item=>metric==='balance'?item.balance:(metric==='deposits'?item.depositTotal:(metric==='results'?item.net:Math.max(item.wins,item.losses))));
  let minValue=metric==='balance'?Math.min.apply(null,values):Math.min(0,Math.min.apply(null,values));
  let maxValue=Math.max(0,Math.max.apply(null,values));
  if(metric==='balance'){maxValue=Math.max.apply(null,values);const pad=Math.max(2,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
@@ -517,7 +517,7 @@ function renderPortfolioChart(){
  },0);
  const detailEvents=selected.events.slice(-8).reverse();
  const eventRows=detailEvents.length?detailEvents.map(item=>{
-  const amount=item.amount===null?'':((item.amount>0?'+':'')+money(item.amount));
+  const amount=item.value||(item.amount===null?'':((item.amount>0?'+':'')+money(item.amount)));
   const tone=item.amount>0?'good':(item.amount<0?'bad':'');
   return '<div class="chart-activity-row"><span>'+esc(item.label)+'<br><small>'+esc(item.detail)+' · '+item.date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></span><b class="'+tone+'">'+amount+'</b></div>';
  }).join(''):'<p class="muted small">Aucune opération enregistrée sur cette période.</p>';
