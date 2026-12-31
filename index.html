@@ -482,7 +482,7 @@ function renderPortfolioChart(){
  const x=index=>L+slot*(index+.5);
  const y=value=>T+(maxValue-value)*(plotH/(maxValue-minValue));
  const yTicks=[0,1,2,3,4].map(i=>minValue+(maxValue-minValue)*i/4);
- const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="#dfe8eb" stroke-width="1.25" stroke-dasharray="3 6"/><text x="'+(L-12)+'" y="'+(y(value)+5).toFixed(1)+'" text-anchor="end" font-size="13" font-weight="650" fill="#718096">'+(metric==='bets'?Math.round(value).toLocaleString('fr-FR'):Math.round(value).toLocaleString('fr-FR')+' €')+'</text>').join('');
+ const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="#dfe8eb" stroke-width="2" stroke-dasharray="4 5"/><text x="'+(L-12)+'" y="'+(y(value)+5).toFixed(1)+'" text-anchor="end" font-size="16" font-weight="800" fill="#40516a">'+(metric==='bets'?Math.round(value).toLocaleString('fr-FR'):Math.round(value).toLocaleString('fr-FR')+' €')+'</text>').join('');
  const zeroY=y(0);
  let series='';
  if(metric==='balance'){
@@ -497,7 +497,7 @@ function renderPortfolioChart(){
   const marker=coords.map((point,index)=>chartBuckets[index].key===selected.key
    ?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="11" fill="#168b91" fill-opacity=".14"/><circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="5.5" fill="#087f86" stroke="#fff" stroke-width="3"/>'
    :(index===0||index===coords.length-1?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="3" fill="#087f86" stroke="#fff" stroke-width="1.5"/>':'')).join('');
-  series='<path d="'+areaPath+'" fill="url(#chartAreaFill)"/><path d="'+curve+'" fill="none" stroke="#087f86" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".08"/><path d="'+curve+'" fill="none" stroke="url(#chartLineGradient)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+marker;
+  series='<path d="'+areaPath+'" fill="url(#chartAreaFill)"/><path d="'+curve+'" fill="none" stroke="#087f86" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".08"/><path d="'+curve+'" fill="none" stroke="url(#chartLineGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+marker;
  }else if(metric==='bets'){
   const bw=Math.max(2,Math.min(12,slot*.23));
   series=chartBuckets.map((item,index)=>{
@@ -519,7 +519,7 @@ function renderPortfolioChart(){
  const selectedX=x(selectedIndex);
  const selectedValue=values[selectedIndex]??0;
  const selectedValueLabel=metric==='bets'?String(Math.round(selectedValue)):(money(selectedValue));
- const selectedLine='<line x1="'+selectedX.toFixed(1)+'" y1="'+T+'" x2="'+selectedX.toFixed(1)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/>'+
+ const selectedLine='<line x1="'+selectedX.toFixed(1)+'" y1="'+T+'" x2="'+selectedX.toFixed(1)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="2.5" stroke-dasharray="5 5" opacity=".8"/>'+
   (metric==='balance'?'<circle cx="'+selectedX.toFixed(1)+'" cy="'+y(selectedValue).toFixed(1)+'" r="10" fill="#087f86" fill-opacity=".14"/><circle cx="'+selectedX.toFixed(1)+'" cy="'+y(selectedValue).toFixed(1)+'" r="5.5" fill="#087f86" stroke="#fff" stroke-width="2.5"/>':'');
  const hits=chartBuckets.map((item,index)=>{
   const hitX=L+slot*index;
@@ -527,10 +527,10 @@ function renderPortfolioChart(){
   return '<rect class="chart-hit" data-chart-point="'+item.key+'" x="'+hitX.toFixed(1)+'" y="'+T+'" width="'+Math.max(1,slot).toFixed(1)+'" height="'+plotH+'" fill="#fff" fill-opacity="0" tabindex="0" role="button" aria-label="Afficher le détail : '+esc(label)+'"/>';
  }).join('');
  const labelIndexes=[0,Math.floor((chartBuckets.length-1)/3),Math.floor((chartBuckets.length-1)*2/3),chartBuckets.length-1].filter((value,index,array)=>array.indexOf(value)===index);
- const xLabels=labelIndexes.map(index=>'<text x="'+x(index).toFixed(1)+'" y="'+(H-15)+'" text-anchor="middle" font-size="13" font-weight="650" fill="#718096">'+esc(dateLabel(chartBuckets[index].start))+'</text>').join('');
+ const xLabels=labelIndexes.map(index=>'<text x="'+x(index).toFixed(1)+'" y="'+(H-15)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#40516a">'+esc(dateLabel(chartBuckets[index].start))+'</text>').join('');
  const metricTitle=metric==='balance'?'Valeur de la bankroll':(metric==='deposits'?'Capital versé (initial + dépôts)':(metric==='results'?'Résultat net des paris':'Paris gagnés et perdus'));
  const legend=metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(metric==='results'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gain net</span><span><i style="background:#d95a62"></i>Perte nette</span></div>':'');
- const chartSvg='<div class="chart-current"><div><small>'+esc(dateDetail(selected.start))+'</small><strong>'+esc(selectedValueLabel)+'</strong></div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168b91" stop-opacity=".25"/><stop offset="68%" stop-color="#168b91" stop-opacity=".075"/><stop offset="100%" stop-color="#168b91" stop-opacity="0"/></linearGradient><linearGradient id="chartLineGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#35a9a0"/><stop offset="100%" stop-color="#087f86"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#d7dee8" stroke-width="1"/>'+series+selectedLine+hits+xLabels+'</svg>'+legend+'</div>';
+ const chartSvg='<div class="chart-current"><div><small>'+esc(dateDetail(selected.start))+'</small><strong>'+esc(selectedValueLabel)+'</strong></div><span>▼ PÉRIODE SÉLECTIONNÉE</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#168b91" stop-opacity=".25"/><stop offset="68%" stop-color="#168b91" stop-opacity=".075"/><stop offset="100%" stop-color="#168b91" stop-opacity="0"/></linearGradient><linearGradient id="chartLineGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#35a9a0"/><stop offset="100%" stop-color="#087f86"/></linearGradient></defs>'+yGrid+'<line x1="'+L+'" y1="'+zeroY.toFixed(1)+'" x2="'+(W-R)+'" y2="'+zeroY.toFixed(1)+'" stroke="#cbd6df" stroke-width="1.8"/>'+series+selectedLine+hits+xLabels+'</svg>'+legend+'</div>';
  $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+'Glisse horizontalement pour parcourir les périodes.</p>';
 
  const periodWinNet=selected.settled.reduce((sum,item)=>{
