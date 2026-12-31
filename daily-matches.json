@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-31",
+  "version": "2026-12-31-matches-v1",
+  "updatedAt": "2026-12-31T14:35:00+01:00",
+  "methodology": "Projections indicatives pour préparer les marchés : total arrondi et répartition du score rapprochés des totaux publics du jour (FanDuel/numberFire). Les moyennes joueurs sont les moyennes saison 2026-27 publiées et rafraîchies le 31/12/2026 par COURT KINGZ à partir des statistiques NBA.com. Les disponibilités sont recoupées avec les lineups du jour et les informations de blessures ; elles doivent être revérifiées avant le tip-off. Ceci n'est pas une prédiction garantie ni une ligne Winamax.",
+  "sources": [
+    {
+      "label": "FanDuel Research – totaux et probabilités du 31 décembre",
+      "url": "https://www.fanduel.com/research/nba-predictions-odds-12-31-2026"
+    },
+    {
+      "label": "COURT KINGZ – moyennes joueurs 2026-27 (rafraîchies le 31 décembre)",
+      "url": "https://court-kingz.com/nba/players"
+    },
+    {
+      "label": "FantasyData – compositions et blessures du 31 décembre",
+      "url": "https://fantasydata.com/nba/starting-lineups"
+    },
+    {
+      "label": "Rapport officiel NBA – blessures du 31 décembre, 06:30 ET",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_06_30AM.pdf"
+    }
+  ],
+  "matches": [
+    {
+      "matchId": 1,
+      "time": "19:00",
+      "team1": "San Antonio Spurs",
+      "team2": "Charlotte Hornets",
+      "score1": 109,
+      "score2": 100,
+      "total": 209,
+      "totalMarketReference": 207.5,
+      "injury": "Spurs : De'Aaron Fox, Keldon Johnson et Jayden Quaintance OUT. Hornets : Kon Knueppel et Coby White OUT. Les titulaires affichés incluent Wembanyama ; recontrôler le statut avant le match.",
+      "teams": [
+        {
+          "name": "San Antonio Spurs",
+          "players": [
+            {
+              "name": "Victor Wembanyama",
+              "pts": 31.7,
+              "reb": 12.5,
+              "ast": 2.9,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Stephon Castle",
+              "pts": 17.6,
+              "reb": 5.1,
+              "ast": 6.9,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Charlotte Hornets",
+          "players": [
+            {
+              "name": "Brandon Miller",
+              "pts": 19.9,
+              "reb": 4.7,
+              "ast": 3.2,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Naz Reid",
+              "pts": 17.8,
+              "reb": 8.7,
+              "ast": 2.6,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Le total public de référence est autour de 207,5–208,5. Les deux équipes sont privées de plusieurs joueurs de rotation ; San Antonio reste favori."
+    },
+    {
+      "matchId": 2,
+      "time": "21:00",
+      "team1": "Orlando Magic",
+      "team2": "Indiana Pacers",
+      "score1": 108,
+      "score2": 110,
+      "total": 218,
+      "totalMarketReference": 217.5,
+      "injury": "Magic : Paolo Banchero, Franz Wagner, Goga Bitadze, Jonathan Isaac, Noah Penda et Izaiyah Nelson OUT. Pacers : Tyrese Haliburton, Ben Sheppard et Quenton Jackson OUT ; T.J. McConnell QUESTIONABLE.",
+      "teams": [
+        {
+          "name": "Orlando Magic",
+          "players": [
+            {
+              "name": "Desmond Bane",
+              "pts": 19.3,
+              "reb": 3.4,
+              "ast": 3.1,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Jalen Suggs",
+              "pts": 12.9,
+              "reb": 5.4,
+              "ast": 5,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Indiana Pacers",
+          "players": [
+            {
+              "name": "Pascal Siakam",
+              "pts": 22,
+              "reb": 5.3,
+              "ast": 3.5,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Andrew Nembhard",
+              "pts": 12.4,
+              "reb": 2.6,
+              "ast": 7.6,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Le marché de référence se situe vers 217,5 points. Orlando est très diminué par les absences de ses deux principaux scoreurs ; l'effectif disponible modifie fortement les responsabilités offensives."
+    },
+    {
+      "matchId": 3,
+      "time": "21:00",
+      "team1": "Milwaukee Bucks",
+      "team2": "Atlanta Hawks",
+      "score1": 109,
+      "score2": 120,
+      "total": 229,
+      "totalMarketReference": 228.5,
+      "injury": "Bucks : Ryan Rollins, Kyle Kuzma, Jaime Jaquez Jr. et Myles Turner OUT. Hawks : Jalen Johnson, Mouhamed Gueye, Aaron Wiggins, Asa Newell et Henri Veesaar OUT.",
+      "teams": [
+        {
+          "name": "Milwaukee Bucks",
+          "players": [
+            {
+              "name": "Tyler Herro",
+              "pts": 20.6,
+              "reb": 4.3,
+              "ast": 4.5,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Kel'el Ware",
+              "pts": 11.9,
+              "reb": 8.3,
+              "ast": 1.4,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Atlanta Hawks",
+          "players": [
+            {
+              "name": "Nickeil Alexander-Walker",
+              "pts": 20.3,
+              "reb": 3.3,
+              "ast": 3,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Onyeka Okongwu",
+              "pts": 15.3,
+              "reb": 7.9,
+              "ast": 2.6,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Atlanta est nettement favorite dans les marchés publics du jour, avec une ligne totale proche de 228,5–229,5. Plusieurs absences importantes des deux côtés."
+    },
+    {
+      "matchId": 4,
+      "time": "21:00",
+      "team1": "LA Clippers",
+      "team2": "Cleveland Cavaliers",
+      "score1": 109,
+      "score2": 120,
+      "total": 229,
+      "totalMarketReference": 229.5,
+      "injury": "Clippers : Bradley Beal et Jordan Miller OUT ; Darius Garland, Baba Miller et Keaton Wagler listés QUESTIONABLE dans les sources de lineups. Cavaliers : Jaylon Tyson et Nae'Qwan Tomlin OUT.",
+      "teams": [
+        {
+          "name": "LA Clippers",
+          "players": [
+            {
+              "name": "Darius Garland",
+              "pts": 18.9,
+              "reb": 2,
+              "ast": 6.8,
+              "status": "À confirmer : QUESTIONABLE"
+            },
+            {
+              "name": "Brandon Ingram",
+              "pts": 16.2,
+              "reb": 4.4,
+              "ast": 4,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Cleveland Cavaliers",
+          "players": [
+            {
+              "name": "Donovan Mitchell",
+              "pts": 25.2,
+              "reb": 4.2,
+              "ast": 5.2,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "James Harden",
+              "pts": 19.7,
+              "reb": 4.5,
+              "ast": 6.6,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Le total public de référence est proche de 229,5. Cleveland est largement favorite ; l'incertitude autour de Garland est importante pour les projections individuelles."
+    },
+    {
+      "matchId": 5,
+      "time": "22:00",
+      "team1": "Denver Nuggets",
+      "team2": "Minnesota Timberwolves",
+      "score1": 114,
+      "score2": 116,
+      "total": 230,
+      "totalMarketReference": 230.5,
+      "injury": "Nuggets : Trevon Brazile, Rui Hachimura, Spencer Jones et Derrick Jones Jr. OUT. Timberwolves : Anthony Edwards, Jonathan Kuminga, Bones Hyland, Terrence Shannon Jr., Joan Beringer et Jaylen Clark OUT.",
+      "teams": [
+        {
+          "name": "Denver Nuggets",
+          "players": [
+            {
+              "name": "Jamal Murray",
+              "pts": 26.3,
+              "reb": 4.4,
+              "ast": 5.6,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Nikola Jokić",
+              "pts": 23.5,
+              "reb": 9.9,
+              "ast": 8.9,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Minnesota Timberwolves",
+          "players": [
+            {
+              "name": "LaMelo Ball",
+              "pts": 18.8,
+              "reb": 4.4,
+              "ast": 6.4,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Jaden McDaniels",
+              "pts": 17.6,
+              "reb": 6.4,
+              "ast": 3.8,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Le total du marché tourne autour de 230,5. Le statut OUT d'Anthony Edwards est un facteur majeur ; les titulaires annoncés placent LaMelo Ball et Jaden McDaniels dans les rôles clés."
+    },
+    {
+      "matchId": 6,
+      "time": "00:00 (1 janv.)",
+      "team1": "Brooklyn Nets",
+      "team2": "Sacramento Kings",
+      "score1": 114,
+      "score2": 111,
+      "total": 225,
+      "totalMarketReference": 224.5,
+      "injury": "Nets : Nolan Traoré OUT. Kings : Keegan Murray QUESTIONABLE, De'Andre Hunter QUESTIONABLE, Ben Simmons et Gabe Vincent OUT ; Leaky Black OUT.",
+      "teams": [
+        {
+          "name": "Brooklyn Nets",
+          "players": [
+            {
+              "name": "Julius Randle",
+              "pts": 22.6,
+              "reb": 6.7,
+              "ast": 4.2,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Trey Murphy III",
+              "pts": 16.7,
+              "reb": 4.6,
+              "ast": 2.5,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Sacramento Kings",
+          "players": [
+            {
+              "name": "Darius Acuff Jr.",
+              "pts": 24.6,
+              "reb": 3.5,
+              "ast": 7.1,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Domantas Sabonis",
+              "pts": 14.2,
+              "reb": 12.6,
+              "ast": 4.4,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Le total de référence est autour de 224,5. Le modèle public donne un léger avantage à Brooklyn ; la disponibilité de deux ailiers des Kings reste à vérifier."
+    },
+    {
+      "matchId": 7,
+      "time": "02:00 (1 janv.)",
+      "team1": "Miami Heat",
+      "team2": "Oklahoma City Thunder",
+      "score1": 111,
+      "score2": 119,
+      "total": 230,
+      "totalMarketReference": 229.5,
+      "injury": "Thunder : Chet Holmgren, Ajay Mitchell, Thomas Sorber, Cason Wallace et Jalen Williams OUT. Aucun absent majeur du Heat n'est listé dans les premières informations disponibles.",
+      "teams": [
+        {
+          "name": "Miami Heat",
+          "players": [
+            {
+              "name": "Giannis Antetokounmpo",
+              "pts": 26.7,
+              "reb": 12.2,
+              "ast": 5.1,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Bam Adebayo",
+              "pts": 19.4,
+              "reb": 8.5,
+              "ast": 3.5,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Oklahoma City Thunder",
+          "players": [
+            {
+              "name": "Shai Gilgeous-Alexander",
+              "pts": 31,
+              "reb": 4.1,
+              "ast": 5.3,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Isaiah Hartenstein",
+              "pts": 8.8,
+              "reb": 10.9,
+              "ast": 3.5,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Total public de référence proche de 229,5. Le Thunder est favori, mais plusieurs joueurs de rotation et titulaires sont absents ; Hartenstein apporte le profil rebond."
+    },
+    {
+      "matchId": 8,
+      "time": "02:00 (1 janv.)",
+      "team1": "Los Angeles Lakers",
+      "team2": "New Orleans Pelicans",
+      "score1": 118,
+      "score2": 109,
+      "total": 227,
+      "totalMarketReference": 226.5,
+      "injury": "Lakers : Cameron Carr PROBABLE. Pelicans : Michael Porter Jr. et Saddiq Bey QUESTIONABLE ; rapport officiel NBA pas encore soumis dans la version consultée.",
+      "teams": [
+        {
+          "name": "Los Angeles Lakers",
+          "players": [
+            {
+              "name": "Luka Dončić",
+              "pts": 36.2,
+              "reb": 6.3,
+              "ast": 7.9,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Austin Reaves",
+              "pts": 25.4,
+              "reb": 4,
+              "ast": 5.4,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "New Orleans Pelicans",
+          "players": [
+            {
+              "name": "Zion Williamson",
+              "pts": 22.2,
+              "reb": 5.4,
+              "ast": 2.9,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Michael Porter Jr.",
+              "pts": 19,
+              "reb": 6.9,
+              "ast": 1.9,
+              "status": "À confirmer : QUESTIONABLE"
+            }
+          ]
+        }
+      ],
+      "rationale": "Le total public de référence est autour de 226,5–227,5. Les Lakers sont largement favoris dans les projections publiques ; l'incertitude de Porter Jr. affecte les options offensives des Pelicans."
+    },
+    {
+      "matchId": 9,
+      "time": "03:00 (1 janv.)",
+      "team1": "New York Knicks",
+      "team2": "Phoenix Suns",
+      "score1": 108,
+      "score2": 106,
+      "total": 214,
+      "totalMarketReference": 213.5,
+      "injury": "Rapports officiels des Knicks et des Suns non encore soumis dans la dernière version consultée. Suns : Dillon Brooks, Mark Williams et Koa Peat listés OUT par la source de lineups.",
+      "teams": [
+        {
+          "name": "New York Knicks",
+          "players": [
+            {
+              "name": "Jalen Brunson",
+              "pts": 25.7,
+              "reb": 3,
+              "ast": 6.1,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Karl-Anthony Towns",
+              "pts": 21.2,
+              "reb": 13.4,
+              "ast": 4.1,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        },
+        {
+          "name": "Phoenix Suns",
+          "players": [
+            {
+              "name": "Devin Booker",
+              "pts": 27.1,
+              "reb": 3,
+              "ast": 4.9,
+              "status": "Titulaire annoncé"
+            },
+            {
+              "name": "Miles Bridges",
+              "pts": 15.8,
+              "reb": 6.5,
+              "ast": 2.8,
+              "status": "Titulaire annoncé"
+            }
+          ]
+        }
+      ],
+      "rationale": "Le total public de référence est proche de 213,5 ; les Knicks sont légèrement favoris dans les projections publiques. Matchs rapprochés au calendrier, vérifier les titulaires."
+    }
+  ]
+}
