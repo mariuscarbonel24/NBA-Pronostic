@@ -940,11 +940,12 @@ function selectChartBucketFromPointer(clientX){
  const cursor=$('chartPlot').querySelector('#chartTouchCursor');
  const line=$('chartPlot').querySelector('#chartTouchLine');
  const dot=$('chartPlot').querySelector('#chartTouchDot');
+ const capitalDot=$('chartPlot').querySelector('#chartTouchCapitalDot');
  const halo=$('chartPlot').querySelector('#chartTouchHalo');
  const interaction=activeChartInteraction;
  if(!svg||!cursor||!line||!dot||!halo||!interaction)return;
  const rect=svg.getBoundingClientRect();
- const {buckets,values,minValue,maxValue,W,H,L,R,T,B,metric,dateDetail}=interaction;
+ const {buckets,values,capitalValues,minValue,maxValue,W,H,L,R,T,B,metric,dateDetail}=interaction;
  const count=Math.min(buckets.length,values.length);
  if(rect.width<=0||count===0)return;
  const scaledX=(clientX-rect.left)*(W/rect.width);
@@ -957,12 +958,15 @@ function selectChartBucketFromPointer(clientX){
  const fraction=position-lower;
  const blend=metric==='balance'?fraction*fraction*(3-2*fraction):fraction;
  const currentValue=values[lower]+(values[upper]-values[lower])*blend;
+ const currentCapital=capitalValues&&capitalValues.length?capitalValues[lower]+(capitalValues[upper]-capitalValues[lower])*blend:0;
  const currentX=L+slot*(position+.5);
  const plotHeight=H-T-B;
  const currentY=T+(maxValue-currentValue)*(plotHeight/(maxValue-minValue));
+ const capitalY=T+(maxValue-currentCapital)*(plotHeight/(maxValue-minValue));
  const set=(el,name,value)=>el.setAttribute(name,String(Number(value).toFixed(2)));
  set(line,'x1',currentX);set(line,'x2',currentX);set(line,'y1',T);set(line,'y2',H-B);
  set(dot,'cx',currentX);set(dot,'cy',currentY);
+ if(capitalDot&&metric==='balance'){set(capitalDot,'cx',currentX);set(capitalDot,'cy',capitalY);}
  set(halo,'cx',currentX);set(halo,'cy',currentY);
  cursor.setAttribute('opacity','1');
  const nearest=Math.max(0,Math.min(count-1,Math.round(position)));
@@ -973,6 +977,8 @@ function selectChartBucketFromPointer(clientX){
  const currentAmount=$('chartCurrentValue');
  if(currentDate)currentDate.textContent=dateDetail(bucket.start);
  if(currentAmount)currentAmount.textContent=metric==='bets'?String(Math.round(currentValue)):money(currentValue);
+ const currentCapitalLabel=$('chartCurrentCapital');
+ if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net déposé : '+money(currentCapital);
 }
 function queueChartPointer(clientX){
  latestChartPointerX=clientX;
