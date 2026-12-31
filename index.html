@@ -678,7 +678,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v47 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v48 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -735,7 +735,7 @@ function renderTicket(t,i){
  }else{
   decisionMarkup=`<div class="ticket-decision"><button class="btn primary" data-take-ticket="${i}">Je prends ce pari</button><button class="btn" data-pass-ticket="${i}">Je ne le prends pas</button></div>${decision.choice==="take"?`<div class="take-panel"><b>Confirme ton pari réellement joué</b><label>Cote combinée réellement obtenue sur Winamax</label><input class="field" type="number" min="1.01" step="0.01" data-real-odds="${i}" placeholder="Ex. 3,45" value="${esc(decision.actualOdds||"")}"><label>Mise réelle à engager (€) — préremplie avec la référence, modifiable librement</label><input class="field" type="number" min="0.01" max="${balance}" step="0.01" data-real-stake="${i}" value="${esc(decision.actualStake??(balance*stakeRates[i]).toFixed(2))}"><div class="row small"><span class="muted">Raccourcis :</span>${[0.005,0.015,0.03,0.05].map(p=>`<button class="btn" type="button" data-stake-pct="${p}" data-stake-ticket="${i}">${(p*100).toLocaleString("fr-FR")}% · ${money(balance*p)}</button>`).join("")}</div><p class="muted small">Choisis un raccourci ou saisis n’importe quel montant dans le champ.</p><button class="btn primary" data-confirm-ticket="${i}">Confirmer le pari joué</button><p class="muted small">La cote réelle saisie ici servira au calcul du gain ou de la perte dans l’historique.</p></div>`:""}`;
  }
- return `<article class="card ticket ${i===1?"mid":i===2?"fun":""}"><div class="match"><div><h2>${esc(t.name)}</h2><p class="muted">Objectif : ${esc(t.target)}</p></div><div class="score">${comboLabel}</div></div><div class="muted">Cote indicative combinée</div>${minimumBadge}<p><b>Mise de référence :</b> ${money(balance*stakeRates[i])} (${(stakeRates[i]*100).toLocaleString("fr-FR")} % de la bankroll)</p><div>${(t.legs||[]).map((l,j)=>`<div class="market-entry"><div class="market-label">🎯 ${esc(l.market||"Marché à préciser")}</div><div class="pickrow"><input class="field" data-leg-name="${i}:${j}" value="${esc(l.name)}" placeholder="Sélection"><input class="field" data-leg-odds="${i}:${j}" type="number" min="1.01" step="0.01" value="${esc(l.odds)}" placeholder="Cote indicative"><button class="btn" data-remove-leg="${i}:${j}" aria-label="Supprimer">×</button></div>${l.reason?`<p class="muted small">${esc(l.reason)}</p>`:""}</div>`).join("")}</div><div class="actions"><button class="btn" data-add-leg="${i}">+ Ajouter une sélection</button><button class="btn" data-save-ticket="${i}">Enregistrer les modifications</button></div>${decisionMarkup}<p class="muted">${(t.legs||[]).length} sélection(s). Les cotes affichées sont indicatives ; saisis la cote combinée réelle au moment où tu joues le pari.</p></article>`;
+ return `<article class="card ticket ${i===0?"ticket-safe":i===1?"mid":i===2?"fun":"ticket-extra"}"><div class="match"><div><h2>${esc(t.name)}</h2><p class="muted">Objectif : ${esc(t.target)}</p></div><div class="score">${comboLabel}</div></div><div class="muted">Cote indicative combinée</div>${minimumBadge}<p><b>Mise de référence :</b> ${money(balance*stakeRates[i])} (${(stakeRates[i]*100).toLocaleString("fr-FR")} % de la bankroll)</p><div>${(t.legs||[]).map((l,j)=>`<div class="market-entry"><div class="market-label">🎯 ${esc(l.market||"Marché à préciser")}</div><div class="pickrow"><input class="field" data-leg-name="${i}:${j}" value="${esc(l.name)}" placeholder="Sélection"><input class="field" data-leg-odds="${i}:${j}" type="number" min="1.01" step="0.01" value="${esc(l.odds)}" placeholder="Cote indicative"><button class="btn" data-remove-leg="${i}:${j}" aria-label="Supprimer">×</button></div>${l.reason?`<p class="muted small">${esc(l.reason)}</p>`:""}</div>`).join("")}</div><div class="actions"><button class="btn" data-add-leg="${i}">+ Ajouter une sélection</button><button class="btn" data-save-ticket="${i}">Enregistrer les modifications</button></div>${decisionMarkup}<p class="muted">${(t.legs||[]).length} sélection(s). Les cotes affichées sont indicatives ; saisis la cote combinée réelle au moment où tu joues le pari.</p></article>`;
 }
 function combined(t){const legs=t.legs||[];if(!legs.length||legs.some(l=>!(Number(l.odds)>1)))return null;return legs.reduce((v,l)=>v*Number(l.odds),1)}
 function money(n){return Number(n||0).toFixed(2).replace('.',',')+' €'}
@@ -1530,4 +1530,43 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(error=>console.warn('Installation Courtside indisponible',error));
  });
 }
-</script></body></html>
+</script>
+<style id="courtside-ticket-identity-v48">
+/* Each daily ticket has its own persistent visual identity. */
+body.app-shell:not(.dark-mode) #ticketPanels .ticket.ticket-safe{
+ background:linear-gradient(145deg,#f0faf5 0%,#ffffff 78%)!important;
+ border:1.5px solid #b9e2cd!important;border-left:6px solid #159b63!important;
+ box-shadow:0 7px 20px rgba(21,155,99,.09)!important;
+}
+body.app-shell:not(.dark-mode) #ticketPanels .ticket.mid{
+ background:linear-gradient(145deg,#fff8eb 0%,#ffffff 78%)!important;
+ border:1.5px solid #f1d7a8!important;border-left:6px solid #d18a20!important;
+ box-shadow:0 7px 20px rgba(209,138,32,.09)!important;
+}
+body.app-shell:not(.dark-mode) #ticketPanels .ticket.fun{
+ background:linear-gradient(145deg,#f7f1ff 0%,#ffffff 78%)!important;
+ border:1.5px solid #d9c8f2!important;border-left:6px solid #9162c5!important;
+ box-shadow:0 7px 20px rgba(145,98,197,.10)!important;
+}
+body.dark-mode.app-shell #ticketPanels .ticket.ticket-safe{
+ background:linear-gradient(145deg,#142c25 0%,#172330 82%)!important;
+ border:1.5px solid #285844!important;border-left:6px solid #35c987!important;
+}
+body.dark-mode.app-shell #ticketPanels .ticket.mid{
+ background:linear-gradient(145deg,#302719 0%,#172330 82%)!important;
+ border:1.5px solid #66502b!important;border-left:6px solid #e8ad4c!important;
+}
+body.dark-mode.app-shell #ticketPanels .ticket.fun{
+ background:linear-gradient(145deg,#2b2039 0%,#172330 82%)!important;
+ border:1.5px solid #57416f!important;border-left:6px solid #b58be8!important;
+}
+body.app-shell #ticketPanels .ticket{border-radius:20px!important;padding:17px!important}
+body.app-shell #ticketPanels .ticket.ticket-safe h2{color:#16834b!important}
+body.app-shell #ticketPanels .ticket.mid h2{color:#a96b12!important}
+body.app-shell #ticketPanels .ticket.fun h2{color:#8050b5!important}
+body.dark-mode.app-shell #ticketPanels .ticket.ticket-safe h2{color:#53d99a!important}
+body.dark-mode.app-shell #ticketPanels .ticket.mid h2{color:#f2bd61!important}
+body.dark-mode.app-shell #ticketPanels .ticket.fun h2{color:#c39aef!important}
+</style>
+
+</body></html>
