@@ -122,14 +122,18 @@ jobs:
           console.log('Published feed prepared:', events.length, 'events,', events.reduce((n, e) => n + e.markets.length, 0), 'markets.');
           NODE
 
-      - name: Publish updated odds feed
+      - name: Publish odds feed on the data-only branch
         run: |
+          cp winamax-odds.json /tmp/winamax-odds.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin odds-data
+          git checkout -B odds-data origin/odds-data
+          cp /tmp/winamax-odds.json winamax-odds.json
           git add winamax-odds.json
           if git diff --cached --quiet; then
             echo "Odds feed unchanged; no commit needed."
           else
             git commit -m "Update automated Winamax NBA odds"
-            git push
+            git push origin odds-data
           fi
