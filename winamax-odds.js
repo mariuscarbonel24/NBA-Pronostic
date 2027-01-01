@@ -98,7 +98,11 @@ function decorate(){
   const markets=(event.markets||[]).filter(m=>m&&m.isActive!==false&&activeSelections(m).length).slice().sort((a,b)=>priority(a)-priority(b));
   const panel=document.createElement('details');panel.className='winamax-market-panel';
   panel.dataset.eventId=String(event.eventId);panel.dataset.updatedAt=String(payload.updatedAt||'');
-  const summary=document.createElement('summary');summary.textContent='🎯 Cotes Winamax · '+markets.length+' marchés disponibles';
+  const summary=document.createElement('summary');
+  const staleEvent=event.marketStatus==='cached_fallback';
+  const eventStamp=event.marketsUpdatedAt?new Date(event.marketsUpdatedAt).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}):'dernière synchro complète';
+  summary.textContent='🎯 Cotes Winamax · '+markets.length+' marchés'+(staleEvent?' · ⚠️ relevé complet '+eventStamp:' disponibles');
+  if(staleEvent)summary.title='PulseScore a renvoyé un relevé incomplet. Les dernières cotes complètes sont conservées depuis '+eventStamp+'. Vérifier les prix sur Winamax.';
   panel.appendChild(summary);
   const content=document.createElement('div');content.className='winamax-market-content';
   const search=document.createElement('input');search.type='search';search.className='winamax-market-search';search.placeholder='Rechercher un joueur, un marché ou une sélection…';search.setAttribute('aria-label','Rechercher un marché ou un joueur Winamax');search.setAttribute('enterkeyhint','search');search.autocomplete='off';search.spellcheck=false;
@@ -130,7 +134,8 @@ async function refresh(){
   payload=data;lastSuccess=Date.now();
   const total=data.events.reduce((sum,e)=>sum+(Array.isArray(e.markets)?e.markets.length:0),0);
   const stamp=data.updatedAt?new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'heure inconnue';
-  setStatus('✓ Winamax connecté · '+data.events.length+' matchs · '+total+' marchés · actualisé '+stamp,'ok');
+  const fallbackCount=data.events.filter(e=>e.marketStatus==='cached_fallback').length;
+  setStatus('✓ Winamax connecté · '+data.events.length+' matchs · '+total+' marchés · actualisé '+stamp+(fallbackCount?' · '+fallbackCount+' tableau(x) conservé(s) temporairement':'') ,'ok');
   decorate();
  }catch(error){setStatus('⚠️ Cotes Winamax : '+error.message,'error');console.warn('Winamax odds sync:',error);}
  finally{busy=false;}
