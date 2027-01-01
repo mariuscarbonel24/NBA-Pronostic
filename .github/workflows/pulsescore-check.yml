@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check PulseScore Winamax basketball endpoint
+      - name: Check PulseScore Winamax basketball events and markets
         env:
           PULSESCORE_API_KEY: ${{ secrets.PULSESCORE_API_KEY }}
         run: |
@@ -22,63 +22,59 @@ jobs:
             process.exit(1);
           }
 
-          const url = "https://api.pulsescore.net/api/winamax/basketball/events?page=1&limit=5";
-          const response = await fetch(url, {
-            headers: {
-              "accept": "application/json",
-              "x-secret": key
-            }
-          });
-
-          console.log("PulseScore HTTP status:", response.status);
-          if (!response.ok) {
-            const body = await response.text();
-            console.error("API error response:", body.slice(0, 1200));
+          const headers = { accept: "application/json", "x-secret": key };
+          const base = "https://api.pulsescore.net/api/winamax/basketball";
+          const listResponse = await fetch(`${base}/events?page=1&limit=5`, { headers });
+          console.log("PulseScore events HTTP status:", listResponse.status);
+          if (!listResponse.ok) {
+            console.error("Events API error:", (await listResponse.text()).slice(0, 1200));
             process.exit(1);
           }
 
-          const payload = await response.json();
-          const keys = payload && typeof payload === "object" ? Object.keys(payload) : [];
-          console.log("Top-level response keys:", keys.join(", ") || "(response is not an object)");
-
-          const candidates = [];
-          function scan(value, path = "root", depth = 0) {
-            if (depth > 3 || value == null) return;
-            if (Array.isArray(value)) {
-              if (value.length && value[0] && typeof value[0] === "object") {
-                candidates.push({ path, items: value });
-              }
-              return;
-            }
-            if (typeof value === "object") {
-              for (const [name, child] of Object.entries(value)) {
-                if (child && typeof child === "object") scan(child, path + "." + name, depth + 1);
-              }
-            }
-          }
-          scan(payload);
-          candidates.sort((a, b) => b.items.length - a.items.length);
-          if (!candidates.length) {
-            console.log("No event array detected. Response type:", typeof payload);
-            console.log("API authentication succeeded; inspect the response schema before integration.");
+          const listPayload = await listResponse.json();
+          const events = Array.isArray(listPayload?.events) ? listPayload.events : [];
+          console.log("NBA events returned:", events.length);
+          if (!events.length) {
+            console.log("No NBA events in the first page; no detail request made.");
             process.exit(0);
           }
 
-          const selected = candidates[0];
-          console.log("Detected event array:", selected.path);
-          console.log("Events returned:", selected.items.length);
-          console.log("First event object keys:", Object.keys(selected.items[0]).join(", "));
-          for (const event of selected.items.slice(0, 5)) {
-            const competition = event.competition || event.league || {};
-            const teams = event.teams || event.competitors || [];
-            const names = Array.isArray(teams)
-              ? teams.map(item => item?.name || item?.team?.name || item?.team?.displayName).filter(Boolean)
-              : [];
-            console.log("-", {
-              eventId: event.eventId ?? event.id ?? event.winamaxEventId ?? null,
-              name: event.name ?? event.title ?? event.slug ?? null,
-              league: typeof competition === "string" ? competition : (competition.name ?? competition.title ?? null),
-              teams: names
-            });
+          const event = events[0];
+          const eventId = event.eventId ?? event.id;
+          console.log("Selected event:", {
+            eventId,
+            home: event.home?.name ?? event.home ?? null,
+            away: event.away?.name ?? event.away ?? null,
+            league: event.league?.name ?? event.league ?? null,
+            startTime: event.startTime ?? null
+          });
+          if (!eventId) {
+            console.error("No eventId found on the first event.");
+            process.exit(1);
+          }
+
+          const detailResponse = await fetch(`${base}/events/${encodeURIComponent(eventId)}`, { headers });
+          console.log("PulseScore event detail HTTP status:", detailResponse.status);
+          if (!detailResponse.ok) {
+            console.error("Event detail API error:", (await detailResponse.text()).slice(0, 1200));
+            process.exit(1);
+          }
+
+          const detail = await detailResponse.json();
+          console.log("Event detail top-level keys:", Object.keys(detail ?? {}).join(", "));
+          const root = detail?.event ?? detail?.data ?? detail;
+          const markets = Array.isArray(root?.markets) ? root.markets : (Array.isArray(detail?.markets) ? detail.markets : []);
+          console.log("Markets returned:", markets.length);
+          if (markets.length) {
+            console.log("First market keys:", Object.keys(markets[0] ?? {}).join(", "));
+            console.log("Sample markets (up to 5):", JSON.stringify(markets.slice(0, 5)).slice(0, 10000));
+            const selections = markets.flatMap(m => Array.isArray(m?.selections) ? m.selections : []);
+            console.log("Selections found:", selections.length);
+            if (selections.length) {
+              console.log("Sample selections (up to 10):", JSON.stringify(selections.slice(0, 10)).slice(0, 10000));
+            }
+          } else {
+            console.log("No markets array found at the expected event.market path. Inspect detail keys before integration.");
+            console.log("Event detail sample:", JSON.stringify(detail).slice(0, 6000));
           }
           NODE
