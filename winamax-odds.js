@@ -101,7 +101,7 @@ function decorate(){
   const summary=document.createElement('summary');
   const staleEvent=event.marketStatus==='cached_fallback';
   const eventStamp=event.marketsUpdatedAt?new Date(event.marketsUpdatedAt).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}):'dernière synchro complète';
-  summary.textContent='🎯 Cotes Winamax · '+markets.length+' marchés'+(staleEvent?' · ⚠️ relevé complet '+eventStamp:' disponibles');
+  summary.textContent='🎯 Cotes Winamax France · '+markets.length+' marchés'+(staleEvent?' · ⚠️ relevé complet '+eventStamp:' disponibles');
   if(staleEvent)summary.title='PulseScore a renvoyé un relevé incomplet. Les dernières cotes complètes sont conservées depuis '+eventStamp+'. Vérifier les prix sur Winamax.';
   panel.appendChild(summary);
   const content=document.createElement('div');content.className='winamax-market-content';
@@ -135,7 +135,7 @@ async function refresh(){
   const total=data.events.reduce((sum,e)=>sum+(Array.isArray(e.markets)?e.markets.length:0),0);
   const stamp=data.updatedAt?new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'heure inconnue';
   const fallbackCount=data.events.filter(e=>e.marketStatus==='cached_fallback').length;
-  setStatus('✓ Winamax connecté · '+data.events.length+' matchs · '+total+' marchés · actualisé '+stamp+(fallbackCount?' · '+fallbackCount+' tableau(x) conservé(s) temporairement':'') ,'ok');
+  setStatus('✓ Winamax France connecté · '+data.events.length+' matchs · '+total+' marchés · actualisé '+stamp+(fallbackCount?' · '+fallbackCount+' tableau(x) conservé(s) temporairement':'') ,'ok');
   decorate();
  }catch(error){setStatus('⚠️ Cotes Winamax : '+error.message,'error');console.warn('Winamax odds sync:',error);}
  finally{busy=false;}
