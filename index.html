@@ -809,8 +809,8 @@ function renderTicket(t,i){
   decisionMarkup=`<div class="decision-state">✓ Pari enregistré · cote réelle ${Number(decision.actualOdds).toFixed(2)} · mise ${money(decision.actualStake)}</div>`;
  }else if(decision.choice==="pass"){
   decisionMarkup=`<div class="decision-state pass">Pari passé · aucun impact sur la bankroll.</div><button class="btn" data-reconsider-ticket="${i}">Reconsidérer</button>`;
- }else if(t.validationStatus==="WAIT"){
-  decisionMarkup=`<div class="decision-state pass">⏳ Validation en attente : compositions, disponibilités et cotes réelles à confirmer. La prise de pari est temporairement désactivée pour ce ticket.</div>`;
+ }else if(t.validationStatus==="WAIT"&&decision.choice!=="take"){
+  decisionMarkup=`<div class="decision-state pass">⏳ Validation automatique en attente : vérifie toi-même les compositions, les sélections et la cote dans Winamax avant toute mise.</div><button class="btn primary" data-override-ticket="${i}">J’ai vérifié Winamax — saisir mon pari</button><p class="muted small">Ce bouton ouvre uniquement l’enregistrement manuel. Il ne valide pas le pronostic et ne place aucun pari.</p>`;
  }else{
   decisionMarkup=`<div class="ticket-decision"><button class="btn primary" data-take-ticket="${i}">Je prends ce pari</button><button class="btn" data-pass-ticket="${i}">Je ne le prends pas</button></div>${decision.choice==="take"?`<div class="take-panel"><b>Confirme ton pari réellement joué</b><label>Cote combinée réellement obtenue sur Winamax</label><input class="field" type="number" min="1.01" step="0.01" data-real-odds="${i}" placeholder="Ex. 3,45" value="${esc(decision.actualOdds||"")}"><label>Mise réelle à engager (€) — préremplie avec la référence, modifiable librement</label><input class="field" type="number" min="0.01" max="${balance}" step="0.01" data-real-stake="${i}" value="${esc(decision.actualStake??(balance*stakeRates[i]).toFixed(2))}"><div class="row small"><span class="muted">Raccourcis :</span>${[0.005,0.015,0.03,0.05].map(p=>`<button class="btn" type="button" data-stake-pct="${p}" data-stake-ticket="${i}">${(p*100).toLocaleString("fr-FR")}% · ${money(balance*p)}</button>`).join("")}</div><p class="muted small">Choisis un raccourci ou saisis n’importe quel montant dans le champ.</p><button class="btn primary" data-confirm-ticket="${i}">Confirmer le pari joué</button><p class="muted small">La cote réelle saisie ici servira au calcul du gain ou de la perte dans l’historique.</p></div>`:""}`;
  }
@@ -1339,6 +1339,8 @@ $('ticketPanels').addEventListener('click',e=>{
  if(del){const [i,j]=del.dataset.removeLeg.split(':').map(Number);state.tickets[i].legs.splice(j,1);persist();return;}
  const save=e.target.closest('[data-save-ticket]');
  if(save){const i=Number(save.dataset.saveTicket),t=state.tickets[i];t.legs.forEach((l,j)=>{const n=document.querySelector(`[data-leg-name="${i}:${j}"]`),o=document.querySelector(`[data-leg-odds="${i}:${j}"]`);if(n)l.name=n.value;if(o)l.odds=o.value});persist();return;}
+ const override=e.target.closest('[data-override-ticket]');
+ if(override){const i=Number(override.dataset.overrideTicket),t=state.tickets[i];state.ticketDecisions[ticketDecisionKey(t)]={choice:"take",actualOdds:"",actualStake:(Number(state.bankroll.balance)*stakeRates[i]).toFixed(2),manualOverride:true};persist();return;}
  const take=e.target.closest('[data-take-ticket]');
  if(take){const i=Number(take.dataset.takeTicket),t=state.tickets[i];state.ticketDecisions[ticketDecisionKey(t)]={choice:"take",actualOdds:"",actualStake:(Number(state.bankroll.balance)*stakeRates[i]).toFixed(2)};persist();return;}
  const pass=e.target.closest('[data-pass-ticket]');
