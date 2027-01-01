@@ -710,9 +710,22 @@ $('analysisSyncInfo').textContent=state.analysisSyncMessage||(state.gameAnalysis
 const parseGameTime=value=>{
  const raw=String(value||'').toLowerCase();
  const match=raw.match(/(\d{1,2}):(\d{2})/);
- if(!match)return 9999;
+ if(!match)return 999999;
  let minutes=Number(match[1])*60+Number(match[2]);
- if(/1\s*janv|lendemain|jour suivant/.test(raw))minutes+=1440;
+ const rollover=raw.match(/\((\d{1,2})\s+([a-zéû]+)\.?\)/i);
+ if(rollover){
+  const months={'janv':0,'janvier':0,'févr':1,'fevr':1,'février':1,'fevrier':1,'mars':2,'avr':3,'avril':3,'mai':4,'juin':5,'juil':6,'juillet':6,'août':7,'aout':7,'sept':8,'septembre':8,'oct':9,'octobre':9,'nov':10,'novembre':10,'déc':11,'dec':11,'décembre':11,'decembre':11};
+  const monthKey=String(rollover[2]).toLowerCase();
+  const month=months[monthKey];
+  const base=String(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||'');
+  const baseYear=Number(base.slice(0,4)),baseMonth=Number(base.slice(5,7))-1,baseDay=Number(base.slice(8,10));
+  if(month!==undefined&&baseYear&&baseMonth>=0&&baseDay){
+   const start=Date.UTC(baseYear,baseMonth,baseDay);
+   let target=Date.UTC(baseYear,month,Number(rollover[1]));
+   if(target<start)target=Date.UTC(baseYear+1,month,Number(rollover[1]));
+   minutes+=Math.round((target-start)/86400000)*1440;
+  }
+ }
  return minutes;
 };
 const orderedMatches=state.matches.map((m,index)=>({m,index})).filter(({m})=>!projectionMatchIsFinal(m)).sort((x,y)=>parseGameTime(x.m.time)-parseGameTime(y.m.time));
