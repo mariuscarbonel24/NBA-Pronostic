@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "version": "2027-01-01-tickets-v9",
-  "updatedAt": "2027-01-01T20:30:00+01:00",
+  "updatedAt": "2027-01-01T20:31:00+01:00",
   "bookmaker": "Winamax France",
   "oddsStatus": "Source contrôlée : API PulseScore Winamax France (/api/winamax/basketball), pas Winamax (ES). Relevé du match Spurs–Wizards actualisé à 20:24 Paris. Les lignes joueur ci-dessous utilisent les marchés « paliers » réellement proposés : Wembanyama +12,5 rebonds (1,96) et Trae Young +6,5 passes (1,40). Cotes individuelles susceptibles de bouger ; contrôle final du coupon Winamax indispensable.",
   "tickets": [
@@ -59,7 +59,7 @@
       "name": "FUN",
       "minOdds": 6,
       "maxOdds": 12,
-      "target": "San Antonio Spurs – Washington Wizards · cinq sélections Winamax France · cote théorique 7,90",
+      "target": "San Antonio Spurs – Washington Wizards · cinq sélections Winamax France · cote théorique 7,91",
       "validationStatus": "WAIT",
       "legs": [
         {
