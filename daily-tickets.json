@@ -1,96 +1,30 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-tickets-v2",
-  "updatedAt": "2027-01-01T15:03:00+01:00",
+  "version": "2027-01-01-tickets-v3",
+  "updatedAt": "2027-01-01T16:55:00+01:00",
   "bookmaker": "Winamax France",
-  "oddsStatus": "Actualisation à 15h03. Les cotes vainqueur Detroit 1,40, Houston 1,10 et Boston 1,29 ont été relevées comme prix Winamax sur le comparateur SportyTrader, mais restent à vérifier dans l'application Winamax avant validation car elles peuvent évoluer. Les cotes des marchés de total utilisées ci-dessous sont indicatives/relevées sur le comparateur et doivent être revérifiées directement sur Winamax ; ne pas les considérer comme des prix garantis. Aucun pari n'est placé.",
+  "oddsStatus": "Winamax France n'a pas pu être consulté directement pour confirmer les prix et les lignes joueurs. Les prix de comparateurs publics sont des références externes, pas des cotes Winamax garanties. Aucun ticket n'est conseillé ou placé à ce stade : les trois tickets restent volontairement sans sélection, faute de prix Winamax vérifiables et d'un avantage net robuste après contrôle des blessures. Les meilleures pistes sont listées dans le rapport. Recontrôler le bookmaker et les compositions avant toute décision.",
   "tickets": [
     {
       "name": "SAFE",
       "minOdds": 1.6,
       "maxOdds": 2,
-      "target": "Cote cible atteinte sur les prix comparateur : 1,40 × 1,10 × 1,29 = 1,99. À valider seulement après confirmation des trois cotes et des compositions.",
-      "legs": [
-        {
-          "name": "Detroit Pistons",
-          "market": "Vainqueur du match (prolongations incluses) vs Orlando",
-          "odds": 1.4,
-          "reason": "Detroit reste favori à domicile ; Orlando est privé de Paolo Banchero et Franz Wagner selon l'avant-match secondaire, tandis que Cade Cunningham est OUT. Risque : Detroit est aussi privé de Cunningham et l'attaque d'Orlando vient de marquer 135 points.",
-          "oddsStatus": "Winamax 1,40 relevée par SportyTrader — à recontrôler"
-        },
-        {
-          "name": "Houston Rockets",
-          "market": "Vainqueur du match (prolongations incluses) vs Dallas",
-          "odds": 1.1,
-          "reason": "Houston joue à domicile face à un Dallas très diminué : Flagg et Gafford DOUBTFUL, Irving, Lively et P.J. Washington OUT. Risque : Houston traverse une série de défaites et Dallas reste en forme.",
-          "oddsStatus": "Winamax 1,10 relevée par SportyTrader — à recontrôler"
-        },
-        {
-          "name": "Boston Celtics",
-          "market": "Vainqueur du match (prolongations incluses) vs Utah",
-          "odds": 1.29,
-          "reason": "Boston arrive avec treize victoires de suite ; Utah est diminué et présente un bilan 9-25. Risque : Jayson Tatum est QUESTIONABLE (repos), ce qui peut modifier la cote et la marge.",
-          "oddsStatus": "Winamax 1,29 relevée par SportyTrader — à recontrôler"
-        }
-      ]
+      "target": "Non constitué : aucune combinaison suffisamment solide avec cotes Winamax directement vérifiées.",
+      "legs": []
     },
     {
       "name": "MI-FUN",
       "minOdds": 3,
       "maxOdds": 5,
-      "target": "Cote indicative combinée : 1,58 × 1,10 × 1,92 = 3,34. Vérifier les lignes exactes dans Winamax ; la sélection OVER Spurs-Wizards a une marge modèle limitée.",
-      "legs": [
-        {
-          "name": "Boston Celtics – Utah Jazz",
-          "market": "Total du match UNDER 227,5 points",
-          "odds": 1.58,
-          "reason": "Projection modèle 223,7 points, soit près de 4 points sous la ligne 227,5. Utah a une défense saisonnière permissive ; Tatum QUESTIONABLE peut peser sur le rythme et le scoring. Risque : la ligne a été relevée de plusieurs points et Utah peut accélérer le total.",
-          "oddsStatus": "Indicative — ligne/cote 227,5 à vérifier directement sur Winamax"
-        },
-        {
-          "name": "Houston Rockets",
-          "market": "Vainqueur du match (prolongations incluses) vs Dallas",
-          "odds": 1.1,
-          "reason": "Dallas est très diminué par plusieurs absences majeures, dont Flagg/Gafford DOUBTFUL et Irving/Lively/P.J. Washington OUT.",
-          "oddsStatus": "Winamax 1,10 relevée par SportyTrader — à recontrôler"
-        },
-        {
-          "name": "San Antonio Spurs – Washington Wizards",
-          "market": "Total du match OVER 220,5 points",
-          "odds": 1.92,
-          "reason": "Projection modèle 221,9 points. La ligne 220,5 laisse peu de marge : San Antonio joue en back-to-back et les statuts des Spurs ne sont pas encore soumis. Pari à écarter si le rythme ou les rotations changent.",
-          "oddsStatus": "Indicative — ligne/cote 220,5 à vérifier directement sur Winamax"
-        }
-      ]
+      "target": "Non constitué : aucune combinaison diversifiée avec prix confirmés et edge statistique robuste.",
+      "legs": []
     },
     {
       "name": "FUN",
       "minOdds": 5,
       "maxOdds": 12,
-      "target": "Cote indicative combinée : 1,40 × 1,92 × 1,94 = 5,22. Ticket nettement plus volatil ; la sélection Dallas-Houston est conditionnée aux compositions et peut être supprimée.",
-      "legs": [
-        {
-          "name": "Detroit Pistons",
-          "market": "Vainqueur du match (prolongations incluses) vs Orlando",
-          "odds": 1.4,
-          "reason": "Favori à domicile malgré l'absence de Cade Cunningham ; Orlando est signalé sans Banchero et Wagner. Risque : l'absence de Cade équilibre davantage le match que le prix ne le suggère.",
-          "oddsStatus": "Winamax 1,40 relevée par SportyTrader — à recontrôler"
-        },
-        {
-          "name": "San Antonio Spurs – Washington Wizards",
-          "market": "Total du match OVER 220,5 points",
-          "odds": 1.92,
-          "reason": "Projection modèle 221,9 ; marge faible au-dessus du seuil. Risque : match de San Antonio en back-to-back et rapport Spurs non soumis.",
-          "oddsStatus": "Indicative — ligne/cote 220,5 à vérifier directement sur Winamax"
-        },
-        {
-          "name": "Dallas Mavericks – Houston Rockets",
-          "market": "Total du match OVER 223,5 points",
-          "odds": 1.94,
-          "reason": "Projection modèle 226,4, mais très sensible aux absences de Dallas. À ne conserver que si les remplaçants et les rotations donnent une capacité offensive suffisante ; si Flagg et Gafford sont OUT, supprimer cette sélection.",
-          "oddsStatus": "Indicative — ligne/cote 223,5 à vérifier directement sur Winamax"
-        }
-      ]
+      "target": "Non constitué : ne pas ajouter de marchés spéculatifs pour atteindre artificiellement une cote.",
+      "legs": []
     }
   ]
 }
