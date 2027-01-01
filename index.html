@@ -535,6 +535,7 @@ body.dark-mode.app-shell .chart-overlay-copy small,body.dark-mode.app-shell .cha
 </nav>
 <div class="more-nav-backdrop hidden" id="moreNavBackdrop"></div>
 <div class="more-nav-menu hidden" id="moreNavMenu" aria-hidden="true">
+ <button type="button" data-tab="football"><span aria-hidden="true">⚽</span><span>Football</span></button>
  <button type="button" data-tab="chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-5 3 2 5-7"/></svg><span>Évolution</span></button>
  <button type="button" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Historique</span></button>
  <button type="button" data-tab="manage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.6 2.8-2-.5a7.5 7.5 0 0 1-1.5.9l-.4 2h-3.2l-.4-2a7.5 7.5 0 0 1-1.5-.9l-2 .5-1.6-2.8 1-1.7A7.5 7.5 0 0 1 7 12l.3-2-1-1.7L7.9 5.5l2 .5a7.5 7.5 0 0 1 1.5-.9l.4-2H15l.4 2a7.5 7.5 0 0 1 1.5.9l2-.5 1.6 2.8-1 1.7.3 2z"/></svg><span>Gérer</span></button>
@@ -553,6 +554,10 @@ body.dark-mode.app-shell .chart-overlay-copy small,body.dark-mode.app-shell .cha
 <div class="row analysis-toolbar"><button class="btn primary" id="refreshDailyAnalysis">↻ Actualiser projections</button><span class="muted small" id="analysisSyncInfo">Chargement des projections…</span></div>
 <div id="matches"></div>
 <div class="actions"><button class="btn primary" id="archiveBtn">Archiver la journée</button><button class="btn" id="exportBtn">Exporter sauvegarde</button></div>
+</section>
+<section id="football" class="hidden">
+<div class="card"><h2>⚽ Football · Grandes affiches</h2><p>Le modèle sélectionne uniquement les rencontres qui méritent une vraie analyse : grandes ligues européennes, grosses affiches, et championnat saoudien (Al-Nassr, Al-Hilal et autres grands clubs). La Ligue 2 est réservée aux affiches à enjeu.</p><p class="muted">Marchés étudiés : +1,5 / +2,5 buts, moins de buts, les deux équipes marquent, résultat, double chance, joueurs décisifs, tirs, corners et autres marchés seulement lorsque les données le permettent.</p><div class="row analysis-toolbar"><button class="btn primary" id="refreshFootball">↻ Actualiser le football</button><span class="muted small" id="footballSyncInfo">Chargement du programme football…</span></div></div>
+<div id="footballMatches"></div>
 </section>
 <section id="tickets" class="hidden">
 <div class="card"><h2>🎯 Les 3 tickets du jour</h2><p>Marchés, sélections et cotes indicatives publiés pour la journée. Vérifie toujours le coupon Winamax avant de miser.</p><p class="muted">« SAFE » signifie seulement risque relatif plus faible, jamais pari sans risque.</p><button class="btn primary" id="forceSyncTickets">↻ Actualiser les tickets</button></div>
@@ -724,7 +729,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v66 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v67 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -769,6 +774,19 @@ $('matches').innerHTML=orderedMatches.length?orderedMatches.map(({m,index})=>{
  const renderAwayTeam=team=>team?`<div class="analysis-team away-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(team.name)}</b>${(team.players||[]).map(p=>`<div class="player-stat"><div><strong>${esc(p.name)}</strong><small>${esc(p.status||'Statut à vérifier')}</small></div><div class="player-numbers"><span class="stat-metric stat-points"><b>${Number(p.pts).toFixed(1)}</b><small>PTS</small></span><span class="stat-metric stat-rebounds"><b>${Number(p.reb).toFixed(1)}</b><small>REB</small></span><span class="stat-metric stat-assists"><b>${Number(p.ast).toFixed(1)}</b><small>AST</small></span></div></div>`).join('')}</div>`:'<div class="analysis-team away-team"><div class="team-side-label away">EXTÉRIEUR</div><b>Statistiques indisponibles</b></div>';
  return `<article class="card game-card" data-match-id="${Number(m.id)}"><div class="match"><div><div class="game-time">📅 ${esc(projectionDateLabel(m))} · 🕒 ${esc(String(m.time||'Horaire à confirmer').replace(/\s*\([^)]*\)/,'').trim())}</div><b>${esc(homeName)} <span class="versus">vs</span> ${esc(awayName)}</b><div class="muted">${esc(m.status||'À confirmer')}</div></div><button class="btn" data-edit-match="${index}">Gérer</button></div>${a?`<div class="analysis-projection"><div><small>Total projeté</small><strong>${Number(a.total).toFixed(0)} pts</strong></div><div><small>Score indicatif</small><strong>${Number(a.score2)} – ${Number(a.score1)}</strong></div><div><small>Total marché repère</small><strong>${Number(a.totalMarketReference).toFixed(1)}</strong></div></div><div class="muted small">Moyennes saison 2026-27 par match : PTS · REB · AST.</div><div class="analysis-teams">${renderTeam(homeTeam)}${renderAwayTeam(awayTeam)}</div><div class="injury-note"><b>Disponibilités :</b> ${esc(a.injury||'À vérifier avant le match.')}</div><p class="muted small">${esc(a.rationale||'Projection indicative, non garantie.')}</p>`:`<div class="analysis-projection"><div><small>Projection totale</small><strong>— pts</strong></div></div><div class="analysis-teams"><div class="analysis-team"><div class="team-side-label">DOMICILE</div><b>${esc(homeName)}</b></div><div class="analysis-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(awayName)}</b></div></div><p class="muted">Pas encore de projection chargée pour ce match.</p>`}<p class="muted small">Scores réellement saisis : ${m.a==null||m.b==null?'aucun':esc(m.a)+' – '+esc(m.b)}</p></article>`;
 }).join(''):'<div class="empty">Tous les matchs projetés sont terminés. Les nouvelles projections apparaîtront dès leur actualisation.</div>';
+const footballData=state.footballAnalysis||{};
+const footballMatches=Array.isArray(footballData.matches)?footballData.matches:[];
+if($('footballSyncInfo'))$('footballSyncInfo').textContent=(footballData.updatedAt?'Mis à jour '+new Date(footballData.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Aucune mise à jour')+' · '+(footballData.status||footballData.methodology||'Les grandes affiches seront affichées ici.');
+$('footballMatches').innerHTML=footballMatches.length?footballMatches.slice().sort((a,b)=>String(a.kickoff||'99:99').localeCompare(String(b.kickoff||'99:99'))).map(m=>{
+ const home=m.home||m.homeTeam||'Équipe domicile';
+ const away=m.away||m.awayTeam||'Équipe extérieure';
+ const projection=m.projectedScore||(m.projectedHomeGoals!=null&&m.projectedAwayGoals!=null?m.projectedHomeGoals+'–'+m.projectedAwayGoals:'À établir');
+ const markets=Array.isArray(m.markets)?m.markets:[];
+ const players=Array.isArray(m.playerMarkets)?m.playerMarkets:(Array.isArray(m.players)?m.players:[]);
+ const marketHtml=markets.length?markets.map(x=>{const odds=Number(x.odds)>1?Number(x.odds).toFixed(2):'Cote à vérifier';const probability=Number(x.probability)>0?Number(x.probability).toFixed(0)+' %':'Probabilité non chiffrée';return '<div class="market-entry"><div class="market-label">⚽ '+esc(x.name||x.market||'Marché')+' · '+esc(x.selection||x.pick||'')+'</div><p class="muted small">Cote : <b>'+esc(odds)+'</b> · '+esc(probability)+' · '+esc(x.oddsStatus||'Statut de cote à vérifier')+'</p>'+(x.reason?'<p class="muted small">'+esc(x.reason)+'</p>':'')+'</div>';}).join(''):'<p class="muted small">Aucun marché ne présente actuellement un avantage suffisant.</p>';
+ const playerHtml=players.length?'<div class="analysis-teams">'+players.map(p=>'<div class="analysis-team"><b>'+esc(p.name||'Joueur')+'</b><small>'+esc(p.team||'')+' · '+esc(p.market||'Marché joueur à étudier')+'</small><p class="muted small">'+esc(p.reason||p.status||'À confirmer avec la composition officielle.')+'</p></div>').join('')+'</div>':'';
+ return '<article class="card game-card"><div class="game-time">⚽ '+esc(m.competition||'Compétition à préciser')+' · '+esc(m.kickoff||'Horaire à confirmer')+'</div><div class="match"><div><b>'+esc(home)+' <span class="versus">vs</span> '+esc(away)+'</b><div class="muted">'+esc(m.status||'Analyse indicative')+'</div></div><div class="score">'+esc(projection)+'</div></div><div class="analysis-projection"><div><small>Buts projetés</small><strong>'+esc(m.projectedGoals!=null?Number(m.projectedGoals).toFixed(1):'—')+'</strong></div><div><small>Pronostic score</small><strong>'+esc(projection)+'</strong></div><div><small>Marchés retenus</small><strong>'+markets.length+'</strong></div></div><p class="muted small">'+esc(m.rationale||m.analysis||'Analyse en cours.')+'</p>'+marketHtml+playerHtml+(m.injuries?'<div class="injury-note"><b>Absences / compositions :</b> '+esc(m.injuries)+'</div>':'')+'</article>';
+}).join(''):'<div class="card empty"><h3>Aucune grande affiche retenue pour cette journée.</h3><p>Le modèle ne force pas de pronostic : les rencontres ordinaires ou insuffisamment documentées sont laissées de côté. Le programme sera actualisé automatiquement.</p></div>';
 $('ticketPanels').innerHTML=state.tickets.map(renderTicket).join('');
 $('archives').innerHTML=state.archives.length?state.archives.map((a,i)=>`<div class="card"><b>${esc(a.date)}</b> — ${a.matches.length} matchs <button class="btn" data-view-archive="${i}">Voir</button></div>`).join(''):'<div class="empty">Aucune journée archivée.</div>';
 const settledTradeHistory=(state.bankroll.bets||[]).filter(b=>b.result&&b.result!=='pending').slice().sort((a,b)=>new Date(b.resolvedAt||b.date)-new Date(a.resolvedAt||a.date));
@@ -794,7 +812,7 @@ function renderTicket(t,i){
  }else{
   decisionMarkup=`<div class="ticket-decision"><button class="btn primary" data-take-ticket="${i}">Je prends ce pari</button><button class="btn" data-pass-ticket="${i}">Je ne le prends pas</button></div>${decision.choice==="take"?`<div class="take-panel"><b>Confirme ton pari réellement joué</b><label>Cote combinée réellement obtenue sur Winamax</label><input class="field" type="number" min="1.01" step="0.01" data-real-odds="${i}" placeholder="Ex. 3,45" value="${esc(decision.actualOdds||"")}"><label>Mise réelle à engager (€) — préremplie avec la référence, modifiable librement</label><input class="field" type="number" min="0.01" max="${balance}" step="0.01" data-real-stake="${i}" value="${esc(decision.actualStake??(balance*stakeRates[i]).toFixed(2))}"><div class="row small"><span class="muted">Raccourcis :</span>${[0.005,0.015,0.03,0.05].map(p=>`<button class="btn" type="button" data-stake-pct="${p}" data-stake-ticket="${i}">${(p*100).toLocaleString("fr-FR")}% · ${money(balance*p)}</button>`).join("")}</div><p class="muted small">Choisis un raccourci ou saisis n’importe quel montant dans le champ.</p><button class="btn primary" data-confirm-ticket="${i}">Confirmer le pari joué</button><p class="muted small">La cote réelle saisie ici servira au calcul du gain ou de la perte dans l’historique.</p></div>`:""}`;
  }
- return `<article class="card ticket ${i===0?"ticket-safe":i===1?"mid":i===2?"fun":"ticket-extra"}"><div class="match"><div><h2>${esc(t.name)}</h2><p class="muted">Objectif : ${esc(t.target)}</p></div><div class="score">${comboLabel}</div></div><div class="muted">Cote indicative combinée</div>${minimumBadge}<p><b>Mise de référence :</b> ${money(balance*stakeRates[i])} (${(stakeRates[i]*100).toLocaleString("fr-FR")} % de la bankroll)</p><div>${(t.legs||[]).map((l,j)=>`<div class="market-entry"><div class="market-label">🎯 ${esc(l.market||"Marché à préciser")}</div><div class="pickrow"><input class="field" data-leg-name="${i}:${j}" value="${esc(l.name)}" placeholder="Sélection"><input class="field" data-leg-odds="${i}:${j}" type="number" min="1.01" step="0.01" value="${esc(l.odds)}" placeholder="Cote indicative"><button class="btn" data-remove-leg="${i}:${j}" aria-label="Supprimer">×</button></div>${l.reason?`<p class="muted small">${esc(l.reason)}</p>`:""}</div>`).join("")}</div><div class="actions"><button class="btn" data-add-leg="${i}">+ Ajouter une sélection</button><button class="btn" data-save-ticket="${i}">Enregistrer les modifications</button></div>${decisionMarkup}<p class="muted">${(t.legs||[]).length} sélection(s). Les cotes affichées sont indicatives ; saisis la cote combinée réelle au moment où tu joues le pari.</p></article>`;
+ return `<article class="card ticket ${i===0?"ticket-safe":i===1?"mid":i===2?"fun":"ticket-extra"}"><div class="match"><div><h2>${esc(t.name)}</h2><p class="muted">Objectif : ${esc(t.target)}</p></div><div class="score">${comboLabel}</div></div><div class="muted">Cote indicative combinée</div>${minimumBadge}<p><b>Mise de référence :</b> ${money(balance*stakeRates[i])} (${(stakeRates[i]*100).toLocaleString("fr-FR")} % de la bankroll)</p><div>${(t.legs||[]).map((l,j)=>`<div class="market-entry"><div class="market-label">${l.sport?"⚽ "+esc(l.sport)+" · ":"🎯 "}${esc(l.market||"Marché à préciser")}</div><div class="pickrow"><input class="field" data-leg-name="${i}:${j}" value="${esc(l.name)}" placeholder="Sélection"><input class="field" data-leg-odds="${i}:${j}" type="number" min="1.01" step="0.01" value="${esc(l.odds)}" placeholder="Cote indicative"><button class="btn" data-remove-leg="${i}:${j}" aria-label="Supprimer">×</button></div>${l.reason?`<p class="muted small">${esc(l.reason)}</p>`:""}</div>`).join("")}</div><div class="actions"><button class="btn" data-add-leg="${i}">+ Ajouter une sélection</button><button class="btn" data-save-ticket="${i}">Enregistrer les modifications</button></div>${decisionMarkup}<p class="muted">${(t.legs||[]).length} sélection(s). Les cotes affichées sont indicatives ; saisis la cote combinée réelle au moment où tu joues le pari.</p></article>`;
 }
 function combined(t){const legs=t.legs||[];if(!legs.length||legs.some(l=>!(Number(l.odds)>1)))return null;return legs.reduce((v,l)=>v*Number(l.odds),1)}
 function money(n){return Number(n||0).toFixed(2).replace('.',',')+' €'}
@@ -1120,7 +1138,7 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
  renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel);
 }
 const stakeRates=[.03,.015,.005];
-const tabOrder=['today','tickets','create','bankroll','chart','history','manage'];
+const tabOrder=['today','football','tickets','create','bankroll','chart','history','manage'];
 function closeMoreNavigation(){
  const menu=$('moreNavMenu'),backdrop=$('moreNavBackdrop'),toggle=$('moreNavToggle');
  if(menu)menu.classList.add('hidden');
@@ -1144,7 +1162,7 @@ function openTab(tab,options={}){
   button.setAttribute('aria-selected',selected?'true':'false');
   button.tabIndex=selected?0:-1;
  });
- const moreActive=['chart','history','manage'].includes(tab);
+ const moreActive=['football','chart','history','manage'].includes(tab);
  const moreToggle=$('moreNavToggle');
  if(moreToggle){moreToggle.classList.toggle('active',moreActive);moreToggle.setAttribute('aria-pressed',moreActive?'true':'false');}
  closeMoreNavigation();
@@ -1675,6 +1693,25 @@ async function syncDailyAnalysis(force=false){
  }
 }
 
+async function syncDailyFootball(force=false){
+ try{
+  const url='https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/main/daily-football.json?refresh='+Date.now();
+  const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('GitHub football : HTTP '+response.status);
+  const remote=await response.json();
+  if(!remote.date||!Array.isArray(remote.matches))throw new Error('Fichier daily-football.json invalide.');
+  state.footballAnalysis=remote;
+  state.footballDate=remote.date;
+  state.footballVersion=remote.version||'';
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Sauvegarde locale football indisponible',e);}
+  render();
+  return true;
+ }catch(error){
+  console.warn('Synchronisation du football indisponible',error);
+  if($('footballSyncInfo'))$('footballSyncInfo').textContent='Erreur football : '+(error&&error.message?error.message:'connexion indisponible');
+  return false;
+ }
+}
 async function refreshAllData(force=false){
  if(refreshInProgress)return;
  refreshInProgress=true;
@@ -1683,9 +1720,9 @@ async function refreshAllData(force=false){
  state.lastRefreshStatus='Actualisation en cours…';
  render();
  try{
-  const results=await Promise.all([syncDailyTickets(force),syncDailyAnalysis(force)]);
+  const results=await Promise.all([syncDailyTickets(force),syncDailyAnalysis(force),syncDailyFootball(force)]);
   state.lastRefreshAt=new Date().toISOString();
-  state.lastRefreshStatus=results[0]&&results[1]?'Tickets et analyses à jour':(results[0]?'Tickets OK · erreur analyses':(results[1]?'Analyses OK · erreur tickets':'Échec des deux synchronisations'));
+  state.lastRefreshStatus=results.every(Boolean)?'Tickets, NBA et football à jour':(results[0]&&results[1]?'Tickets et NBA OK · erreur football':(results[0]&&results[2]?'Tickets et football OK · erreur NBA':(results[1]&&results[2]?'NBA et football OK · erreur tickets':(results[0]?'Tickets OK · erreur analyses':(results[1]?'NBA OK · erreur tickets/football':(results[2]?'Football OK · erreur tickets/NBA':'Échec des synchronisations')))));
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){state.lastRefreshStatus+=' · sauvegarde locale indisponible';}
  }finally{
   refreshInProgress=false;
@@ -1697,6 +1734,7 @@ async function refreshAllData(force=false){
 $('refreshAllButton').addEventListener('click',()=>refreshAllData(true));
 $('forceSyncTickets').addEventListener('click',()=>refreshAllData(true));
 $('refreshDailyAnalysis').addEventListener('click',()=>refreshAllData(true));
+$('refreshFootball').addEventListener('click',()=>refreshAllData(true));
 refreshAllData(false);
 setInterval(()=>refreshAllData(false),15*60*1000);
 document.addEventListener('visibilitychange',()=>{
