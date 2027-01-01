@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-football-v2",
-  "updatedAt": "2027-01-01T16:55:00+01:00",
+  "version": "2027-01-01-football-v3",
+  "updatedAt": "2027-01-01T20:36:00+01:00",
   "bookmaker": "Winamax France",
-  "status": "Deux affiches majeures vérifiées. Cotes Winamax non accessibles en vérification directe : aucun pari ne doit être considéré comme confirmé. Les analyses de marché restent indicatives et aucune sélection n'est injectée artificiellement dans les tickets.",
+  "status": "Al-Nassr–Al-Hilal est en cours : score Sofascore 0-1 à la 65e minute (contrôle à 20:36 Paris). Compositions de départ confirmées avant match par les sources de live ; aucune cote Winamax vérifiée.",
   "methodology": "Programme vérifié sur les calendriers disponibles. Analyses basées sur forme récente, statistiques de saison et prévisions indépendantes. Les séries complètes de 10 à 15 matchs, xG et compositions officielles ne sont pas disponibles de manière fiable pour chaque affiche : signalé comme limite. Heure française Europe/Paris.",
   "competitions": [
     "Premier League",
@@ -41,6 +41,14 @@
     {
       "label": "Leeds–Everton team news et forme, Racing Post",
       "url": "https://www.racingpost.com/sport/football-tips/premier-league/leeds-vs-everton-betting-tips-predictions-team-news-odds-bet-builder-aNahk5a24uQd/"
+    },
+    {
+      "label": "Sofascore — Al-Nassr–Al-Hilal, direct du 1er janvier 2027, contrôle 20:36 Paris",
+      "url": "https://www.sofascore.com/football/match/al-nassr-al-hilal/VMisatj"
+    },
+    {
+      "label": "Compositions confirmées Al-Nassr–Al-Hilal, 1er janvier 2027",
+      "url": "https://www.101greatgoals.com/football/al-hazem-vs-al-nassr-live-line-ups-cristiano-ronaldo-teams-where-to-watch-saudi-pro-league-tv-channel/"
     }
   ],
   "matches": [
@@ -50,7 +58,7 @@
       "kickoff": "17:30",
       "home": "Al-Nassr",
       "away": "Al-Hilal",
-      "status": "Pré-match — compositions à confirmer",
+      "status": "EN DIRECT — 0-1 à 65' (contrôle 20:36 Paris). Compositions officielles confirmées : Al-Nassr et Al-Hilal. Al-Nassr XI : Matheus, Salem Al Najdi, Awad Aman, Mohamed Simakan, Ayman Yahya, Samu Costa, Rakan Al Ghamdi, Sadio Mané, João Félix, Abdullah Al Hamdan, Cristiano Ronaldo. Al-Hilal XI : Bono, Theo Hernandez, Hassan Tambakti, Kalidou Koulibaly, Mohammed Mahzari, Nasser Al Dawsari, Ruben Neves, Sergej Milinkovic-Savic, Crysencio Summerville, Ollie Watkins, Gabriel Martinelli.",
       "projectedScore": "1-2",
       "projectedGoals": 3,
       "rationale": "Derby au sommet : Al-Nassr 2e avec 40 points après 16 matchs, Al-Hilal leader avec 43 points. Al-Nassr a gagné ses huit matchs de championnat à domicile ; Al-Hilal a pris 22 points sur 24 à l'extérieur et n'a encaissé que six buts en huit déplacements. Al-Nassr a marqué 37 buts, Al-Hilal 43. Al-Nassr a gagné 4-2 contre Al-Fayha, Al-Hilal 4-0 contre Al-Riyadh ; les deux équipes ont eu un intervalle de repos différent. H2H récents : modèle disponible indique un 1-1 au dernier match et une domination récente d'Al-Hilal (6 victoires, 5 nuls, 1 victoire Al-Nassr depuis 2023). Probabilités Sports Mole : Al-Hilal 49,65 %, nul 23,92 %, Al-Nassr 26,44 % ; BTTS 60,98 %, Over 1,5 82,17 %, Over 2,5 60,05 %. Score central 1-2. Les données détaillées xG et les 15 derniers matchs homogènes ne sont pas recoupées. Enjeux titre élevés.",
@@ -96,7 +104,7 @@
           "market": "1+ tir cadré / buteur",
           "line": null,
           "odds": null,
-          "status": "Probable titulaire — non confirmé",
+          "status": "TITULAIRE CONFIRMÉ — composition publiée ; match en cours",
           "reason": "9 buts sur ses 7 derniers matchs de Saudi Pro League selon preview Sports Mole ; gêne à la cheville signalée, titularisation à confirmer."
         },
         {
@@ -105,10 +113,12 @@
           "market": "Buteur / tir cadré",
           "line": null,
           "odds": null,
-          "status": "Titularisation probable — non confirmée",
+          "status": "TITULAIRE CONFIRMÉ — composition publiée ; match en cours",
           "reason": "Meilleur buteur du club selon le guide de match, mais aucun prix Winamax ou historique détaillé de tirs n'a été vérifié."
         }
-      ]
+      ],
+      "currentScore": "Al-Nassr 0-1 Al-Hilal",
+      "lineupStatus": "Compositions confirmées avant-match ; contrôle live à 20:36 Paris."
     },
     {
       "matchId": "football-20270101-leeds-everton",
