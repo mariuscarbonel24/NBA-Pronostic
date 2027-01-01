@@ -596,21 +596,35 @@ body.dark-mode.app-shell .chart-overlay-copy small,body.dark-mode.app-shell .cha
 'use strict';
 const KEY='nbaDashboardMariusV2';
 let completedProjectionMatchIds=new Set();
-const FINAL_RETENTION_KEY='nbaCourtsideFinalSeenV1';
+const FINAL_RETENTION_KEY='nbaCourtsideFinalSeenV2';
 const FINAL_RETENTION_MS=60*60*1000;
+const ESTIMATED_GAME_DURATION_MS=3*60*60*1000;
 function readFinalSeenAt(){try{return JSON.parse(localStorage.getItem(FINAL_RETENTION_KEY)||'{}')||{}}catch(_){return {};}}
+function eventCompetition(event){return ((event&&event.competitions)||[])[0]||{};}
+function eventStatus(event){const competition=eventCompetition(event);return event&&event.status||competition.status||{};}
+function getFinalRemovalDeadline(event,seen){
+ const competition=eventCompetition(event),status=eventStatus(event),now=Date.now();
+ const endCandidates=[event&&event.endDate,event&&event.status&&event.status.endDate,competition.endDate,competition.status&&competition.status.endDate];
+ let finalAt=NaN;
+ for(const value of endCandidates){const parsed=value?new Date(value).getTime():NaN;if(Number.isFinite(parsed)&&parsed<=now){finalAt=parsed;break;}}
+ const start=event&&event.date?new Date(event.date).getTime():NaN;
+ const firstSeen=seen&&Number(seen[String(event&&event.id||'')]);
+ if(!Number.isFinite(finalAt)){
+  const estimate=Number.isFinite(start)?start+ESTIMATED_GAME_DURATION_MS:NaN;
+  if(Number.isFinite(firstSeen)&&Number.isFinite(estimate))finalAt=Math.min(firstSeen,estimate);
+  else if(Number.isFinite(firstSeen))finalAt=firstSeen;
+  else if(Number.isFinite(estimate))finalAt=estimate;
+  else finalAt=now;
+ }
+ return finalAt+FINAL_RETENTION_MS;
+}
 function getFinalSeenAt(events){
  const seen=readFinalSeenAt(),now=Date.now();
  for(const event of events||[]){
   const id=String(event&&event.id||'');
   if(!id)continue;
   if(liveStatus(event).kind==='final'){
-   if(!Number.isFinite(Number(seen[id]))){
-    const competition=((event.competitions||[])[0]||{});
-    const endDate=event.endDate||competition.endDate||null;
-    const parsed=endDate?new Date(endDate).getTime():NaN;
-    seen[id]=Number.isFinite(parsed)&&parsed<=now?parsed:now;
-   }
+   if(!Number.isFinite(Number(seen[id])))seen[id]=now;
   }else delete seen[id];
  }
  Object.keys(seen).forEach(id=>{if(!Number.isFinite(Number(seen[id]))||now-Number(seen[id])>48*60*60*1000)delete seen[id];});
@@ -750,7 +764,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v68 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v69 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -1218,6 +1232,7 @@ tabsNav.addEventListener('keydown',e=>{
  if(button){e.preventDefault();openTab(primary[next]);button.focus();}
 });
 const swipeZone=$('pageViewport');
+const swipeEventRoot=document;
 let swipeState=null;
 let swipeCleanupTimer=null;
 function panelByTab(tab){return $(tab);}
@@ -1237,7 +1252,7 @@ function finishSwipe(commit){
  if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=null;}
  const current=swipeState.currentPanel,neighbor=swipeState.neighborPanel,target=swipeState.targetTab;
  if(swipeCleanupTimer)clearTimeout(swipeCleanupTimer);
- if(commit){openTab(target,{scroll:false});}
+ if(commit){openTab(target);}
  else if(neighbor){neighbor.classList.add('hidden');}
  clearSwipePanel(current);
  clearSwipePanel(neighbor);
@@ -1270,10 +1285,10 @@ function settleSwipe(commit){
  }
  swipeCleanupTimer=setTimeout(()=>finishSwipe(commit),210);
 }
-swipeZone.addEventListener('touchstart',e=>{
+swipeEventRoot.addEventListener('touchstart',e=>{
  if(e.touches.length!==1||swipeState)return;
  const target=e.target;
- if(target.closest('input,textarea,select,button,a,[contenteditable="true"],.tabs,[data-no-swipe],#chartPlot,svg'))return;
+ if(target.closest('input,textarea,select,a,[contenteditable="true"],[data-no-swipe],#chartPlot,.chart-canvas'))return;
  const touch=e.touches[0];
  swipeState={startX:touch.clientX,startY:touch.clientY,lastX:touch.clientX,startTime:Date.now(),horizontal:false};
 },{passive:true});
@@ -1287,12 +1302,12 @@ function applySwipePosition(){
  swipeState.neighborPanel.style.transform='translate3d('+(direction===1?width+limited:-width+limited)+'px,0,0)';
 }
 let swipeFrame=null;
-swipeZone.addEventListener('touchmove',e=>{
+swipeEventRoot.addEventListener('touchmove',e=>{
  if(!swipeState||!e.touches.length)return;
  const touch=e.touches[0],dx=touch.clientX-swipeState.startX,dy=touch.clientY-swipeState.startY;
  swipeState.lastX=touch.clientX;
  if(!swipeState.horizontal){
-  if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>12){swipeState=null;return;}
+  if(Math.abs(dy)>Math.abs(dx)*1.5&&Math.abs(dy)>24){swipeState=null;return;}
   if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.12)return;
   const currentIndex=tabOrder.findIndex(id=>!$(id).classList.contains('hidden'));
   const targetIndex=Math.min(tabOrder.length-1,Math.max(0,currentIndex+(dx<0?1:-1)));
@@ -1335,7 +1350,7 @@ swipeZone.addEventListener('touchmove',e=>{
   }
  }
 },{passive:false});
-swipeZone.addEventListener('touchend',e=>{
+swipeEventRoot.addEventListener('touchend',e=>{
  if(!swipeState)return;
  if(!swipeState.horizontal){swipeState=null;return;}
  const touch=e.changedTouches&&e.changedTouches[0];
@@ -1348,7 +1363,7 @@ swipeZone.addEventListener('touchend',e=>{
  const commit=progress>.22||(progress>.08&&velocity>.55);
  settleSwipe(commit);
 },{passive:true});
-swipeZone.addEventListener('touchcancel',()=>{if(swipeState&&swipeState.horizontal)settleSwipe(false);else swipeState=null;},{passive:true});
+swipeEventRoot.addEventListener('touchcancel',()=>{if(swipeState&&swipeState.horizontal)settleSwipe(false);else swipeState=null;},{passive:true});
 $('matches').addEventListener('click',e=>{const b=e.target.closest('[data-edit-match]');if(!b)return;$('matchSelect').value=b.dataset.editMatch;loadMatch();openTab('manage')});
 function loadMatch(){const m=state.matches[Number($('matchSelect').value)];if(!m)return;$('homePts').value=m.a??'';$('awayPts').value=m.b??'';$('matchNotes').value=m.notes||'';$('matchStatus').value=m.status||'À confirmer'}
 $('matchSelect').addEventListener('change',loadMatch);
@@ -1575,7 +1590,7 @@ function localScoreDate(date){
 function liveEventDateLabel(event){const date=event&&event.date?new Date(event.date):null;if(!date||Number.isNaN(date.getTime()))return 'Date à confirmer';const day=date.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});const time=date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});return day+' · '+time;}
 function refreshCompletedProjectionIds(events){
  const seen=getFinalSeenAt(events),now=Date.now();
- const finished=(events||[]).filter(event=>liveStatus(event).kind==='final'&&now-Number(seen[String(event.id)]||now)>=FINAL_RETENTION_MS);
+ const finished=(events||[]).filter(event=>liveStatus(event).kind==='final'&&now>=getFinalRemovalDeadline(event,seen));
  const next=new Set();
  for(const match of state.matches||[]){
   const analysis=(state.gameAnalysis&&Array.isArray(state.gameAnalysis.matches)?state.gameAnalysis.matches:[]).find(item=>Number(item.matchId)===Number(match.id));
@@ -1583,7 +1598,7 @@ function refreshCompletedProjectionIds(events){
   const names=[analysis&&analysis.team1||fallback[0]||'',analysis&&analysis.team2||fallback[1]||''].map(normalizedTeamName).filter(Boolean);
   if(names.length!==2)continue;
   for(const event of finished){
-   const competitors=((event.competitions||[])[0]||{}).competitors||[];
+   const competitors=(eventCompetition(event).competitors)||[];
    const eventNames=competitors.map(team=>normalizedTeamName(team.team&&(team.team.displayName||team.team.name||team.team.shortDisplayName||team.team.abbreviation))).filter(Boolean);
    if(eventNames.length>=2&&names.every(name=>eventNames.includes(name))){next.add(Number(match.id));break;}
   }
@@ -1595,11 +1610,11 @@ function refreshCompletedProjectionIds(events){
  return seen;
 }
 function liveStatus(event){
- const status=event.status||{};
+ const status=eventStatus(event);
  const type=status.type||{};
- const state=String(type.state||'').toLowerCase();
- if(state==='in')return {kind:'live',label:type.shortDetail||((status.period?'Q'+status.period:'En direct')+(status.displayClock?' · '+status.displayClock:''))};
- if(state==='post'||type.completed)return {kind:'final',label:'TERMINÉ'};
+ const state=String(type.state||status.state||'').toLowerCase();
+ if(state==='in'||state==='live')return {kind:'live',label:type.shortDetail||((status.period?'Q'+status.period:'En direct')+(status.displayClock?' · '+status.displayClock:''))};
+ if(state==='post'||state==='final'||type.completed===true||status.completed===true)return {kind:'final',label:'TERMINÉ'};
  const start=event.date?new Date(event.date):null;
  return {kind:'upcoming',label:start&&!Number.isNaN(start.getTime())?'À VENIR · '+start.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}):'À VENIR'};
 }
@@ -1612,7 +1627,7 @@ function renderLiveScores(events){
  }
  const statusRank={live:0,upcoming:1,final:2};
  const finalSeenAt=refreshCompletedProjectionIds(events),now=Date.now();
- events=events.filter(event=>liveStatus(event).kind!=='final'||now-Number(finalSeenAt[String(event.id)]||now)<FINAL_RETENTION_MS);
+ events=events.filter(event=>liveStatus(event).kind!=='final'||now<getFinalRemovalDeadline(event,finalSeenAt));
  if(!events.length){target.innerHTML='<div class="live-score-empty">Les scores des matchs terminés sont retirés après une heure.</div>';return;}
  events.sort((a,b)=>{
   const sa=liveStatus(a),sb=liveStatus(b);
