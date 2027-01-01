@@ -128,7 +128,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin odds-data
-          git checkout -B odds-data origin/odds-data
+          git checkout -f -B odds-data origin/odds-data
           cp /tmp/winamax-odds.json winamax-odds.json
           git add winamax-odds.json
           if git diff --cached --quiet; then
