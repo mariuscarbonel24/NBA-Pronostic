@@ -39,6 +39,22 @@ jobs:
           const limit = 50;
           const allEvents = [];
 
+          // Retain a last-known complete market board if PulseScore briefly returns
+          // only a promotion/boost for an upcoming event.
+          let previousFeed = null;
+          try {
+            const previousUrl = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/odds-data/winamax-odds.json?v=${Date.now()}`;
+            const previousResponse = await fetch(previousUrl, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+            if (previousResponse.ok) {
+              previousFeed = await previousResponse.json();
+              console.log('Previous feed loaded:', previousFeed.updatedAt ?? 'unknown');
+            } else {
+              console.log('No previous feed available:', previousResponse.status);
+            }
+          } catch (error) {
+            console.log('Previous feed unavailable; publishing fresh API data only:', error.message);
+          }
+
           async function getJson(url, label) {
             let lastError;
             for (let attempt = 1; attempt <= 3; attempt++) {
@@ -100,15 +116,34 @@ jobs:
                   isActive: s.isActive !== false
                 }))
             })).filter(m => m.selections.length);
+            const previousEvent = previousFeed?.events?.find(item => String(item.eventId) === String(eventId));
+            const startMs = Date.parse(event.startTime ?? '');
+            const isUpcoming = !Number.isFinite(startMs) || startMs > Date.now();
+            const usePreviousMarkets = isUpcoming
+              && cleanMarkets.length < 20
+              && Array.isArray(previousEvent?.markets)
+              && previousEvent.markets.length >= Math.max(50, cleanMarkets.length * 4);
+            const publishedMarkets = usePreviousMarkets ? previousEvent.markets : cleanMarkets;
+            const marketStatus = usePreviousMarkets ? 'cached_fallback' : 'live';
+            const marketsUpdatedAt = usePreviousMarkets
+              ? (previousEvent.marketsUpdatedAt ?? previousFeed.updatedAt ?? null)
+              : new Date().toISOString();
+            if (usePreviousMarkets) {
+              console.warn('Event', eventId, ': API returned only', cleanMarkets.length,
+                'markets; retaining', previousEvent.markets.length,
+                'markets from', marketsUpdatedAt, 'until a complete refresh is available.');
+            }
             results.push({
               eventId: String(eventId),
               home: event.home?.name ?? event.home ?? null,
               away: event.away?.name ?? event.away ?? null,
               league: event.league?.name ?? event.league ?? 'NBA',
               startTime: event.startTime ?? null,
-              markets: cleanMarkets
+              marketStatus,
+              marketsUpdatedAt,
+              markets: publishedMarkets
             });
-            console.log('Event', eventId, ':', cleanMarkets.length, 'active markets');
+            console.log('Event', eventId, ':', publishedMarkets.length, 'published markets', marketStatus === 'live' ? '(fresh)' : '(last complete snapshot)');
           }
           const events = results.filter(Boolean);
           if (!events.length) throw new Error('No event details could be retrieved.');
