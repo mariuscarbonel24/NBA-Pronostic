@@ -300,7 +300,7 @@ body.dark-mode .good{color:#4bd18a}body.dark-mode .bad{color:#ff737b}body.dark-m
 .live-score-status.error{color:#bd6a2a}
 .live-score-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .live-score-game{min-width:0;padding:11px 12px;border:1px solid #e6ebf2;border-radius:14px;background:#fbfcfe}
-.live-score-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:#7a8799;font-size:10px;font-weight:750}
+.live-score-meta{display:flex;justify-content:space-between;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-bottom:8px;color:#7a8799;font-size:10px;font-weight:750}.live-score-date{flex:1 0 100%;font-size:11px;font-weight:850;color:#334155;letter-spacing:.01em}.live-score-clock{font-size:10px;font-weight:750;color:#718096;text-align:right}
 .live-score-state{white-space:nowrap}
 .live-score-state.live{color:#d84d56}
 .live-score-state.live:before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#df515b;box-shadow:0 0 0 3px rgba(223,81,91,.12);vertical-align:1px;animation:livePulse 1.4s ease-in-out infinite}
@@ -313,7 +313,7 @@ body.dark-mode .good{color:#4bd18a}body.dark-mode .bad{color:#ff737b}body.dark-m
 .live-score-empty{grid-column:1/-1;padding:13px;border:1px dashed #dfe5ec;border-radius:12px;color:#7b8798;text-align:center;font-size:12px}
 .live-score-footnote{font-size:9px;color:#8792a2;margin:9px 2px 0}
 @keyframes livePulse{50%{opacity:.42;box-shadow:0 0 0 5px rgba(223,81,91,.05)}}
-body.dark-mode .live-score-game{background:#192431;border-color:#344355}
+body.dark-mode .live-score-game{background:#192431;border-color:#344355}body.dark-mode .live-score-date{color:#e1eaf5}body.dark-mode .live-score-clock{color:#9aa9bd}
 body.dark-mode .live-score-team{color:#d9e3ef}
 body.dark-mode .live-score-team b{color:#edf3fa}
 body.dark-mode .live-score-team b.leader{color:#55ccc5}
@@ -561,6 +561,10 @@ body.dark-mode.app-shell .chart-detail-item{background:#172330;border-color:#2b3
 (()=>{
 'use strict';
 const KEY='nbaDashboardMariusV2';
+let completedProjectionMatchIds=new Set();
+function normalizedTeamName(value){let name=String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'');if(name==='laclippers'||name==='losangelesclippers')return 'losangelesclippers';if(name==='lalakers'||name==='losangeleslakers')return 'losangeleslakers';return name;}
+function projectionMatchIsFinal(match){return completedProjectionMatchIds.has(Number(match.id));}
+function projectionDateLabel(match){const base=String(match.gameDate||state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||'');let year=Number(base.slice(0,4)),month=Number(base.slice(5,7)),day=Number(base.slice(8,10));if(!year||!month||!day){const fallback=new Date();year=fallback.getFullYear();month=fallback.getMonth()+1;day=fallback.getDate();}const rollover=String(match.time||'').match(/\\((\\d{1,2})\\s+([a-zéû]+)\\.?\\)/i);if(rollover){const months={'janv':1,'janvier':1,'févr':2,'fevr':2,'février':2,'fevrier':2,'mars':3,'avr':4,'avril':4,'mai':5,'juin':6,'juil':7,'juillet':7,'août':8,'aout':8,'sept':9,'septembre':9,'oct':10,'octobre':10,'nov':11,'novembre':11,'déc':12,'dec':12,'décembre':12,'decembre':12};const target=(months[String(rollover[2]).toLowerCase()]||month);if(target<month)year++;month=target;day=Number(rollover[1]);}return new Date(year,month-1,day,12).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});}
 const schedule=[
 {name:'Spurs – Hornets',time:'19:00',note:'Spurs : De’Aaron Fox et Keldon Johnson annoncés absents au rapport consulté.'},
 {name:'Magic – Pacers',time:'21:00',note:'Magic : Paolo Banchero et Franz Wagner annoncés absents. Pacers : Tyrese Haliburton annoncé absent.'},
@@ -711,8 +715,8 @@ const parseGameTime=value=>{
  if(/1\s*janv|lendemain|jour suivant/.test(raw))minutes+=1440;
  return minutes;
 };
-const orderedMatches=state.matches.map((m,index)=>({m,index})).sort((x,y)=>parseGameTime(x.m.time)-parseGameTime(y.m.time));
-$('matches').innerHTML=orderedMatches.map(({m,i})=>{
+const orderedMatches=state.matches.map((m,index)=>({m,index})).filter(({m})=>!projectionMatchIsFinal(m)).sort((x,y)=>parseGameTime(x.m.time)-parseGameTime(y.m.time));
+$('matches').innerHTML=orderedMatches.length?orderedMatches.map(({m,index})=>{
  const a=(state.gameAnalysis&&Array.isArray(state.gameAnalysis.matches)?state.gameAnalysis.matches:[]).find(x=>Number(x.matchId)===Number(m.id));
  const homeName=a?(a.team2||'Équipe à domicile'):String(m.name||'').split(' – ')[1]||'Équipe à domicile';
  const awayName=a?(a.team1||'Équipe à l’extérieur'):String(m.name||'').split(' – ')[0]||'Équipe à l’extérieur';
@@ -721,8 +725,8 @@ $('matches').innerHTML=orderedMatches.map(({m,i})=>{
  const awayTeam=teams.find(team=>team.name===awayName)||teams.find(team=>team.name===a?.team1)||teams[0];
  const renderTeam=team=>team?`<div class="analysis-team"><div class="team-side-label">DOMICILE</div><b>${esc(team.name)}</b>${(team.players||[]).map(p=>`<div class="player-stat"><div><strong>${esc(p.name)}</strong><small>${esc(p.status||'Statut à vérifier')}</small></div><div class="player-numbers"><b>${Number(p.pts).toFixed(1)}</b> PTS<br>${Number(p.reb).toFixed(1)} REB · ${Number(p.ast).toFixed(1)} AST</div></div>`).join('')}</div>`:'<div class="analysis-team"><b>Statistiques indisponibles</b></div>';
  const renderAwayTeam=team=>team?`<div class="analysis-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(team.name)}</b>${(team.players||[]).map(p=>`<div class="player-stat"><div><strong>${esc(p.name)}</strong><small>${esc(p.status||'Statut à vérifier')}</small></div><div class="player-numbers"><b>${Number(p.pts).toFixed(1)}</b> PTS<br>${Number(p.reb).toFixed(1)} REB · ${Number(p.ast).toFixed(1)} AST</div></div>`).join('')}</div>`:'<div class="analysis-team"><b>Statistiques indisponibles</b></div>';
- return `<article class="card game-card"><div class="match"><div><div class="game-time">🕒 ${esc(m.time||'Horaire à confirmer')}</div><b>${esc(homeName)} <span class="versus">vs</span> ${esc(awayName)}</b><div class="muted">${esc(m.status||'À confirmer')}</div></div><button class="btn" data-edit-match="${i}">Gérer</button></div>${a?`<div class="analysis-projection"><div><small>Total projeté</small><strong>${Number(a.total).toFixed(0)} pts</strong></div><div><small>Score indicatif</small><strong>${Number(a.score2)} – ${Number(a.score1)}</strong></div><div><small>Total marché repère</small><strong>${Number(a.totalMarketReference).toFixed(1)}</strong></div></div><div class="muted small">Moyennes saison 2026-27 par match : PTS · REB · AST.</div><div class="analysis-teams">${renderTeam(homeTeam)}${renderAwayTeam(awayTeam)}</div><div class="injury-note"><b>Disponibilités :</b> ${esc(a.injury||'À vérifier avant le match.')}</div><p class="muted small">${esc(a.rationale||'Projection indicative, non garantie.')}</p>`:`<div class="analysis-projection"><div><small>Projection totale</small><strong>— pts</strong></div></div><div class="analysis-teams"><div class="analysis-team"><div class="team-side-label">DOMICILE</div><b>${esc(homeName)}</b></div><div class="analysis-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(awayName)}</b></div></div><p class="muted">Pas encore de projection chargée pour ce match.</p>`}<p class="muted small">Scores réellement saisis : ${m.a==null||m.b==null?'aucun':esc(m.a)+' – '+esc(m.b)}</p></article>`;
-}).join('');
+ return `<article class="card game-card" data-match-id="${Number(m.id)}"><div class="match"><div><div class="game-time">📅 ${esc(projectionDateLabel(m))} · 🕒 ${esc(String(m.time||'Horaire à confirmer').replace(/\\s*\\([^)]*\\)/,'').trim())}</div><b>${esc(homeName)} <span class="versus">vs</span> ${esc(awayName)}</b><div class="muted">${esc(m.status||'À confirmer')}</div></div><button class="btn" data-edit-match="${i}">Gérer</button></div>${a?`<div class="analysis-projection"><div><small>Total projeté</small><strong>${Number(a.total).toFixed(0)} pts</strong></div><div><small>Score indicatif</small><strong>${Number(a.score2)} – ${Number(a.score1)}</strong></div><div><small>Total marché repère</small><strong>${Number(a.totalMarketReference).toFixed(1)}</strong></div></div><div class="muted small">Moyennes saison 2026-27 par match : PTS · REB · AST.</div><div class="analysis-teams">${renderTeam(homeTeam)}${renderAwayTeam(awayTeam)}</div><div class="injury-note"><b>Disponibilités :</b> ${esc(a.injury||'À vérifier avant le match.')}</div><p class="muted small">${esc(a.rationale||'Projection indicative, non garantie.')}</p>`:`<div class="analysis-projection"><div><small>Projection totale</small><strong>— pts</strong></div></div><div class="analysis-teams"><div class="analysis-team"><div class="team-side-label">DOMICILE</div><b>${esc(homeName)}</b></div><div class="analysis-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(awayName)}</b></div></div><p class="muted">Pas encore de projection chargée pour ce match.</p>`}<p class="muted small">Scores réellement saisis : ${m.a==null||m.b==null?'aucun':esc(m.a)+' – '+esc(m.b)}</p></article>`;
+}).join(''):'<div class="empty">Tous les matchs projetés sont terminés. Les nouvelles projections apparaîtront dès leur actualisation.</div>';
 $('ticketPanels').innerHTML=state.tickets.map(renderTicket).join('');
 $('archives').innerHTML=state.archives.length?state.archives.map((a,i)=>`<div class="card"><b>${esc(a.date)}</b> — ${a.matches.length} matchs <button class="btn" data-view-archive="${i}">Voir</button></div>`).join(''):'<div class="empty">Aucune journée archivée.</div>';
 const settledTradeHistory=(state.bankroll.bets||[]).filter(b=>b.result&&b.result!=='pending').slice().sort((a,b)=>new Date(b.resolvedAt||b.date)-new Date(a.resolvedAt||a.date));
@@ -1453,6 +1457,8 @@ function localScoreDate(date){
  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
  return ''+y+m+d;
 }
+function liveEventDateLabel(event){const date=event&&event.date?new Date(event.date):null;if(!date||Number.isNaN(date.getTime()))return 'Date à confirmer';const day=date.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});const time=date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});return day+' · '+time;}
+function refreshCompletedProjectionIds(events){const finished=(events||[]).filter(event=>liveStatus(event).kind==='final');const next=new Set();for(const match of state.matches||[]){const analysis=(state.gameAnalysis&&Array.isArray(state.gameAnalysis.matches)?state.gameAnalysis.matches:[]).find(item=>Number(item.matchId)===Number(match.id));const fallback=String(match.name||'').split(' – ');const names=[analysis&&analysis.team1||fallback[0]||'',analysis&&analysis.team2||fallback[1]||''].map(normalizedTeamName).filter(Boolean);if(names.length!==2)continue;for(const event of finished){const competitors=((event.competitions||[])[0]||{}).competitors||[];const eventNames=competitors.map(team=>normalizedTeamName(team.team&&(team.team.displayName||team.team.name||team.team.shortDisplayName||team.team.abbreviation))).filter(Boolean);if(eventNames.length>=2&&names.every(name=>eventNames.includes(name))){next.add(Number(match.id));break;}}}completedProjectionMatchIds=next;document.querySelectorAll('#matches .game-card[data-match-id]').forEach(card=>{if(completedProjectionMatchIds.has(Number(card.dataset.matchId)))card.remove();});if(!document.querySelector('#matches .game-card')){const target=$('matches');if(target)target.innerHTML='<div class="empty">Tous les matchs projetés sont terminés. Les nouvelles projections apparaîtront dès leur actualisation.</div>';}}
 function liveStatus(event){
  const status=event.status||{};
  const type=status.type||{};
@@ -1470,6 +1476,7 @@ function renderLiveScores(events){
   return;
  }
  const statusRank={live:0,upcoming:1,final:2};
+ refreshCompletedProjectionIds(events);
  events.sort((a,b)=>{
   const sa=liveStatus(a),sb=liveStatus(b);
   return statusRank[sa.kind]-statusRank[sb.kind]||new Date(a.date)-new Date(b.date);
@@ -1487,7 +1494,7 @@ function renderLiveScores(events){
   const awayLeading=hasScores&&Number(awayScore)>Number(homeScore);
   const teamName=team=>esc(team.team?.displayName||team.team?.name||team.team?.shortDisplayName||team.team?.abbreviation||'Équipe');
   return '<article class="live-score-game">'+
-   '<div class="live-score-meta"><span class="live-score-state '+status.kind+'">'+(status.kind==='live'?'EN DIRECT':status.kind==='final'?'TERMINÉ':'PROGRAMMÉ')+'</span><span>'+esc(status.label)+'</span></div>'+
+   '<div class="live-score-meta"><span class="live-score-date">'+esc(liveEventDateLabel(event))+'</span><span class="live-score-state '+status.kind+'">'+(status.kind==='live'?'EN DIRECT':status.kind==='final'?'TERMINÉ':'PROGRAMMÉ')+'</span><span class="live-score-clock">'+esc(status.label)+'</span></div>'+
    '<div class="live-score-team"><span class="live-score-team-name">'+teamName(away)+'</span><b class="'+(awayLeading?'leader':'')+'">'+esc(awayScore)+'</b></div>'+
    '<div class="live-score-team"><span class="live-score-team-name">'+teamName(home)+'</span><b class="'+(homeLeading?'leader':'')+'">'+esc(homeScore)+'</b></div>'+
   '</article>';
@@ -1568,6 +1575,7 @@ async function syncDailyAnalysis(force=false){
     id:id,
     name:String(item.team1||'Équipe 1')+' – '+String(item.team2||'Équipe 2'),
     time:item.time||'À confirmer',
+    gameDate:item.date||remote.date,
     a:isNewSlate?null:(old?old.a:null),
     b:isNewSlate?null:(old?old.b:null),
     winner:isNewSlate?'À analyser':(old&&old.winner||'À analyser'),
