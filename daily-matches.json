@@ -1,13 +1,14 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-matches-v11",
-  "updatedAt": "2027-01-01T20:36:00+01:00",
-  "methodology": "Six-match slate du vendredi 1er janvier 2027 en heure US, affiché en heure française. Les scores sont des projections indicatives recalées sur les totaux de marché publics consultés. Les statistiques joueurs sont des repères de projection publics, pas des moyennes saison certifiées. Les statuts sont à revérifier au dernier rapport officiel avant le coup d'envoi. Mise à jour à 20:36 Paris d'après le rapport officiel NBA 14:00 ET (20:00 Paris). Les compositions restent projetées/non confirmées dans les sources consultées ; projections révisées uniquement à titre prudent lorsque des absences majeures supplémentaires sont confirmées.",
+  "version": "2027-01-01-matches-v12",
+  "updatedAt": "2027-01-01T22:36:00+01:00",
+  "methodology": "Six-match slate du vendredi 1er janvier 2027 en heure US, affiché en heure française. Les scores sont des projections indicatives recalées sur les totaux de marché publics consultés. Les statistiques joueurs sont des repères de projection publics, pas des moyennes saison certifiées. Les statuts sont à revérifier au dernier rapport officiel avant le coup d'envoi. Mise à jour à 20:36 Paris d'après le rapport officiel NBA 14:00 ET (20:00 Paris). Les compositions restent projetées/non confirmées dans les sources consultées ; projections révisées uniquement à titre prudent lorsque des absences majeures supplémentaires sont confirmées. Actualisation 22:36 Paris à partir du rapport officiel NBA 16:00 ET (22:00 Paris). Changements : Alex Sarr AVAILABLE, Will Riley OUT, Jayson Tatum OUT, Mitchell Robinson OUT ; aucun cinq officiel confirmé dans les sources consultées.",
   "sources": [
     "Programme NBA du 1er janvier 2027 : https://pronba.com/schedule/2027-01-01/",
     "Références de totaux et projections joueurs publics : https://www.prizepicks.com/sport/nba?date=2027-01-01",
     "Rapport officiel NBA blessures du 1er janvier 2027 : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_45PM.pdf",
-    "Rapport officiel NBA blessures 01/01/2027 14:00 ET (20:00 Paris) : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_00PM.pdf"
+    "Rapport officiel NBA blessures 01/01/2027 14:00 ET (20:00 Paris) : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_00PM.pdf",
+    "Rapport officiel NBA blessures 01/01/2027 16:00 ET (22:00 Paris) : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_00PM.pdf"
   ],
   "matches": [
     {
@@ -17,11 +18,11 @@
       "team1": "San Antonio Spurs",
       "team2": "Washington Wizards",
       "score1": 110,
-      "score2": 104,
-      "total": 214,
+      "score2": 106,
+      "total": 216,
       "totalMarketReference": 217.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : San Antonio OUT — Stephon Castle, Julian Champagnie, De'Aaron Fox, Keldon Johnson, Jayden Quaintance. Washington OUT — Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (transaction), Moses Moody (transaction), Kristaps Porzingis (transaction), Tristan Vukcevic, Jamir Watkins. Will Riley QUESTIONABLE (migraine), Alex Sarr QUESTIONABLE (pouce droit). Aucun AVAILABLE/PROBABLE confirmé pour les joueurs majeurs. Compositions non confirmées ; Wembanyama non listé OUT.",
-      "rationale": "Projection prudente 110-104 (214), inférieure au total de référence public 217,5 après confirmation des absences majeures de San Antonio et des incertitudes de Washington. Le rôle offensif de Wembanyama/Harper/Vassell augmente, mais sans cinq officiel ni cote Winamax actualisée, confiance faible.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : San Antonio OUT — Stephon Castle, Julian Champagnie, De'Aaron Fox, Keldon Johnson, Jayden Quaintance. Washington OUT — Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (transaction), Moses Moody (transaction), Kristaps Porzingis (transaction), Tristan Vukcevic, Jamir Watkins. Will Riley OUT (migraine), Alex Sarr AVAILABLE (pouce droit, rapport 16:00 ET). Aucun AVAILABLE/PROBABLE confirmé pour les joueurs majeurs. Compositions non confirmées ; Wembanyama non listé OUT.",
+      "rationale": "Projection révisée à 110-106 (216) après confirmation d'Alex Sarr AVAILABLE et Will Riley OUT dans le rapport NBA 16:00 ET. Sarr renforce la présence intérieure de Washington ; l'impact exact reste incertain, sans composition officielle publiée.",
       "recentForm": "San Antonio reste sur une série positive selon les données consultées ; la rotation est fortement affectée par les absences.",
       "teams": [
         {
@@ -286,12 +287,12 @@
       "time": "03:30 (2 janv.)",
       "team1": "Boston Celtics",
       "team2": "Utah Jazz",
-      "score1": 113,
+      "score1": 110,
       "score2": 108,
-      "total": 221,
+      "total": 218,
       "totalMarketReference": 226.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Boston DOUBTFUL — Devin Carter (poignet droit) ; QUESTIONABLE — Mitchell Robinson (repos), Jayson Tatum (repos). Utah OUT — Ace Bailey, Josh Green, Jaxson Hayes, Jusuf Nurkic, Darryn Peterson ; AVAILABLE — Jonas Aidoo et Chucky Hepburn ; QUESTIONABLE — Harrison Ingram. Les statuts Aidoo/Hepburn sont des joueurs two-way/G League, impact limité. Cinq de départ non confirmé.",
-      "rationale": "Projection conditionnelle 113-108 (221). Tatum reste QUESTIONABLE dans le rapport officiel de 14:00 ET ; aucune confirmation de retour ou d'absence définitive. Utah a plusieurs OUT mais les deux AVAILABLE listés sont des joueurs two-way. Recalcul final suspendu aux titulaires et à Tatum.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Boston OUT — Devin Carter (poignet droit), Mitchell Robinson (repos), Jayson Tatum (repos). Utah OUT — Ace Bailey, Josh Green, Jaxson Hayes, Jusuf Nurkic, Darryn Peterson ; AVAILABLE — Jonas Aidoo et Chucky Hepburn ; QUESTIONABLE — Harrison Ingram. Les statuts Aidoo/Hepburn sont des joueurs two-way/G League, impact limité. Cinq de départ non confirmé.",
+      "rationale": "Projection révisée à 110-108 (218) après confirmation de Jayson Tatum OUT et Mitchell Robinson OUT dans le rapport NBA 16:00 ET. Baisse de création/scoring attendue côté Boston ; confiance faible à modérée sans cinq de départ confirmé.",
       "recentForm": "Total public de référence 226,5 ; risque de révision important selon le statut de Tatum et les rotations.",
       "teams": [
         {
