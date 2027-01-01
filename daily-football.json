@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-football-v1",
-  "updatedAt": "2027-01-01T16:48:00+01:00",
+  "version": "2027-01-01-football-v2",
+  "updatedAt": "2027-01-01T17:26:00+01:00",
   "bookmaker": "Winamax France",
-  "status": "Onglet Football activé. Première sélection quotidienne à publier après analyse des grandes affiches.",
+  "status": "Grande affiche du 1er janvier identifiée : Al-Nassr–Al-Hilal, coup d'envoi prévu à 17:30 heure française. 365Scores affiche des XI de départ et des absents, mais aucune confirmation officielle du club/ligue ni cote Winamax vérifiée n'a été obtenue dans cette actualisation. Aucun pari football ajouté aux tickets.",
   "methodology": "Ne retenir que les rencontres à fort intérêt sportif et disposant de données suffisantes. Priorités : Premier League, Ligue 1, Serie A, Saudi Pro League (notamment Al-Nassr, Al-Hilal, Al-Ittihad et Al-Ahli), grandes compétitions UEFA, Liga, Bundesliga et coupes majeures. Ligue 2 uniquement pour les affiches à enjeu particulier. Ne jamais remplir artificiellement la liste.",
   "competitions": [
     "Premier League",
@@ -17,6 +17,34 @@
     "Bundesliga",
     "Grandes coupes nationales"
   ],
-  "sources": [],
-  "matches": []
+  "sources": [
+    {
+      "label": "Calendrier officiel Saudi Pro League — journée 17",
+      "url": "https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf"
+    },
+    {
+      "label": "Al-Nassr–Al-Hilal : informations de match et XI rapportés par 365Scores",
+      "url": "https://www.365scores.com/football/match/saudi-league-649/al-hilal-riyadh-al-nassr-fc-riyadh-5457-7549-649"
+    },
+    {
+      "label": "Reuters — retour de Simone Inzaghi avant le derby, 1er janvier 2027",
+      "url": "https://www.reuters.com/sports/soccer/al-hilal-coach-inzaghi-returns-after-emergency-surgery-ahead-of-riyadh-derby-2027-01-01/"
+    }
+  ],
+  "matches": [
+    {
+      "matchId": "2027-01-01-SPL-AlNassr-AlHilal",
+      "competition": "Saudi Pro League · Journée 17",
+      "kickoff": "17:30",
+      "home": "Al-Nassr",
+      "away": "Al-Hilal",
+      "status": "Coup d'envoi imminent selon le calendrier officiel. XI publiés par 365Scores, confirmation officielle non vérifiée.",
+      "projectedScore": "Non recalculé",
+      "projectedGoals": null,
+      "rationale": "Derby de Riyad avec enjeu direct en tête du championnat : Reuters indique qu'Al-Hilal mène Al-Nassr de trois points. Le calendrier officiel Saudi Pro League fixe le match au 1er janvier à 19:30 heure saoudienne, soit 17:30 à Paris. Les XI de départ rapportés par 365Scores sont disponibles, mais les informations de composition n'ont pas été confirmées par un canal officiel consulté. Aucune cote Winamax en direct n'a été vérifiée ; aucun marché n'est donc recommandé dans cette actualisation.",
+      "injuries": "Al-Nassr : absences rapportées Ângelo, Nawaf Boushal, Abdulelah Al-Amri, Iñigo Martínez et Kingsley Coman. Al-Hilal : Salem Al-Dawsari apparaît sur le banc dans le XI rapporté. XI 365Scores : Al-Nassr Bento ; Salem Al-Najdi, Awad Aman, Mohamed Simakan, Samu Costa/Rakan Al-Ghamdi, Cristiano Ronaldo, Sadio Mané, João Félix, Abdullah Al-Hamdan, Ayman Yahya. Al-Hilal Bono ; Theo Hernández, Hassan Al-Tambakti, Kalidou Koulibaly, Mohammed Mahzari ; Milinković-Savić, Rúben Neves, Mohamed Kanno ; Ollie Watkins, Crysencio Summerville, Gabriel Martinelli. Source de composition secondaire, pas une confirmation officielle.",
+      "markets": [],
+      "playerMarkets": []
+    }
+  ]
 }
