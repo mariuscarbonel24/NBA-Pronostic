@@ -1,15 +1,15 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-tickets-v11",
+  "version": "2027-01-01-tickets-v12",
   "updatedAt": "2027-01-01T22:36:00+01:00",
   "bookmaker": "Winamax France",
-  "oddsStatus": "Contrôle du rapport officiel NBA 16:00 ET (22:00 Paris) effectué. Les cotes Winamax précédemment relevées à 20:30:52 Paris n'ont pas été revalidées dans ce contrôle et restent historiques/indicatives. Aucun prix nouveau confirmé. Alex Sarr AVAILABLE et Will Riley OUT ; les tickets NBA restent à revalider avant coup d'envoi. Source : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_00PM.pdf",
+  "oddsStatus": "Contrôle du rapport officiel NBA 16:00 ET (22:00 Paris) effectué. Les cotes Winamax précédemment relevées à 20:30:52 Paris n'ont pas été revalidées dans ce contrôle et restent historiques/indicatives. Aucun prix nouveau confirmé. Alex Sarr AVAILABLE et Will Riley OUT ; les tickets NBA restent à revalider avant coup d'envoi. Source : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_00PM.pdf La jambe Leeds 1X est maintenant en cours de match ; marché pré-match clos, aucune cote live Winamax vérifiée.",
   "tickets": [
     {
       "name": "SAFE",
       "minOdds": 1.6,
       "maxOdds": 2,
-      "target": "⏳ INCOMPLET — la sélection Spurs est retirée après confirmation de plusieurs absences majeures. Il ne reste que Leeds 1X (cote indicative ≈1,20), sous la cible 1,60–2,00. Aucun ajout artificiel. — VALIDATION SUSPENDUE : rapport NBA 14:00 ET publié après la dernière vérification de prix ; disponibilité et cotes Winamax à revalider. Aucun nouveau pari ajouté. — Mise à jour 22:36 Paris : rapport NBA 16:00 ET publié ; prix précédents non revalidés, statut WAIT maintenu.",
+      "target": "⏳ INCOMPLET — la seule jambe football (Leeds 1X) est désormais en cours de match et le prix était indicatif ; aucune nouvelle sélection sérieuse confirmée pour atteindre 1,60–2,00.",
       "validationStatus": "WAIT",
       "legs": [
         {
@@ -17,8 +17,8 @@
           "name": "Leeds ou nul (1X)",
           "market": "Double chance",
           "odds": 1.2,
-          "oddsStatus": "Prix historique relevé à 20:30:52 Paris ; non revalidé après le rapport NBA 16:00 ET (22:00 Paris). À considérer comme indicatif/non confirmé, vérification Winamax nécessaire.",
-          "reason": "⏳ ATTENTE — Leeds reste invaincu à domicile dans l'échantillon de saison consulté, mais les compositions ne sont pas publiées. Farke a annoncé des décisions tardives pour Okafor, Rodon, Stach et Gudmundsson. Recontrôler le 1X exact sur Winamax."
+          "oddsStatus": "Estimation pré-match ≈1,20, jamais confirmée directement dans Winamax ; marché pré-match désormais clos car Leeds–Everton est en cours à 22:36 Paris. Ne pas traiter comme une cote actuellement disponible.",
+          "reason": "Marché pré-match non exploitable pour une nouvelle prise à 22:36 Paris : Leeds mène 2-0 dans le match en cours et les compositions sont publiées. Cette mise à jour ne permet pas de savoir si l'utilisateur a déjà joué ce ticket."
         }
       ]
     },
