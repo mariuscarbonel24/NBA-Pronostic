@@ -2,10 +2,10 @@
 'use strict';
 const DATA_URL='https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/odds-data/winamax-odds.json';
 const REFRESH_MS=5*60*1000;
-let lastSuccess=0, busy=false, payload=null, expanded=new Set();
+let lastSuccess=0,busy=false,payload=null,expanded=new Set();
 const $=id=>document.getElementById(id);
 const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-function teamName(value){return typeof value==='string'?value:(value&& (value.name||value.displayName||value.shortName))||'';}
+function teamName(value){return typeof value==='string'?value:(value&&(value.name||value.displayName||value.shortName))||'';}
 function sameTeam(a,b){
  const x=norm(a),y=norm(b);
  if(!x||!y)return false;
@@ -29,19 +29,11 @@ function sameTeam(a,b){
  return false;
 }
 function ensureStatus(){
- let el=$('winamaxOddsStatus');
- const matches=$('matches');
- if(!el&&matches&&matches.parentNode){
-  el=document.createElement('div');el.id='winamaxOddsStatus';el.className='winamax-odds-status';
-  matches.parentNode.insertBefore(el,matches);
- }
+ let el=$('winamaxOddsStatus');const matches=$('matches');
+ if(!el&&matches&&matches.parentNode){el=document.createElement('div');el.id='winamaxOddsStatus';el.className='winamax-odds-status';matches.parentNode.insertBefore(el,matches);}
  return el;
 }
-function setStatus(message,kind){
- const el=ensureStatus();if(!el)return;
- el.className='winamax-odds-status '+(kind||'');
- el.textContent=message;
-}
+function setStatus(message,kind){const el=ensureStatus();if(!el)return;el.className='winamax-odds-status '+(kind||'');el.textContent=message;}
 function priority(m){
  const key=String(m.canonicalMarket||'').toUpperCase();
  if(/PLAYER_POINTS|PLAYER_REBOUNDS|PLAYER_ASSISTS|PLAYER_THREES|PLAYER_3/.test(key))return 0;
@@ -50,18 +42,34 @@ function priority(m){
  return 3;
 }
 function activeSelections(m){
- return (Array.isArray(m.selections)?m.selections:[]).filter(s=>s&&s.isActive!==false&&Number(s.odds)>1);
+ return (Array.isArray(m.selections)?m.selections:[]).filter(s=>s&&s.isActive!==false&&Number.isFinite(Number(s.odds))&&Number(s.odds)>0);
 }
 function marketText(m){
  const player=m.moreInfo&&m.moreInfo.player?m.moreInfo.player+' · ':'';
  return player+String(m.rawName||m.canonicalMarket||'Marché');
 }
-function renderMarketList(container,markets,query,showAll){
- const q=norm(query);
- const filtered=markets.filter(m=>!q||norm(marketText(m)+' '+activeSelections(m).map(s=>s.rawName).join(' ')).includes(q));
- const limit=showAll||q?filtered.length:Math.min(18,filtered.length);
+function searchTokens(value){return String(value||'').trim().split(/\s+/).map(norm).filter(Boolean);}
+function searchCorpus(m){
+ return norm([marketText(m),m.canonicalMarket,m.rawName,m.period,m.line,JSON.stringify(m.moreInfo||{}),...(Array.isArray(m.selections)?m.selections.map(s=>[s.rawName,s.canonicalOutcome,s.line,s.odds].join(' ')):[])].join(' '));
+}
+function relevance(m,tokens){
+ const player=norm(m.moreInfo&&m.moreInfo.player);
+ const raw=norm(m.rawName||'');
+ const picks=norm(activeSelections(m).map(s=>s.rawName+' '+s.canonicalOutcome).join(' '));
+ if(player&&tokens.every(t=>player.includes(t)))return 0;
+ if(tokens.every(t=>raw.includes(t)))return 1;
+ if(tokens.every(t=>picks.includes(t)))return 2;
+ return 3;
+}
+function renderMarketList(container,counter,markets,query,showAll){
+ const tokens=searchTokens(query);
+ let filtered=markets.filter(m=>!tokens.length||tokens.every(t=>searchCorpus(m).includes(t)));
+ if(tokens.length)filtered.sort((a,b)=>relevance(a,tokens)-relevance(b,tokens)||priority(a)-priority(b));
+ const limit=tokens.length||showAll?filtered.length:Math.min(18,filtered.length);
+ const shown=filtered.slice(0,limit);
  container.replaceChildren();
- filtered.slice(0,limit).forEach(m=>{
+ if(counter)counter.textContent=tokens.length?(filtered.length+' résultat(s) pour « '+query.trim()+' » · tous les marchés correspondants sont affichés'):(filtered.length+' marchés actifs disponibles · '+shown.length+' affichés');
+ shown.forEach(m=>{
   const row=document.createElement('div');row.className='winamax-market-row';
   const heading=document.createElement('div');heading.className='winamax-market-name';heading.textContent=marketText(m);
   row.appendChild(heading);
@@ -74,7 +82,7 @@ function renderMarketList(container,markets,query,showAll){
   });
   row.appendChild(picks);container.appendChild(row);
  });
- if(!filtered.length){const empty=document.createElement('p');empty.className='winamax-empty';empty.textContent='Aucun marché ne correspond à cette recherche.';container.appendChild(empty);}
+ if(!filtered.length){const empty=document.createElement('p');empty.className='winamax-empty';empty.textContent='Aucun marché ne correspond à cette recherche. Essaie un nom de joueur, un type de pari ou une ligne.';container.appendChild(empty);}
  return filtered.length;
 }
 function decorate(){
@@ -93,18 +101,23 @@ function decorate(){
   const summary=document.createElement('summary');summary.textContent='🎯 Cotes Winamax · '+markets.length+' marchés disponibles';
   panel.appendChild(summary);
   const content=document.createElement('div');content.className='winamax-market-content';
-  const search=document.createElement('input');search.type='search';search.className='winamax-market-search';search.placeholder='Rechercher un joueur ou un marché…';search.setAttribute('aria-label','Rechercher un marché Winamax');
+  const search=document.createElement('input');search.type='search';search.className='winamax-market-search';search.placeholder='Rechercher un joueur, un marché ou une sélection…';search.setAttribute('aria-label','Rechercher un marché ou un joueur Winamax');search.setAttribute('enterkeyhint','search');search.autocomplete='off';search.spellcheck=false;
+  const counter=document.createElement('div');counter.className='winamax-market-count';counter.setAttribute('aria-live','polite');
   const list=document.createElement('div');list.className='winamax-market-list';
-  const more=document.createElement('button');more.type='button';more.className='winamax-market-more';more.textContent='Afficher tous les marchés';
+  const more=document.createElement('button');more.type='button';more.className='winamax-market-more';
   let showAll=expanded.has(String(event.eventId));
-  const refreshList=()=>{const count=renderMarketList(list,markets,search.value,showAll);more.hidden=!!search.value||count<=18;more.textContent=showAll?'Réduire la liste':'Afficher tous les marchés';};
+  const refreshList=()=>{
+   const count=renderMarketList(list,counter,markets,search.value,showAll);
+   more.hidden=!!search.value.trim()||count<=18;
+   more.textContent=showAll?'Réduire la liste':'Afficher les '+count+' marchés';
+  };
   search.addEventListener('input',refreshList);
   more.addEventListener('click',()=>{showAll=!showAll;if(showAll)expanded.add(String(event.eventId));else expanded.delete(String(event.eventId));refreshList();});
-  refreshList();content.append(search,list,more);panel.appendChild(content);card.appendChild(panel);
+  refreshList();content.append(search,counter,list,more);panel.appendChild(content);card.appendChild(panel);
  });
 }
 const style=document.createElement('style');
-style.textContent='.winamax-odds-status{margin:8px 0 12px;padding:10px 12px;border:1px solid #dfe6ee;border-radius:12px;background:#fff;color:#526174;font-size:11px;font-weight:700}.winamax-odds-status.ok{border-color:#b9e2cd;background:#f0faf5;color:#187449}.winamax-odds-status.error{border-color:#f0c6c6;background:#fff4f4;color:#a52d35}.winamax-market-panel{margin-top:12px;border:1px solid #dfe6ee;border-radius:13px;background:#f9fbfd;overflow:hidden}.winamax-market-panel summary{padding:11px 12px;cursor:pointer;font-size:12px;font-weight:850;color:#a35413}.winamax-market-content{padding:0 10px 11px}.winamax-market-search{width:100%;padding:10px;border:1px solid #dce3eb;border-radius:9px;background:#fff;font:inherit;font-size:12px;margin:4px 0 8px}.winamax-market-row{padding:9px 0;border-top:1px solid #e8edf2}.winamax-market-name{font-size:11px;font-weight:800;color:#344054;margin-bottom:6px}.winamax-market-picks{display:flex;flex-wrap:wrap;gap:6px}.winamax-pick{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;font-size:10px;color:#536174}.winamax-pick b{color:#16834b;font-size:11px}.winamax-market-more{margin-top:9px;border:1px solid #dfe5ed;border-radius:9px;background:#fff;padding:8px 10px;font-size:11px;font-weight:750;color:#344054}.winamax-market-more[hidden]{display:none}.winamax-empty{font-size:11px;color:#687386}@media(prefers-color-scheme:dark){body.dark-mode .winamax-market-panel{background:#151f2b;border-color:#344355}body.dark-mode .winamax-market-name{color:#e5edf6}body.dark-mode .winamax-pick,body.dark-mode .winamax-market-search,body.dark-mode .winamax-market-more{background:#1b2735;border-color:#344355;color:#e5edf6}body.dark-mode .winamax-odds-status{background:#192431;color:#c5d2e2;border-color:#344355}}';
+style.textContent='.winamax-odds-status{margin:8px 0 12px;padding:10px 12px;border:1px solid #dfe6ee;border-radius:12px;background:#fff;color:#526174;font-size:11px;font-weight:700}.winamax-odds-status.ok{border-color:#b9e2cd;background:#f0faf5;color:#187449}.winamax-odds-status.error{border-color:#f0c6c6;background:#fff4f4;color:#a52d35}.winamax-market-panel{margin-top:12px;border:1px solid #dfe6ee;border-radius:13px;background:#f9fbfd;overflow:hidden}.winamax-market-panel summary{padding:11px 12px;cursor:pointer;font-size:12px;font-weight:850;color:#a35413}.winamax-market-content{padding:0 10px 11px}.winamax-market-search{display:block;width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border:1px solid #dce3eb;border-radius:9px;background:#fff;font-family:inherit;font-size:16px!important;line-height:1.35;margin:4px 0 8px;-webkit-appearance:none;appearance:none}.winamax-market-search:focus{outline:2px solid rgba(240,120,25,.25);border-color:#f07819}.winamax-market-count{font-size:10px;color:#687386;margin:0 0 5px;line-height:1.4}.winamax-market-row{padding:9px 0;border-top:1px solid #e8edf2}.winamax-market-name{font-size:11px;font-weight:800;color:#344054;margin-bottom:6px}.winamax-market-picks{display:flex;flex-wrap:wrap;gap:6px}.winamax-pick{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;font-size:10px;color:#536174}.winamax-pick b{color:#16834b;font-size:11px}.winamax-market-more{margin-top:9px;border:1px solid #dfe5ed;border-radius:9px;background:#fff;padding:8px 10px;font-size:11px;font-weight:750;color:#344054}.winamax-market-more[hidden]{display:none}.winamax-empty{font-size:11px;color:#687386}@media(prefers-color-scheme:dark){body.dark-mode .winamax-market-panel{background:#151f2b;border-color:#344355}body.dark-mode .winamax-market-name{color:#e5edf6}body.dark-mode .winamax-pick,body.dark-mode .winamax-market-search,body.dark-mode .winamax-market-more{background:#1b2735;border-color:#344355;color:#e5edf6}body.dark-mode .winamax-market-count{color:#aab8ca}body.dark-mode .winamax-odds-status{background:#192431;color:#c5d2e2;border-color:#344355}}';
 document.head.appendChild(style);
 async function refresh(){
  if(busy||document.visibilityState==='hidden')return;
@@ -119,14 +132,11 @@ async function refresh(){
   const stamp=data.updatedAt?new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'heure inconnue';
   setStatus('✓ Winamax connecté · '+data.events.length+' matchs · '+total+' marchés · actualisé '+stamp,'ok');
   decorate();
- }catch(error){
-  setStatus('⚠️ Cotes Winamax : '+error.message,'error');
-  console.warn('Winamax odds sync:',error);
- }finally{busy=false;}
+ }catch(error){setStatus('⚠️ Cotes Winamax : '+error.message,'error');console.warn('Winamax odds sync:',error);}
+ finally{busy=false;}
 }
 const target=$('matches');
 if(target)new MutationObserver(()=>{if(payload)decorate();}).observe(target,{childList:true,subtree:true});
-refresh();
-window.setInterval(refresh,REFRESH_MS);
+refresh();window.setInterval(refresh,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastSuccess>60000)refresh();});
 })();
