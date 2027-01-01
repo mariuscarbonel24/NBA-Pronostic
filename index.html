@@ -939,38 +939,34 @@ function updateBetAccounting(bet,label){
 function recordSnapshot(label){if(!Array.isArray(state.bankroll.snapshots))state.bankroll.snapshots=[];const pendingValue=(state.bankroll.bets||[]).filter(b=>b.result==="pending").reduce((sum,b)=>sum+Number(b.stake||0),0);state.bankroll.snapshots.push({date:new Date().toISOString(),balance:Number(((Number(state.bankroll.balance)||0)+pendingValue).toFixed(2)),label:label||"Mise à jour"});}
 let activeChartInteraction=null;
 let chartPointerCache=null;
-function renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel){
- const periodLossStake=rangeSettledBets.filter(item=>item.raw.result==='lost').reduce((sum,item)=>sum+(Number(item.raw.stake)||0),0);
- const periodLostCount=rangeSettledBets.filter(item=>item.raw.result==='lost').length;
- const selectedEnd=selected.next&&Number.isFinite(selected.next.getTime())?selected.next.getTime():Date.now()+1;
- const allSettledBets=(state.bankroll&&Array.isArray(state.bankroll.bets)?state.bankroll.bets:[]).filter(b=>{
-  if(!b||!b.result||b.result==='pending')return false;
-  const settledAt=new Date(b.resolvedAt||b.date).getTime();
-  return Number.isFinite(settledAt)&&settledAt<selectedEnd;
- });
- const allLostBets=allSettledBets.filter(b=>b.result==='lost');
- const capitalDifference=Number(((selected.totalValue??selected.balance)-(Number(selected.capitalNet)||0)).toFixed(2));
- const capitalDifferenceTone=capitalDifference>=0?'good':'bad';
+function renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel,chartBuckets){
+ const latest=chartBuckets[chartBuckets.length-1]||selected;
+ const periodWins=rangeSettledBets.filter(item=>item.raw.result==='won').length;
+ const periodLostBets=rangeSettledBets.filter(item=>item.raw.result==='lost');
+ const periodLossStake=periodLostBets.reduce((sum,item)=>sum+(Number(item.raw.stake)||0),0);
+ const periodLostCount=periodLostBets.length;
+ const periodNet=rangeSettledBets.reduce((sum,item)=>sum+betNetProfit(item.raw),0);
+ const capitalDifference=Number(((latest.totalValue??latest.balance)-(Number(latest.capitalNet)||0)).toFixed(2));
  const detailEvents=rangeSettledBets.slice().sort((a,b)=>(b.resolved||b.placed)-(a.resolved||a.placed));
  const eventRows=detailEvents.length?detailEvents.map(item=>{
-  const b=item.raw,at=item.resolved||item.placed,stake=Number(b.stake)||0;
+  const b=item.raw,at=item.resolved||item.placed;
   const result=b.result==='won'?'Gagné':(b.result==='lost'?'Perdu':(b.result==='cashout'?'Cash-out':'Annulé'));
-  const amount=b.result==='lost'?-stake:betNetProfit(b);
+  const amount=b.result==='lost'?-Number(b.stake||0):betNetProfit(b);
   const tone=amount>0?'good':(amount<0?'bad':'');
   return '<div class="chart-activity-row"><span>'+esc((b.ticket||'Paris')+' · '+result)+'<br><small>'+at.toLocaleDateString('fr-FR')+' · '+at.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></span><b class="'+tone+'">'+(amount>0?'+':'')+money(amount)+'</b></div>';
  }).join(''):'<p class="muted small">Aucun pari réglé sur cette période.</p>';
- const detailDateLabel=dateDetail(selected.start)+(selected.next&&selected.next.getTime()>Date.now()?' · aujourd’hui':'');
+ const periodHeading=rangeLabel==='depuis le début'?'Depuis le début':rangeLabel;
  $('chartDetail').innerHTML=
-  '<div class="chart-detail-head"><div><small>BILAN DU JOUR</small><strong>'+esc(detailDateLabel)+'</strong></div><span>'+esc(metricTitle)+'</span></div>'+
+  '<div class="chart-detail-head"><div><small>'+esc(('BILAN · '+rangeLabel).toUpperCase())+'</small><strong>'+esc(periodHeading)+'</strong></div><span>'+esc(metricTitle)+'</span></div>'+
   '<div class="chart-detail-grid">'+
-  '<div class="chart-detail-item"><small>Solde disponible</small><b>'+money(selected.balance)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Mises en cours</small><b>'+money(selected.pendingStake)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Pertes · '+esc(rangeLabel)+'</small><b class="bad">'+(periodLossStake>0?'−':'')+money(periodLossStake)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris perdus · '+esc(rangeLabel)+'</small><b class="bad">'+periodLostCount+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris gagnés ce jour</small><b class="good">'+selected.wins+'</b></div>'+
-  '<div class="chart-detail-item"><small>Paris perdus cumulés</small><b class="bad">'+allLostBets.length+'</b></div>'+
-  '<div class="chart-detail-item"><small>Capital net versé</small><b>'+money(selected.capitalNet)+'</b></div>'+
-  '<div class="chart-detail-item"><small>Écart global · mises incluses</small><b class="'+capitalDifferenceTone+'">'+(capitalDifference>0?'+':'')+money(capitalDifference)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Solde disponible actuel</small><b>'+money(latest.balance)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Mises en cours</small><b>'+money(latest.pendingStake)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Pertes sur la période</small><b class="bad">'+(periodLossStake>0?'−':'')+money(periodLossStake)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris perdus · période</small><b class="bad">'+periodLostCount+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris gagnés · période</small><b class="good">'+periodWins+'</b></div>'+
+  '<div class="chart-detail-item"><small>Paris réglés · période</small><b>'+rangeSettledBets.length+'</b></div>'+
+  '<div class="chart-detail-item"><small>Capital net versé</small><b>'+money(latest.capitalNet)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Résultat net · période</small><b class="'+(periodNet>=0?'good':'bad')+'">'+(periodNet>0?'+':'')+money(periodNet)+'</b></div>'+
   '</div><div class="chart-activity"><div class="chart-activity-title">Paris réglés · '+esc(rangeLabel)+'</div>'+eventRows+'</div>';
 }
 function renderPortfolioChart(){
@@ -1142,7 +1138,7 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
  const slot=plotW/chartBuckets.length;
  const x=index=>L+slot*(index+.5);
  const y=value=>T+(maxValue-value)*(plotH/(maxValue-minValue));
- activeChartInteraction={buckets:chartBuckets,values:values.slice(),capitalValues:capitalValues.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail,renderDetail:bucket=>renderChartDetail(bucket,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel)};
+ activeChartInteraction={buckets:chartBuckets,values:values.slice(),capitalValues:capitalValues.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail,renderDetail:bucket=>renderChartDetail(bucket,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel,chartBuckets)};
  const yTicks=[0,0.5,1].map(i=>minValue+(maxValue-minValue)*i);
  const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="currentColor" stroke-opacity=".09" stroke-width="1.5"/>').join('');
  const zeroY=y(0);
@@ -1219,7 +1215,7 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
   rect:null
  };
 
- renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel);
+ renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel,chartBuckets);
 }
 const stakeRates=[.03,.015,.005];
 const tabOrder=['today','football','tickets','create','bankroll','chart','history','manage'];
