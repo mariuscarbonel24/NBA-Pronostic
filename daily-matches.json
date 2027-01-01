@@ -1,241 +1,17 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-matches-v9",
-  "updatedAt": "2027-01-01T18:36:00+01:00",
-  "methodology": "Périmètre corrigé sur la date civile française Europe/Paris : matchs dont le coup d'envoi local tombe le 1er janvier, y compris les dernières rencontres du 31 décembre ET. Calendrier recoupé NBA.com et CBS Sports. Statuts blessures issus des derniers rapports NBA publiés disponibles pour chaque match ; heure de publication précisée dans injury/rationale. Moyennes joueurs saison 2026-27 publiées le 1er janvier. Les 20 derniers matchs complets et splits domicile/extérieur détaillés ne sont pas accessibles de manière homogène : ne pas inventer ces moyennes. Formes 5/10 rapportées uniquement lorsqu'une source les donne. Projections de score indicatives, lignes totales de marché externes non Winamax. Les matchs du 1er janvier ET démarrant après 00h00 à Paris appartiennent au 2 janvier local et sont exclus de ce flux.",
+  "version": "2027-01-01-matches-v10",
+  "updatedAt": "2027-01-01T19:45:00+01:00",
+  "methodology": "Six-match slate du vendredi 1er janvier 2027 en heure US, affiché en heure française. Les scores sont des projections indicatives recalées sur les totaux de marché publics consultés. Les statistiques joueurs sont des repères de projection publics, pas des moyennes saison certifiées. Les statuts sont à revérifier au dernier rapport officiel avant le coup d'envoi.",
   "sources": [
-    {
-      "label": "Calendrier NBA officiel — 1er janvier 2027",
-      "url": "https://www.nba.com/games?date=2027-01-01"
-    },
-    {
-      "label": "Calendrier détaillé CBS Sports — 1er janvier 2027",
-      "url": "https://www.cbssports.com/nba/schedule/20270101/"
-    },
-    {
-      "label": "Rapport officiel NBA blessures — 1er janvier 2027, 10:00 ET (16:00 Paris)",
-      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_10_00AM.pdf"
-    },
-    {
-      "label": "Moyennes joueurs 2026-27 actualisées au 1er janvier — données NBA.com",
-      "url": "https://court-kingz.com/nba/players"
-    },
-    {
-      "label": "Game notes Dallas-Houston — statistiques saison et confrontations",
-      "url": "https://www.nba.com/gamenotes/mavericks.pdf"
-    },
-    {
-      "label": "Cotes et lignes publiques NBA du 1er janvier",
-      "url": "https://freeodds.com/nba/"
-    },
-    {
-      "label": "Sixers-Bucks — statistiques saison, bilan et H2H",
-      "url": "https://basketball.realgm.com/nba/preview/2027-01-01/Philadelphia-at-Milwaukee/531000"
-    },
-    {
-      "label": "Spurs-Wizards — forme et contexte",
-      "url": "https://sports.yahoo.com/nba/articles/spurs-face-wizards-look-8th-070341175.html"
-    },
-    {
-      "label": "Celtics-Jazz — forme et contexte",
-      "url": "https://www.reuters.com/sports/basketball/after-perfect-december-celtics-aim-extend-streak-vs-jazz--flm-2027-01-01/"
-    },
-    {
-      "label": "Clippers-Raptors — forme et moyennes joueurs",
-      "url": "https://www.fubo.tv/news/nba/la-clippers-vs-toronto-raptors-where-to-watch-january-1-2027/"
-    },
-    {
-      "label": "Mavericks-Rockets — forme et moyennes joueurs",
-      "url": "https://www.fubo.tv/news/nba/dallas-mavericks-vs-houston-rockets-where-to-watch-january-1-2027/"
-    },
-    {
-      "label": "Calendrier NBA officiel — 31 décembre 2026",
-      "url": "https://www.nba.com/schedule/2026"
-    },
-    {
-      "label": "Nets-Kings — preview, forme et H2H",
-      "url": "https://www.netsdaily.com/nets-game-previews/118479/preview-nets-look-to-close-out-2026-on-a-strong-note-vs-kings-new-year"
-    },
-    {
-      "label": "Lakers-Pelicans — preview et blessures officielles",
-      "url": "https://www.nba.com/pelicans/news/pelicans-vs-lakers-injury-report-game-preview-12-31-2026"
-    },
-    {
-      "label": "Heat-Thunder — forme, blessures et calendrier",
-      "url": "https://www.nba.com/game/mia-vs-okc-0022600484"
-    },
-    {
-      "label": "Knicks-Suns — preview et confrontations",
-      "url": "https://www.nba.com/game/nyk-vs-phx-0022600485"
-    },
-    {
-      "label": "Rapports NBA blessures 31 décembre — Lakers/Pelicans, Heat/Thunder, Knicks/Suns, Nets/Kings",
-      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-31_09_30PM.pdf"
-    },
-    {
-      "label": "Lignes publiques — Nets-Kings, Lakers-Pelicans, Heat-Thunder, Knicks-Suns",
-      "url": "https://www.actionnetwork.com/nba"
-    }
+    "Programme NBA du 1er janvier 2027 : https://pronba.com/schedule/2027-01-01/",
+    "Références de totaux et projections joueurs publics : https://www.prizepicks.com/sport/nba?date=2027-01-01",
+    "Rapport officiel NBA blessures du 1er janvier 2027 : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_45PM.pdf"
   ],
   "matches": [
     {
-      "matchId": 7,
-      "time": "00:00",
-      "team1": "Brooklyn Nets",
-      "team2": "Sacramento Kings",
-      "score1": 111,
-      "score2": 108,
-      "total": 219,
-      "totalMarketReference": 224.5,
-      "injury": "Rapport NBA du 31 décembre 18:00 ET : Brooklyn — Nolan Traore OUT ; joueurs two-way/assignés également indisponibles. Sacramento — Leaky Black OUT, De'Andre Hunter OUT, Keegan Murray AVAILABLE ; Jonathan Mogbo et Sean Pedulla AVAILABLE. Statuts principaux à recontrôler au tip-off.",
-      "rationale": "Nets 12-21, Kings 4-27 ; Brooklyn a affiché un bilan de 7-6 en décembre, tandis que Sacramento a perdu cinq matchs de suite et n'a gagné que deux de ses 18 matchs à domicile. Les Kings viennent de perdre 128-85 contre Philadelphia et n'ont marqué que 11 points au premier quart-temps. Brooklyn sort de deux défaites au début de son déplacement. Ligne publique 224,5 ; projection 219, angle UNDER léger, confiance faible car pas de série homogène 20 matchs ni H2H récent solide vérifié.",
-      "recentForm": "Brooklyn 7-6 en décembre ; Sacramento 5 défaites consécutives, 2-16 à domicile. Dernier match Kings : défaite 128-85 contre Philly. Brooklyn vient de perdre 132-118 à Portland.",
-      "teams": [
-        {
-          "name": "Brooklyn Nets",
-          "players": [
-            {
-              "name": "Julius Randle",
-              "pts": 22.5,
-              "reb": 6.6,
-              "ast": 4.2,
-              "status": "NON VÉRIFIÉ"
-            }
-          ]
-        },
-        {
-          "name": "Sacramento Kings",
-          "players": [
-            {
-              "name": "Domantas Sabonis",
-              "pts": 14,
-              "reb": 12.5,
-              "ast": 4.4,
-              "status": "NON VÉRIFIÉ"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "matchId": 8,
-      "time": "02:00",
-      "team1": "Los Angeles Lakers",
-      "team2": "New Orleans Pelicans",
-      "score1": 119,
-      "score2": 107,
-      "total": 226,
-      "totalMarketReference": 226.5,
-      "injury": "Rapport NBA du 31 décembre 21:30 ET : Lakers — Ben Simmons OUT, Gabe Vincent OUT, Walker Kessler OUT (maladie), Cameron Carr AVAILABLE, Quentin Grimes AVAILABLE, Adou Thiero AVAILABLE. Pelicans — Zion Williamson OUT (dos), Herbert Jones OUT (cheville), Michael Porter Jr. OUT (maladie), Saddiq Bey AVAILABLE. Rapports de fin de journée ; recontrôler les statuts à l'heure locale.",
-      "rationale": "Lakers 25-8, Pelicans 8-27. Los Angeles est sur une série de cinq victoires à l'extérieur, vise une troisième victoire de suite et a gagné 11 confrontations directes consécutives contre New Orleans. Les Pelicans ont perdu neuf matchs de suite et viennent de jouer Detroit la veille (back-to-back). Luka Dončić est revenu mardi après deux matchs manqués et a marqué 40 points. LAL marque 116,9 points par match. Projection 119-107, total 226, presque identique à la ligne publique 226,5 : pas d'avantage net sur le total. La fatigue de New Orleans et l'absence de Zion/Herb Jones affaiblissent son attaque et sa défense.",
-      "recentForm": "Lakers 25-8, trois victoires visées d'affilée, huit succès sur dix. Pelicans 8-27 et neuf défaites consécutives. Pelicans en back-to-back après Detroit.",
-      "teams": [
-        {
-          "name": "Los Angeles Lakers",
-          "players": [
-            {
-              "name": "Luka Dončić",
-              "pts": 36.1,
-              "reb": 6.4,
-              "ast": 8,
-              "status": "AVAILABLE — retour récent, titularisation à confirmer"
-            }
-          ]
-        },
-        {
-          "name": "New Orleans Pelicans",
-          "players": [
-            {
-              "name": "Austin Reaves",
-              "pts": 25.7,
-              "reb": 4,
-              "ast": 5.5,
-              "status": "NON VÉRIFIÉ — lineup à confirmer"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "matchId": 9,
-      "time": "02:00",
-      "team1": "Miami Heat",
-      "team2": "Oklahoma City Thunder",
-      "score1": 113,
-      "score2": 115,
-      "total": 228,
-      "totalMarketReference": 229.5,
-      "injury": "Rapport NBA du 31 décembre 16:45 ET et actualisations : Miami — Tre Donaldson OUT, Vladislav Goldin OUT, Tim Hardaway Jr. OUT (maladie). Oklahoma City — Chet Holmgren OUT, Ajay Mitchell OUT, Thomas Sorber OUT, Cason Wallace OUT, Jalen Williams OUT. Jaylin Williams day-to-day à surveiller. Statuts de départ non confirmés.",
-      "rationale": "Miami 20-13 et Oklahoma City 19-14. Le Thunder a remporté huit de ses dix derniers matchs et quatre de suite ; Miami arrive sur quatre défaites consécutives. Le Heat avait gagné le premier duel 123-113 le 22 novembre. OKC reste privé de Chet Holmgren et Jalen Williams, ce qui réduit sa protection de cercle et sa création secondaire. Ligne publique 229,5 ; projection 228, faible avantage UNDER mais trop proche de la ligne. Le marché spread était OKC -2,5 et la ligne totale 229,5 chez FanDuel ; aucune cote Winamax vérifiée.",
-      "recentForm": "OKC 8-2 sur dix et quatre victoires de suite ; Miami quatre défaites consécutives. Premier H2H de saison : Miami 123-113.",
-      "teams": [
-        {
-          "name": "Miami Heat",
-          "players": [
-            {
-              "name": "Giannis Antetokounmpo",
-              "pts": 26.7,
-              "reb": 12.3,
-              "ast": 5.2,
-              "status": "NON VÉRIFIÉ — actif selon aperçu, confirmer lineup"
-            }
-          ]
-        },
-        {
-          "name": "Oklahoma City Thunder",
-          "players": [
-            {
-              "name": "Shai Gilgeous-Alexander",
-              "pts": 31.3,
-              "reb": 4,
-              "ast": 5.3,
-              "status": "NON VÉRIFIÉ — lineup à confirmer"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "matchId": 10,
-      "time": "03:00",
-      "team1": "New York Knicks",
-      "team2": "Phoenix Suns",
-      "score1": 109,
-      "score2": 106,
-      "total": 215,
-      "totalMarketReference": 214.5,
-      "injury": "Rapport NBA du 31 décembre 19:00 ET : Knicks — Jalen Brunson AVAILABLE, OG Anunoby OUT (orteil), Miles McBride OUT, Mohamed Diawara OUT, Landry Shamet OUT. Suns — Dillon Brooks OUT (genou), Koa Peat OUT (cheville), Mark Williams OUT (épaule). Phoenix n'avait pas soumis son rapport dans une version antérieure ; vérifier la dernière actualisation avant tip-off.",
-      "rationale": "Les deux équipes sont à 17-16. Les Knicks avaient perdu quatre matchs avant deux victoires de suite contre Brooklyn et Utah ; Phoenix a gagné contre Golden State et Philadelphia sur les deux premières rencontres de son homestand. Les deux équipes jouent leur deuxième match en deux soirs : fatigue significative, surtout pour New York après son déplacement à Utah. Ligne publique 214,5 (autres sources 212,5) ; projection 215, écart négligeable. Les absences de OG Anunoby et Dillon Brooks affectent les défenses extérieures. H2H récents consultés datent de 2025-26 et sont trop anciens pour peser fortement.",
-      "recentForm": "Knicks 2 victoires après 4 défaites ; Suns 2 victoires à domicile contre Golden State et Philadelphia. Deuxième match en deux soirs pour les deux équipes.",
-      "teams": [
-        {
-          "name": "New York Knicks",
-          "players": [
-            {
-              "name": "Jalen Brunson",
-              "pts": 25.6,
-              "reb": 3,
-              "ast": 6.1,
-              "status": "AVAILABLE"
-            }
-          ]
-        },
-        {
-          "name": "Phoenix Suns",
-          "players": [
-            {
-              "name": "Devin Booker",
-              "pts": 27.4,
-              "reb": 3.1,
-              "ast": 5.1,
-              "status": "NON VÉRIFIÉ — lineup à confirmer"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "matchId": 1,
+      "date": "2027-01-01",
       "time": "23:00",
       "team1": "San Antonio Spurs",
       "team2": "Washington Wizards",
@@ -243,19 +19,26 @@
       "score2": 106,
       "total": 217,
       "totalMarketReference": 217.5,
-      "injury": "Rapport officiel NBA du 01/01/2027 à 12:15 ET (18:15 Paris) : San Antonio a désormais soumis son rapport. OUT : Stephon Castle (repos), Julian Champagnie (repos), De'Aaron Fox (ischio-jambiers droits), Keldon Johnson (ischio-jambiers droits), Jayden Quaintance (chirurgie genou droit). Washington : Alex Sarr QUESTIONABLE (pouce droit), Will Riley QUESTIONABLE (migraine) ; Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (trade pending), Moses Moody (trade pending), Kristaps Porzingis (trade pending), Tristan Vukcevic et Jamir Watkins OUT. Aucune composition de départ officielle confirmée dans le rapport. Victor Wembanyama n'est pas listé comme absent dans cette édition, mais cela ne vaut pas confirmation de titularisation.",
-      "rationale": "Projection révisée après publication du rapport officiel NBA du 1er janvier à 12:15 ET (18:15 Paris) : San Antonio 111-106, total 217. L'absence confirmée de De'Aaron Fox, Stephon Castle et Keldon Johnson retire une part importante de création, de portage de balle et de scoring aux Spurs ; la projection offensive est donc abaissée par rapport à 114 points. Alex Sarr reste QUESTIONABLE côté Washington, ce qui entretient une incertitude sur la protection du cercle. Aucun cinq de départ officiel n'est confirmé à cette heure. Projection indicative, confiance faible à moyenne ; ne pas valider le handicap -12,5 sans nouvelle information et prix vérifié.",
-      "recentForm": "San Antonio : 7 victoires de suite, 13-1 en décembre. Washington : dernier résultat connu défaite 113-100 contre Toronto. Echantillon 5/10 détaillé non consolidé. Le coup d'envoi est bien le 1er janvier à 23h en France.",
+      "injury": "Rapport officiel NBA consulté à 12:15 ET (18:15 Paris) : OUT San Antonio — Stephon Castle, Julian Champagnie, De'Aaron Fox, Keldon Johnson, Jayden Quaintance. Washington — Alex Sarr QUESTIONABLE (pouce droit), Will Riley QUESTIONABLE ; Justin Champagnie, Kyshawn George, Anthony Gill, Tristan Vukcevic, Jamir Watkins OUT ; autres statuts de transaction à confirmer. Wembanyama non listé OUT dans ce rapport, titularisation à confirmer.",
+      "rationale": "Projection indicative 111-106 (217 points), proche du total public de référence 217,5. La création offensive de San Antonio est diminuée par les absences de Fox, Castle et Keldon Johnson. L'incertitude sur Alex Sarr pèse sur la défense intérieure de Washington. Confiance moyenne-faible ; ne pas considérer le score comme une certitude.",
+      "recentForm": "San Antonio reste sur une série positive selon les données consultées ; la rotation est fortement affectée par les absences.",
       "teams": [
         {
           "name": "San Antonio Spurs",
           "players": [
             {
               "name": "Victor Wembanyama",
-              "pts": 31.7,
-              "reb": 12.6,
+              "pts": 29.5,
+              "reb": 11.5,
               "ast": 2.9,
-              "status": "NON LISTÉ DANS LE RAPPORT NBA 12:15 ET — aucune confirmation explicite AVAILABLE ni titularisation"
+              "status": "Projection publique : 29,5 PTS / 11,5 REB — statut de participation à reconfirmer"
+            },
+            {
+              "name": "Dylan Harper",
+              "pts": 19.5,
+              "reb": 3.5,
+              "ast": 4.5,
+              "status": "Projection publique points : 19,5 — rôle accru attendu, titulaire à confirmer"
             }
           ]
         },
@@ -263,11 +46,288 @@
           "name": "Washington Wizards",
           "players": [
             {
+              "name": "Trae Young",
+              "pts": 20.5,
+              "reb": 3,
+              "ast": 7.5,
+              "status": "Projection publique passes : 7,5 — disponibilité à confirmer"
+            },
+            {
               "name": "Alex Sarr",
               "pts": 11.1,
-              "reb": 6.1,
+              "reb": 7,
               "ast": 1.5,
-              "status": "QUESTIONABLE — pouce droit"
+              "status": "QUESTIONABLE — pouce droit ; projection conditionnelle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": 2,
+      "date": "2027-01-02",
+      "time": "01:30 (2 janv.)",
+      "team1": "Orlando Magic",
+      "team2": "Detroit Pistons",
+      "score1": 103,
+      "score2": 108,
+      "total": 211,
+      "totalMarketReference": 211.5,
+      "injury": "Rapport officiel consulté : Detroit — Cade Cunningham OUT (genou droit), John Collins OUT (cheville gauche). Orlando : rapport d'équipe à vérifier ; Paolo Banchero et Franz Wagner annoncés absents dans le rapport précédemment consulté. Confirmer les statuts juste avant le match.",
+      "rationale": "Projection indicative Orlando 103 – Detroit 108, total 211, proche du repère public 211,5. L'absence de Cunningham réduit la création de Detroit ; les absences offensives d'Orlando expliquent une projection plus basse. Confiance faible à moyenne, sous réserve du rapport final.",
+      "recentForm": "Projection recalée sur le total public 211,5 et les absences déjà annoncées ; forme récente détaillée non consolidée.",
+      "teams": [
+        {
+          "name": "Orlando Magic",
+          "players": [
+            {
+              "name": "Desmond Bane",
+              "pts": 18.5,
+              "reb": 3.5,
+              "ast": 3.5,
+              "status": "Projection publique points : 18,5 — statut à confirmer"
+            },
+            {
+              "name": "Jalen Suggs",
+              "pts": 14.5,
+              "reb": 3.5,
+              "ast": 5,
+              "status": "Projection publique passes : 5,0 — statut à confirmer"
+            }
+          ]
+        },
+        {
+          "name": "Detroit Pistons",
+          "players": [
+            {
+              "name": "Isaiah Joe",
+              "pts": 15.5,
+              "reb": 2.5,
+              "ast": 2,
+              "status": "Projection publique points : 15,5 — minutes à confirmer"
+            },
+            {
+              "name": "Jalen Duren",
+              "pts": 14.5,
+              "reb": 7,
+              "ast": 2,
+              "status": "Projection publique rebonds : 7,0 — statut à confirmer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": 3,
+      "date": "2027-01-02",
+      "time": "01:30 (2 janv.)",
+      "team1": "LA Clippers",
+      "team2": "Toronto Raptors",
+      "score1": 104,
+      "score2": 115,
+      "total": 219,
+      "totalMarketReference": 220.5,
+      "injury": "Rapport officiel consulté : Toronto — Scottie Barnes OUT, Trayce Jackson-Davis OUT, Kawhi Leonard OUT ; Jakob Poeltl QUESTIONABLE (côtes), Immanuel Quickley QUESTIONABLE (doigt). Rapport des Clippers non soumis dans le rapport consulté ; vérifier les statuts finaux.",
+      "rationale": "Projection indicative Clippers 104 – Toronto 115, total 219, légèrement sous le total public de référence 220,5. Toronto est favori dans les projections publiques, mais les statuts de Quickley et Poeltl peuvent modifier la distribution des minutes et des responsabilités.",
+      "recentForm": "Total de référence public 220,5 ; projection prudente sous réserve de la composition confirmée.",
+      "teams": [
+        {
+          "name": "LA Clippers",
+          "players": [
+            {
+              "name": "James Harden",
+              "pts": 20.5,
+              "reb": 5.5,
+              "ast": 7.5,
+              "status": "Projection indicative passes : 7,5 — statut à confirmer"
+            },
+            {
+              "name": "Darius Garland",
+              "pts": 16.5,
+              "reb": 2.5,
+              "ast": 6,
+              "status": "Projection publique indicative — statut et minutes à confirmer"
+            }
+          ]
+        },
+        {
+          "name": "Toronto Raptors",
+          "players": [
+            {
+              "name": "RJ Barrett",
+              "pts": 23.5,
+              "reb": 5.5,
+              "ast": 3.5,
+              "status": "Projection publique points : 23,5 — statut à confirmer"
+            },
+            {
+              "name": "Immanuel Quickley",
+              "pts": 17.5,
+              "reb": 3.5,
+              "ast": 7,
+              "status": "QUESTIONABLE — doigt droit ; projection conditionnelle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": 4,
+      "date": "2027-01-02",
+      "time": "02:00 (2 janv.)",
+      "team1": "Philadelphia 76ers",
+      "team2": "Milwaukee Bucks",
+      "score1": 118,
+      "score2": 111,
+      "total": 229,
+      "totalMarketReference": 229.5,
+      "injury": "Rapport officiel 12:45 ET : les statuts complets de ce match doivent être reconfirmés dans le rapport final. Les projections joueurs publiques identifient Maxey, Embiid, Giannis, Kel'el Ware et Tyler Herro parmi les principaux marchés ; disponibilité à contrôler avant match.",
+      "rationale": "Projection indicative Philadelphia 118 – Milwaukee 111, total 229, très proche du repère public 229,5. Le total élevé reflète les projections offensives publiques ; incertitude sur les rotations et les statuts joueurs, confiance faible à moyenne.",
+      "recentForm": "Total public de référence 229,5 ; aucune conclusion de pari sans validation des effectifs.",
+      "teams": [
+        {
+          "name": "Philadelphia 76ers",
+          "players": [
+            {
+              "name": "Tyrese Maxey",
+              "pts": 23.5,
+              "reb": 3.5,
+              "ast": 5.5,
+              "status": "Projection publique points : 23,5 — disponibilité à confirmer"
+            },
+            {
+              "name": "Joel Embiid",
+              "pts": 21.5,
+              "reb": 8.5,
+              "ast": 3.5,
+              "status": "Projection publique points : 21,5 et rebonds : 8,5 — disponibilité à confirmer"
+            }
+          ]
+        },
+        {
+          "name": "Milwaukee Bucks",
+          "players": [
+            {
+              "name": "Giannis Antetokounmpo",
+              "pts": 30.5,
+              "reb": 11.5,
+              "ast": 6,
+              "status": "Projection indicative points : 30,5 — disponibilité à confirmer"
+            },
+            {
+              "name": "Kel'el Ware",
+              "pts": 10.5,
+              "reb": 10,
+              "ast": 1.5,
+              "status": "Projection publique rebonds : 10,0 — minutes à confirmer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": 5,
+      "date": "2027-01-02",
+      "time": "02:30 (2 janv.)",
+      "team1": "Dallas Mavericks",
+      "team2": "Houston Rockets",
+      "score1": 104,
+      "score2": 116,
+      "total": 220,
+      "totalMarketReference": 219.5,
+      "injury": "Rapport officiel consulté précédemment : Dallas — Cooper Flagg et Daniel Gafford DOUBTFUL ; Kyrie Irving, Dereck Lively II et PJ Washington OUT. Houston — Tari Eason QUESTIONABLE. Vérifier la dernière édition du rapport avant le coup d'envoi.",
+      "rationale": "Projection indicative Dallas 104 – Houston 116, total 220, quasi aligné sur le repère public 219,5. Les absences de Dallas dans la raquette et sur les postes créateurs favorisent Houston ; risque de match à sens unique.",
+      "recentForm": "Repère public 219,5 ; projection sensible aux confirmations de Flagg, Gafford et Eason.",
+      "teams": [
+        {
+          "name": "Dallas Mavericks",
+          "players": [
+            {
+              "name": "Cooper Flagg",
+              "pts": 30,
+              "reb": 6.8,
+              "ast": 8.4,
+              "status": "Projection publique indicative : 30,0 PTS — DOUBTFUL dans le rapport précédemment consulté"
+            },
+            {
+              "name": "Morez Johnson Jr.",
+              "pts": 9.5,
+              "reb": 7.5,
+              "ast": 1,
+              "status": "Projection publique rebonds : 7,5 — rôle/minutes à confirmer"
+            }
+          ]
+        },
+        {
+          "name": "Houston Rockets",
+          "players": [
+            {
+              "name": "Alperen Sengun",
+              "pts": 22.5,
+              "reb": 8.5,
+              "ast": 6.5,
+              "status": "Projection publique : 22,5 PTS / 8,5 REB / 6,5 AST"
+            },
+            {
+              "name": "Kevin Durant",
+              "pts": 20.5,
+              "reb": 5.5,
+              "ast": 4,
+              "status": "Projection publique points : 20,5 — statut à confirmer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": 6,
+      "date": "2027-01-02",
+      "time": "03:30 (2 janv.)",
+      "team1": "Boston Celtics",
+      "team2": "Utah Jazz",
+      "score1": 116,
+      "score2": 110,
+      "total": 226,
+      "totalMarketReference": 226.5,
+      "injury": "Rapport officiel NBA 12:45 ET : Boston — Marcus Smart QUESTIONABLE (maladie), Devin Carter DOUBTFUL (poignet), Mitchell Robinson QUESTIONABLE (repos), Jayson Tatum QUESTIONABLE (repos). Utah — Ace Bailey OUT, Josh Green OUT, Jaxson Hayes OUT, Chucky Hepburn QUESTIONABLE, Harrison Ingram QUESTIONABLE, Jusuf Nurkic OUT, Darryn Peterson OUT.",
+      "rationale": "Projection indicative Boston 116 – Utah 110, total 226, proche du repère public 226,5. Boston est favori dans les projections publiques, mais Tatum et plusieurs joueurs sont incertains : projection à réviser dès confirmation des cinq majeurs.",
+      "recentForm": "Total public de référence 226,5 ; risque de révision important selon le statut de Tatum et les rotations.",
+      "teams": [
+        {
+          "name": "Boston Celtics",
+          "players": [
+            {
+              "name": "Jayson Tatum",
+              "pts": 27.5,
+              "reb": 7,
+              "ast": 4.5,
+              "status": "QUESTIONABLE — repos ; projection conditionnelle"
+            },
+            {
+              "name": "Jaylen Brown",
+              "pts": 23.5,
+              "reb": 5.5,
+              "ast": 3.5,
+              "status": "Projection indicative points : 23,5 — statut à confirmer"
+            }
+          ]
+        },
+        {
+          "name": "Utah Jazz",
+          "players": [
+            {
+              "name": "Keyonte George",
+              "pts": 18,
+              "reb": 4.2,
+              "ast": 7.5,
+              "status": "Projection publique passes : 7,5 — statut à confirmer"
+            },
+            {
+              "name": "Walker Kessler",
+              "pts": 12.5,
+              "reb": 9.5,
+              "ast": 1.5,
+              "status": "Projection indicative rebonds : 9,5 — statut à confirmer"
             }
           ]
         }
