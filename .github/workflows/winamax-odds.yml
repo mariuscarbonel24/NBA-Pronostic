@@ -118,7 +118,7 @@ jobs:
             eventCount: events.length,
             events
           };
-          fs.writeFileSync('winamax-odds.json', JSON.stringify(output, null, 2) + '\n');
+          fs.writeFileSync('winamax-odds.json', JSON.stringify(output) + '\n');
           console.log('Published feed prepared:', events.length, 'events,', events.reduce((n, e) => n + e.markets.length, 0), 'markets.');
           NODE
 
