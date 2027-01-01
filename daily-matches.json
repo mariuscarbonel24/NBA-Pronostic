@@ -1,36 +1,44 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-matches-v2",
-  "updatedAt": "2027-01-01T12:56:00+01:00",
-  "methodology": "Rapport partiel fondé sur les statistiques d'équipe saison et 10 derniers matchs publiées au 01/01/2027. Projection simple : moyenne pondérée à 50 % entre (attaque saison + défense adverse)/2 et (attaque sur 10 matchs + défense adverse sur 10 matchs)/2 ; scores arrondis. L'échantillon exact des 20 derniers matchs, les cinq derniers matchs, le pace, les confrontations directes récentes, les splits domicile/extérieur détaillés, les compositions confirmées et les tendances récentes individuelles n'ont pas pu être vérifiés de façon fiable dans les sources consultées. Les joueurs affichés sont des joueurs à surveiller, pas des titulaires confirmés. Les lignes sont des références publiques hors Winamax.",
+  "version": "2027-01-01-matches-v3",
+  "updatedAt": "2027-01-01T15:03:00+01:00",
+  "methodology": "Actualisation à 15h03 heure de Paris. Projections indicatives reprises et recoupées avec le modèle DRatings (points projetés par équipe), les ratings offensifs/défensifs et bilans sur 10 matchs publiés par MySyndicate (données au 29-30 décembre), le tableau de lignes publiques actualisé à 08:49 ET et le rapport officiel NBA de blessures de 08:45 ET (14:45 Paris). Les statistiques des 20 derniers matchs, le pace détaillé, les splits domicile/extérieur complets et les lineups confirmés ne sont pas tous vérifiables : ne pas traiter ces projections comme certitudes. Les prix de marché ne remplacent pas une vérification finale des cotes dans Winamax.",
   "sources": [
     {
-      "label": "Calendrier NBA officiel 2026-27 par date",
-      "url": "https://cdn.nba.com/manage/2026/08/2026-27-NBA-Regular-Season-Schedule-By-Date-1.pdf"
+      "label": "Calendrier NBA officiel — 1er janvier 2027",
+      "url": "https://www.nba.com/schedule?cal=January"
     },
     {
-      "label": "NBA injury report officiel du 1 janvier 2027, 05:15 ET",
-      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_05_15AM.pdf"
+      "label": "Rapport officiel NBA blessures — 1er janvier 2027, 08:45 ET (14:45 Paris)",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_08_45AM.pdf"
     },
     {
-      "label": "Statistiques équipes NBA 2026-27 et forme sur 10 matchs, relevé du 1 janvier",
-      "url": "https://bisyssports.com/en/nba/stats"
+      "label": "Projections de score par équipe — DRatings, matchs du 1er janvier",
+      "url": "https://www.dratings.com/predictor/nba-basketball-predictions/completed/10"
     },
     {
-      "label": "Moyennes joueurs NBA 2026-27 PTS/REB/AST, actualisées le 1 janvier",
-      "url": "https://court-kingz.com/nba/players"
+      "label": "Ratings attaque/défense et forme des équipes — MySyndicate, données au 29-30 décembre",
+      "url": "https://www.mysyndicate.io/nba/2027-01-01"
     },
     {
-      "label": "Cotes publiques NBA – lignes totales de référence du 1 janvier",
+      "label": "Lignes publiques NBA — tableau actualisé à 08:49 ET",
       "url": "https://freeodds.com/nba/"
     },
     {
-      "label": "Rockets-Mavericks : ligne totale publique",
-      "url": "https://www.fanduel.com/research/rockets-vs-mavericks-prediction-nba-odds-spread-best-bets-for-1-1-2027"
+      "label": "Cotes Winamax et marchés de score — comparateur SportyTrader (Wizards-Spurs)",
+      "url": "https://www.sportytrader.com/cotes/washington-wizards-san-antonio-spurs-8741915/"
     },
     {
-      "label": "Calendrier du jour recoupé",
-      "url": "https://www.cbssports.com/nba/schedule/20270101/"
+      "label": "Cotes Winamax et marchés de score — comparateur SportyTrader (Houston-Dallas)",
+      "url": "https://www.sportytrader.com/cotes/houston-rockets-dallas-mavericks-8741919/"
+    },
+    {
+      "label": "Cotes Winamax et marchés de score — comparateur SportyTrader (Utah-Boston)",
+      "url": "https://www.sportytrader.com/cotes/utah-jazz-boston-celtics-8741920/"
+    },
+    {
+      "label": "Cotes Winamax — Detroit-Orlando",
+      "url": "https://www.sportytrader.com/pronostics/detroit-pistons-orlando-magic-397765/"
     }
   ],
   "matches": [
@@ -40,11 +48,11 @@
       "team1": "San Antonio Spurs",
       "team2": "Washington Wizards",
       "score1": 114,
-      "score2": 104,
-      "total": 218,
+      "score2": 108,
+      "total": 222,
       "totalMarketReference": 217.5,
-      "injury": "Rapport officiel vérifié à 11:15 heure de Paris (05:15 ET) : Spurs NON VÉRIFIÉ / rapport non soumis. Wizards : Alex Sarr QUESTIONABLE (pouce), Will Riley QUESTIONABLE (migraine), Anthony Davis OUT (not with team), Kyshawn George OUT, Justin Champagnie OUT, Tristan Vukcevic OUT, Jamir Watkins OUT. Les sources secondaires signalent aussi plusieurs absences Spurs, mais elles ne sont pas confirmées dans le rapport officiel consulté. Compositions officielles : NON VÉRIFIÉES.",
-      "rationale": "Projection 218 contre une référence publique 217,5 : écart trop faible pour soutenir un OVER/UNDER. San Antonio a une excellente défense saison (104,3 encaissés) et sur 10 matchs (99,0), mais arrive après un match le 31 décembre : back-to-back confirmé par le calendrier. Les absences déclarées de Washington réduisent les options de rotation. Données disponibles : saison et 10 matchs, pas les 20 derniers ; H2H récent et pace non vérifiés. Total : pas de pari recommandé.",
+      "injury": "Rapport NBA officiel de 08:45 ET / 14:45 Paris : San Antonio NON SOUMIS (statuts individuels non confirmés). Washington : Alex Sarr QUESTIONABLE (pouce droit), Will Riley QUESTIONABLE (migraine), Anthony Davis OUT (non avec l'équipe), Kyshawn George OUT, Justin Champagnie OUT, Tristan Vukcevic OUT, Jamir Watkins OUT. Fox signalé OUT par l'aperçu d'avant-match secondaire, non confirmé dans le rapport officiel consulté. Lineups : NON CONFIRMÉS.",
+      "rationale": "Projection de référence DRatings : 113,9–108,0, total 221,9 ; estimation arrondie 114–108. Ligne publique de référence 217,5, écart modèle d'environ +4,4 points vers OVER. San Antonio est à 9-1 sur ses dix derniers selon le relevé disponible, mais joue un back-to-back et un troisième match en quatre jours ; Washington sort d'une journée de repos. L'absence de Sarr, s'il est finalement OUT, affaiblirait encore Washington. Le rapport Spurs n'est pas soumis et le modèle ne donne qu'un avantage modéré sur le total : OVER à surveiller, pas un pari prioritaire.",
       "teams": [
         {
           "name": "San Antonio Spurs",
@@ -77,12 +85,12 @@
       "time": "01:30 (2 janv.)",
       "team1": "Orlando Magic",
       "team2": "Detroit Pistons",
-      "score1": 110,
-      "score2": 109,
-      "total": 219,
-      "totalMarketReference": 210.5,
-      "injury": "Rapport officiel vérifié à 11:15 heure de Paris : Orlando NON VÉRIFIÉ / rapport non soumis. Detroit : Cade Cunningham OUT (genou), John Collins OUT (cheville). Des sources secondaires indiquent d'autres absences à Orlando, mais elles ne sont pas toutes confirmées par le rapport officiel consulté. Compositions officielles : NON VÉRIFIÉES.",
-      "rationale": "Projection 219 contre une référence publique 210,5, écart théorique favorable à l'OVER. Prudence élevée : les rapports officiels d'Orlando ne sont pas soumis et l'absence de Cunningham modifie fortement la création de Detroit. Les moyennes saison sont 109,1 marqués/107,8 encaissés pour Orlando et 111,3/107,6 pour Detroit ; forme sur 10 : Orlando 110,8/104,7, Detroit 111,8/112,3. Échantillon 20, pace, H2H récent et splits détaillés non vérifiés. Marché OVER à étudier seulement après confirmation des rotations.",
+      "score1": 103,
+      "score2": 110,
+      "total": 213,
+      "totalMarketReference": 211.5,
+      "injury": "Rapport officiel NBA 08:45 ET : Orlando NON SOUMIS. Detroit : Cade Cunningham OUT (tendinopathie genou droit), John Collins OUT (cheville gauche), Taurean Prince OUT (arthroscopie genou droit). Sources secondaires signalent Paolo Banchero et Franz Wagner absents, mais leur statut n'apparaît pas encore dans le rapport officiel consulté. Lineups : NON CONFIRMÉS.",
+      "rationale": "Projection DRatings : Orlando 103,3 – Detroit 109,6, total 212,9 ; ligne publique 211,5, avantage théorique OVER d'environ 1,4 point seulement. Orlando reste sur un succès 135-110 à Indiana, mais Banchero et Wagner sont signalés absents ; Cade Cunningham est OUT côté Detroit. Bilans sur les dix derniers : Orlando 6-4, Detroit 5-5 selon le relevé au 30 décembre. La faible marge modèle/marché et les absences rendent le match trop incertain pour un ticket.",
       "teams": [
         {
           "name": "Orlando Magic",
@@ -115,12 +123,12 @@
       "time": "01:30 (2 janv.)",
       "team1": "LA Clippers",
       "team2": "Toronto Raptors",
-      "score1": 109,
+      "score1": 107,
       "score2": 113,
-      "total": 222,
-      "totalMarketReference": 217.5,
-      "injury": "Rapport officiel vérifié à 11:15 heure de Paris : Clippers NON VÉRIFIÉ / rapport non soumis. Toronto : Scottie Barnes OUT (genou), Kawhi Leonard OUT (genou), Trayce Jackson-Davis OUT (cheville), Jakob Poeltl QUESTIONABLE (côtes), Immanuel Quickley QUESTIONABLE (doigt). Compositions officielles : NON VÉRIFIÉES.",
-      "rationale": "Projection 222 contre référence publique 217,5, mais les absences de Barnes et Leonard diminuent fortement le scoring/création de Toronto et le statut de Quickley/Poeltl reste incertain. Clippers saison 109,1 marqués/116,8 encaissés ; sur 10 matchs 108,2/120,0. Raptors 110,4/110,9 ; sur 10 matchs 103,6/108,9. L'OVER théorique repose sur la défense récente des Clippers, mais les pertes offensives des Raptors rendent la projection instable. Pas de pari avant lineups.",
+      "total": 220,
+      "totalMarketReference": 218.5,
+      "injury": "Rapport officiel NBA 08:45 ET : Clippers NON SOUMIS. Toronto : Scottie Barnes OUT (genou droit), Kawhi Leonard OUT (chirurgie genou gauche), Trayce Jackson-Davis OUT (cheville gauche), Jakob Poeltl QUESTIONABLE (côtes), Immanuel Quickley QUESTIONABLE (doigt droit). Lineups : NON CONFIRMÉS.",
+      "rationale": "Projection DRatings : Clippers 107,2 – Toronto 113,1, total 220,3 ; référence publique 218,5, écart d'environ +1,8. Les Clippers sont à 1-9 sur les dix derniers matchs et disputent un back-to-back ; Toronto est à 4-6 et a bénéficié de deux jours de repos. Toutefois, Barnes et Leonard sont OUT et Quickley/Poeltl QUESTIONABLE : le profil offensif de Toronto est très différent selon les disponibilités. Pas de pari avant lineups confirmés.",
       "teams": [
         {
           "name": "LA Clippers",
@@ -153,12 +161,12 @@
       "time": "02:00 (2 janv.)",
       "team1": "Philadelphia 76ers",
       "team2": "Milwaukee Bucks",
-      "score1": 115,
+      "score1": 117,
       "score2": 109,
-      "total": 224,
-      "totalMarketReference": 226.5,
-      "injury": "Rapport officiel vérifié à 11:15 heure de Paris : Philadelphia : Kentavious Caldwell-Pope QUESTIONABLE (orteil), VJ Edgecombe QUESTIONABLE (dos), Ariel Hukporti OUT (Achille). Milwaukee NON VÉRIFIÉ / rapport non soumis. Compositions officielles : NON VÉRIFIÉES.",
-      "rationale": "Projection 224 contre référence publique 226,5, léger biais UNDER mais marge faible. Philadelphia marque 111,7 et encaisse 111,8 sur la saison ; sur 10 matchs 108,8/112,9. Milwaukee marque 108,6 et encaisse 119,8 ; sur 10 matchs 103,8/119,1. La défense de Milwaukee ouvre une porte à Philly, mais son attaque récente est faible et les statuts de rotation ne sont pas complets. H2H récent et pace non vérifiés : pas de sélection solide.",
+      "total": 226,
+      "totalMarketReference": 228.5,
+      "injury": "Rapport officiel NBA 08:45 ET : Philadelphia : Kentavious Caldwell-Pope QUESTIONABLE (orteil gauche), VJ Edgecombe QUESTIONABLE (contusion lombaire), Ariel Hukporti OUT (rupture tendon d'Achille). Milwaukee NON SOUMIS. Lineups : NON CONFIRMÉS.",
+      "rationale": "Projection DRatings : Philadelphia 117,2 – Milwaukee 108,5, total 225,7 ; ligne publique à 228,5 après une hausse d'environ 4 points par rapport à l'ouverture. Écart modèle d'environ -2,8 points vers UNDER. Milwaukee a perdu ses dix derniers matchs dans le relevé disponible et n'a qu'un jour de repos ; Philadelphia est à 4-6 sur les dix derniers. L'UNDER est un angle à surveiller, mais l'absence du rapport Milwaukee et la hausse de marché créent une incertitude importante.",
       "teams": [
         {
           "name": "Philadelphia 76ers",
@@ -191,12 +199,12 @@
       "time": "02:30 (2 janv.)",
       "team1": "Dallas Mavericks",
       "team2": "Houston Rockets",
-      "score1": 114,
-      "score2": 113,
-      "total": 227,
-      "totalMarketReference": 220.5,
-      "injury": "Rapport officiel vérifié à 11:15 heure de Paris : Dallas : Cooper Flagg DOUBTFUL (contusion bras), Daniel Gafford DOUBTFUL (genou), Kyrie Irving OUT (gestion genou), Jett Howard OUT, Tobi Lawal OUT, P.J. Washington OUT, Dereck Lively II OUT, Caleb Martin DOUBTFUL. Houston : Tari Eason QUESTIONABLE (bandelette ilio-tibiale), Julian Phillips OUT. Compositions officielles : NON VÉRIFIÉES.",
-      "rationale": "Projection 227 contre référence publique 220,5, écart théorique vers OVER. Houston affiche 117,2 points marqués/109,9 encaissés sur la saison et 114,4/111,7 sur 10 matchs. Dallas 114,5/111,4 et 120,7/110,1 sur 10 matchs. Les absences majeures de Dallas rendent l'attaque difficile à estimer ; Flagg et Gafford sont DOUBTFUL. Le total est sensible aux minutes et à la disponibilité des remplaçants : pas de ticket sans confirmation.",
+      "score1": 109,
+      "score2": 117,
+      "total": 226,
+      "totalMarketReference": 221.5,
+      "injury": "Rapport officiel NBA 08:45 ET : Dallas : Cooper Flagg DOUBTFUL (contusion bras droit), Daniel Gafford DOUBTFUL (entorse genou gauche), Kyrie Irving OUT (gestion genou gauche), Dereck Lively II OUT (chirurgie pied), P.J. Washington OUT, Caleb Martin DOUBTFUL (cheville gauche), Jett Howard et Tobi Lawal OUT. Houston : Tari Eason QUESTIONABLE (bandelette ilio-tibiale), Julian Phillips OUT. Lineups : NON CONFIRMÉS.",
+      "rationale": "Projection DRatings : Dallas 109,2 – Houston 117,2, total 226,4 ; ligne publique de référence 221,5, écart modèle +4,9 vers OVER. Dallas reste sur cinq victoires et a trois jours de repos, mais le grand nombre d'absents, surtout Flagg/Gafford DOUBTFUL et Lively/Kyrie/P.J. Washington OUT, peut fortement changer le profil du match. Houston est solide à domicile mais arrive avec trois défaites de suite. Le modèle ne doit pas être pris au pied de la lettre tant que les minutes et rotations de Dallas ne sont pas confirmées : marché FUN uniquement, voire à éviter si Flagg et Gafford sont OUT.",
       "teams": [
         {
           "name": "Dallas Mavericks",
@@ -229,12 +237,12 @@
       "time": "03:30 (2 janv.)",
       "team1": "Boston Celtics",
       "team2": "Utah Jazz",
-      "score1": 119,
-      "score2": 110,
-      "total": 229,
-      "totalMarketReference": 225.5,
-      "injury": "Rapport officiel vérifié à 11:15 heure de Paris : Boston : Jayson Tatum QUESTIONABLE (repos), Mitchell Robinson QUESTIONABLE (repos), Devin Carter DOUBTFUL (poignet). Utah : Ace Bailey OUT (hanche), Josh Green OUT (cheville), Jaxson Hayes OUT (genou), Jusuf Nurkic OUT (pied/talon), Darryn Peterson OUT (adducteur) ; joueurs two-way/questionables également listés. Compositions officielles : NON VÉRIFIÉES.",
-      "rationale": "Projection 229 contre référence publique 225,5, biais OVER léger mais très dépendant du statut de Tatum et du rythme. Boston marque 114,2 et encaisse 103,6 ; sur 10 matchs 121,1/105,9. Utah 111,7/117,3 ; sur 10 matchs 117,2/123,3. L'attaque récente de Boston est forte et la défense récente d'Utah permissive, mais l'absence possible de Tatum peut déplacer la projection de plusieurs points. Aucun pari avant confirmation.",
+      "score1": 116,
+      "score2": 108,
+      "total": 224,
+      "totalMarketReference": 226.5,
+      "injury": "Rapport officiel NBA 08:45 ET : Boston : Jayson Tatum QUESTIONABLE (repos), Mitchell Robinson QUESTIONABLE (repos), Devin Carter DOUBTFUL (poignet droit). Utah : Ace Bailey OUT (hanche droite), Josh Green OUT (cheville droite), Jaxson Hayes OUT (tendinite genou gauche), Jusuf Nurkic OUT (gestion pied/talon), Darryn Peterson OUT ; joueurs two-way également QUESTIONABLE. Lineups : NON CONFIRMÉS.",
+      "rationale": "Projection DRatings : Boston 116,1 – Utah 107,6, total 223,7 ; ligne publique 226,5, avantage théorique UNDER d'environ 2,8 points. Boston est à 10-0 sur les dix derniers matchs selon le relevé disponible, Utah à 4-6 ; les Celtics ont remporté treize matchs de suite selon l'avant-match. La ligne totale a toutefois progressé d'environ 3 points depuis l'ouverture. L'UNDER 227,5 est un marché à étudier, surtout si Tatum est absent ou limité ; son statut QUESTIONABLE reste le principal risque.",
       "teams": [
         {
           "name": "Boston Celtics",
