@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-matches-v7",
-  "updatedAt": "2027-01-01T17:20:00+01:00",
+  "version": "2027-01-01-matches-v8",
+  "updatedAt": "2027-01-01T17:25:00+01:00",
   "methodology": "Périmètre corrigé sur la date civile française Europe/Paris : matchs dont le coup d'envoi local tombe le 1er janvier, y compris les dernières rencontres du 31 décembre ET. Calendrier recoupé NBA.com et CBS Sports. Statuts blessures issus des derniers rapports NBA publiés disponibles pour chaque match ; heure de publication précisée dans injury/rationale. Moyennes joueurs saison 2026-27 publiées le 1er janvier. Les 20 derniers matchs complets et splits domicile/extérieur détaillés ne sont pas accessibles de manière homogène : ne pas inventer ces moyennes. Formes 5/10 rapportées uniquement lorsqu'une source les donne. Projections de score indicatives, lignes totales de marché externes non Winamax. Les matchs du 1er janvier ET démarrant après 00h00 à Paris appartiennent au 2 janvier local et sont exclus de ce flux.",
   "sources": [
     {
@@ -126,7 +126,7 @@
       "score2": 107,
       "total": 226,
       "totalMarketReference": 226.5,
-      "injury": "Rapport NBA du 31 décembre 21:30 ET : Lakers — Ben Simmons OUT, Gabe Vincent OUT, Walker Kessler OUT (maladie), Cameron Carr AVAILABLE, Quentin Grimes AVAILABLE, Adou Thiero AVAILABLE. Pelicans — Zion Williamson OUT (dos), Herbert Jones OUT (cheville), Michael Porter Jr. OUT (maladie), Saddiq Bey AVAILABLE. Rapport de fin de journée ; recontrôler les statuts à l'heure locale.",
+      "injury": "Rapport NBA du 31 décembre 21:30 ET : Lakers — Ben Simmons OUT, Gabe Vincent OUT, Walker Kessler OUT (maladie), Cameron Carr AVAILABLE, Quentin Grimes AVAILABLE, Adou Thiero AVAILABLE. Pelicans — Zion Williamson OUT (dos), Herbert Jones OUT (cheville), Michael Porter Jr. OUT (maladie), Saddiq Bey AVAILABLE. Rapports de fin de journée ; recontrôler les statuts à l'heure locale.",
       "rationale": "Lakers 25-8, Pelicans 8-27. Los Angeles est sur une série de cinq victoires à l'extérieur, vise une troisième victoire de suite et a gagné 11 confrontations directes consécutives contre New Orleans. Les Pelicans ont perdu neuf matchs de suite et viennent de jouer Detroit la veille (back-to-back). Luka Dončić est revenu mardi après deux matchs manqués et a marqué 40 points. LAL marque 116,9 points par match. Projection 119-107, total 226, presque identique à la ligne publique 226,5 : pas d'avantage net sur le total. La fatigue de New Orleans et l'absence de Zion/Herb Jones affaiblissent son attaque et sa défense.",
       "recentForm": "Lakers 25-8, trois victoires visées d'affilée, huit succès sur dix. Pelicans 8-27 et neuf défaites consécutives. Pelicans en back-to-back après Detroit.",
       "teams": [
@@ -146,11 +146,11 @@
           "name": "New Orleans Pelicans",
           "players": [
             {
-              "name": "Michael Porter Jr.",
-              "pts": 19,
-              "reb": 6.9,
-              "ast": 1.9,
-              "status": "OUT — maladie"
+              "name": "Austin Reaves",
+              "pts": 25.7,
+              "reb": 4,
+              "ast": 5.5,
+              "status": "NON VÉRIFIÉ — lineup à confirmer"
             }
           ]
         }
