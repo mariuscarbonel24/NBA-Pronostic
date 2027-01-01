@@ -1,0 +1,22 @@
+{
+  "date": "2027-01-01",
+  "version": "2027-01-01-football-v1",
+  "updatedAt": "2027-01-01T16:48:00+01:00",
+  "bookmaker": "Winamax France",
+  "status": "Onglet Football activé. Première sélection quotidienne à publier après analyse des grandes affiches.",
+  "methodology": "Ne retenir que les rencontres à fort intérêt sportif et disposant de données suffisantes. Priorités : Premier League, Ligue 1, Serie A, Saudi Pro League (notamment Al-Nassr, Al-Hilal, Al-Ittihad et Al-Ahli), grandes compétitions UEFA, Liga, Bundesliga et coupes majeures. Ligue 2 uniquement pour les affiches à enjeu particulier. Ne jamais remplir artificiellement la liste.",
+  "competitions": [
+    "Premier League",
+    "Ligue 1",
+    "Ligue 2 (affiches à fort enjeu uniquement)",
+    "Serie A",
+    "Saudi Pro League",
+    "Ligue des champions UEFA",
+    "Europa League",
+    "Liga",
+    "Bundesliga",
+    "Grandes coupes nationales"
+  ],
+  "sources": [],
+  "matches": []
+}
