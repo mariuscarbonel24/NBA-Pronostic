@@ -723,8 +723,8 @@ $('matches').innerHTML=orderedMatches.length?orderedMatches.map(({m,index})=>{
  const teams=a?(a.teams||[]):[];
  const homeTeam=teams.find(team=>team.name===homeName)||teams.find(team=>team.name===a?.team2)||teams[1];
  const awayTeam=teams.find(team=>team.name===awayName)||teams.find(team=>team.name===a?.team1)||teams[0];
- const renderTeam=team=>team?`<div class="analysis-team"><div class="team-side-label">DOMICILE</div><b>${esc(team.name)}</b>${(team.players||[]).map(p=>`<div class="player-stat"><div><strong>${esc(p.name)}</strong><small>${esc(p.status||'Statut à vérifier')}</small></div><div class="player-numbers"><b>${Number(p.pts).toFixed(1)}</b> PTS<br>${Number(p.reb).toFixed(1)} REB · ${Number(p.ast).toFixed(1)} AST</div></div>`).join('')}</div>`:'<div class="analysis-team"><b>Statistiques indisponibles</b></div>';
- const renderAwayTeam=team=>team?`<div class="analysis-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(team.name)}</b>${(team.players||[]).map(p=>`<div class="player-stat"><div><strong>${esc(p.name)}</strong><small>${esc(p.status||'Statut à vérifier')}</small></div><div class="player-numbers"><b>${Number(p.pts).toFixed(1)}</b> PTS<br>${Number(p.reb).toFixed(1)} REB · ${Number(p.ast).toFixed(1)} AST</div></div>`).join('')}</div>`:'<div class="analysis-team"><b>Statistiques indisponibles</b></div>';
+ const renderTeam=team=>team?`<div class="analysis-team home-team"><div class="team-side-label home">DOMICILE</div><b>${esc(team.name)}</b>${(team.players||[]).map(p=>`<div class="player-stat"><div><strong>${esc(p.name)}</strong><small>${esc(p.status||'Statut à vérifier')}</small></div><div class="player-numbers"><span class="stat-metric stat-points"><b>${Number(p.pts).toFixed(1)}</b><small>PTS</small></span><span class="stat-metric stat-rebounds"><b>${Number(p.reb).toFixed(1)}</b><small>REB</small></span><span class="stat-metric stat-assists"><b>${Number(p.ast).toFixed(1)}</b><small>AST</small></span></div></div>`).join('')}</div>`:'<div class="analysis-team home-team"><div class="team-side-label home">DOMICILE</div><b>Statistiques indisponibles</b></div>';
+ const renderAwayTeam=team=>team?`<div class="analysis-team away-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(team.name)}</b>${(team.players||[]).map(p=>`<div class="player-stat"><div><strong>${esc(p.name)}</strong><small>${esc(p.status||'Statut à vérifier')}</small></div><div class="player-numbers"><span class="stat-metric stat-points"><b>${Number(p.pts).toFixed(1)}</b><small>PTS</small></span><span class="stat-metric stat-rebounds"><b>${Number(p.reb).toFixed(1)}</b><small>REB</small></span><span class="stat-metric stat-assists"><b>${Number(p.ast).toFixed(1)}</b><small>AST</small></span></div></div>`).join('')}</div>`:'<div class="analysis-team away-team"><div class="team-side-label away">EXTÉRIEUR</div><b>Statistiques indisponibles</b></div>';
  return `<article class="card game-card" data-match-id="${Number(m.id)}"><div class="match"><div><div class="game-time">📅 ${esc(projectionDateLabel(m))} · 🕒 ${esc(String(m.time||'Horaire à confirmer').replace(/\s*\([^)]*\)/,'').trim())}</div><b>${esc(homeName)} <span class="versus">vs</span> ${esc(awayName)}</b><div class="muted">${esc(m.status||'À confirmer')}</div></div><button class="btn" data-edit-match="${index}">Gérer</button></div>${a?`<div class="analysis-projection"><div><small>Total projeté</small><strong>${Number(a.total).toFixed(0)} pts</strong></div><div><small>Score indicatif</small><strong>${Number(a.score2)} – ${Number(a.score1)}</strong></div><div><small>Total marché repère</small><strong>${Number(a.totalMarketReference).toFixed(1)}</strong></div></div><div class="muted small">Moyennes saison 2026-27 par match : PTS · REB · AST.</div><div class="analysis-teams">${renderTeam(homeTeam)}${renderAwayTeam(awayTeam)}</div><div class="injury-note"><b>Disponibilités :</b> ${esc(a.injury||'À vérifier avant le match.')}</div><p class="muted small">${esc(a.rationale||'Projection indicative, non garantie.')}</p>`:`<div class="analysis-projection"><div><small>Projection totale</small><strong>— pts</strong></div></div><div class="analysis-teams"><div class="analysis-team"><div class="team-side-label">DOMICILE</div><b>${esc(homeName)}</b></div><div class="analysis-team"><div class="team-side-label away">EXTÉRIEUR</div><b>${esc(awayName)}</b></div></div><p class="muted">Pas encore de projection chargée pour ce match.</p>`}<p class="muted small">Scores réellement saisis : ${m.a==null||m.b==null?'aucun':esc(m.a)+' – '+esc(m.b)}</p></article>`;
 }).join(''):'<div class="empty">Tous les matchs projetés sont terminés. Les nouvelles projections apparaîtront dès leur actualisation.</div>';
 $('ticketPanels').innerHTML=state.tickets.map(renderTicket).join('');
@@ -1795,6 +1795,44 @@ body.dark-mode.app-shell .chart-current strong{color:#f4f7fb!important}
  body.app-shell .chart-dashboard.chart-expanded #chartSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.app-shell .chart-dashboard.chart-expanded .chart-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+</style>
+
+
+<style id="courtside-team-stat-colors-v62">
+/* Distinction nette entre les deux équipes et code couleur constant des statistiques. */
+body.app-shell #matches .analysis-team{position:relative;overflow:hidden;padding:13px 11px 11px;border-width:1.5px;border-top-width:4px;box-shadow:0 5px 15px rgba(20,35,55,.055)}
+body.app-shell #matches .analysis-team.home-team{background:linear-gradient(155deg,#edf5ff 0%,#f8fbff 76%)!important;border-color:#c3d9f5!important;border-top-color:#3979d8!important}
+body.app-shell #matches .analysis-team.away-team{background:linear-gradient(155deg,#eafaf7 0%,#f7fdfc 76%)!important;border-color:#b9e5dc!important;border-top-color:#159b88!important}
+body.app-shell #matches .analysis-team.home-team>b{color:#245ca8!important}
+body.app-shell #matches .analysis-team.away-team>b{color:#087b6c!important}
+body.app-shell #matches .team-side-label.home{background:#d9eaff!important;color:#245ca8!important}
+body.app-shell #matches .team-side-label.away{background:#d3f3eb!important;color:#087b6c!important}
+body.app-shell #matches .analysis-team .player-stat{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 0;border-top:1px solid rgba(95,120,150,.2)!important}
+body.app-shell #matches .analysis-team .player-stat>div:first-child{min-width:0}
+body.app-shell #matches .analysis-team .player-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;white-space:normal;line-height:1.1;text-align:center}
+body.app-shell #matches .stat-metric{display:flex;align-items:baseline;justify-content:center;gap:3px;min-width:0;padding:7px 3px;border-radius:8px;font-variant-numeric:tabular-nums}
+body.app-shell #matches .stat-metric b{font-size:14px!important;font-weight:900!important;letter-spacing:-.025em}
+body.app-shell #matches .stat-metric small{font-size:8px!important;font-weight:850!important;letter-spacing:.035em}
+body.app-shell #matches .stat-points{background:#fff0df;color:#b9570b!important}
+body.app-shell #matches .stat-rebounds{background:#dff7f2;color:#087f72!important}
+body.app-shell #matches .stat-assists{background:#f0e9ff;color:#7041b5!important}
+body.app-shell #matches .analysis-projection>div{background:linear-gradient(145deg,#fff3e5,#fffaf4)!important;border-color:#f1d2b2!important}
+body.app-shell #matches .analysis-projection small{color:#a35415!important}
+body.app-shell #matches .analysis-projection strong{color:#c45c0a!important}
+body.dark-mode.app-shell #matches .analysis-team.home-team{background:linear-gradient(155deg,#162b43 0%,#192838 76%)!important;border-color:#315783!important;border-top-color:#6da8ff!important}
+body.dark-mode.app-shell #matches .analysis-team.away-team{background:linear-gradient(155deg,#15352f 0%,#192b2d 76%)!important;border-color:#28675d!important;border-top-color:#48cbb4!important}
+body.dark-mode.app-shell #matches .analysis-team.home-team>b{color:#a9ccff!important}
+body.dark-mode.app-shell #matches .analysis-team.away-team>b{color:#8de6d6!important}
+body.dark-mode.app-shell #matches .team-side-label.home{background:#25466b!important;color:#b8d7ff!important}
+body.dark-mode.app-shell #matches .team-side-label.away{background:#1e5148!important;color:#a6f0e3!important}
+body.dark-mode.app-shell #matches .analysis-team .player-stat{border-color:rgba(185,205,225,.19)!important}
+body.dark-mode.app-shell #matches .stat-points{background:#49301f;color:#ffbd83!important}
+body.dark-mode.app-shell #matches .stat-rebounds{background:#17443f;color:#83e5d7!important}
+body.dark-mode.app-shell #matches .stat-assists{background:#38294f;color:#d0b4ff!important}
+body.dark-mode.app-shell #matches .analysis-projection>div{background:linear-gradient(145deg,#302619,#261f1b)!important;border-color:#6b4828!important}
+body.dark-mode.app-shell #matches .analysis-projection small{color:#f3bd83!important}
+body.dark-mode.app-shell #matches .analysis-projection strong{color:#ffb36b!important}
+@media(max-width:520px){body.app-shell #matches .analysis-team{padding:11px 9px 9px}body.app-shell #matches .analysis-team .player-numbers{gap:4px}body.app-shell #matches .stat-metric{padding:7px 2px;gap:2px}body.app-shell #matches .stat-metric b{font-size:13px!important}body.app-shell #matches .stat-metric small{font-size:7px!important}}
 </style>
 
 </body></html>
