@@ -800,7 +800,7 @@ function footballMarketClass(market){
  if(/but|goal|over|under|plus de|moins de|total/.test(value))return 'football-market-goals';
  return 'football-market-neutral';
 }
-function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v79 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v80 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -1134,13 +1134,16 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
  if(metric==='balance'){maxValue=Math.max.apply(null,rangeValues);const pad=Math.max(2,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
  else{const pad=Math.max(1,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
  if(!Number.isFinite(minValue)||!Number.isFinite(maxValue)||maxValue<=minValue){minValue=0;maxValue=1;}
- const W=900,H=chartExpanded?610:360,L=22,R=22,T=18,B=42,plotW=W-L-R,plotH=H-T-B;
+ const W=900,H=chartExpanded?760:500,L=92,R=28,T=28,B=52,plotW=W-L-R,plotH=H-T-B;
  const slot=plotW/chartBuckets.length;
  const x=index=>L+slot*(index+.5);
  const y=value=>T+(maxValue-value)*(plotH/(maxValue-minValue));
  activeChartInteraction={buckets:chartBuckets,values:values.slice(),capitalValues:capitalValues.slice(),minValue,maxValue,W,H,L,R,T,B,metric,dateDetail,renderDetail:bucket=>renderChartDetail(bucket,dateDetail,metricTitle,unit,rangeSettledBets,rangeLabel,chartBuckets)};
- const yTicks=[0,0.5,1].map(i=>minValue+(maxValue-minValue)*i);
- const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="currentColor" stroke-opacity=".09" stroke-width="1.5"/>').join('');
+ const yTicks=[0,0.25,0.5,0.75,1].map(i=>minValue+(maxValue-minValue)*i);
+ const yAxisUnit=metric==='bets'?'pari(s)':'€';
+ const yTickLabel=value=>metric==='bets'?String(Math.round(value)):money(value);
+ const yGrid=yTicks.map(value=>'<line x1="'+L+'" y1="'+y(value).toFixed(1)+'" x2="'+(W-R)+'" y2="'+y(value).toFixed(1)+'" stroke="currentColor" stroke-opacity=".12" stroke-width="1.5"/><text x="'+(L-14)+'" y="'+(y(value)+5).toFixed(1)+'" text-anchor="end" font-size="17" font-weight="750" fill="currentColor" fill-opacity=".72">'+esc(yTickLabel(value))+'</text>').join('')+
+  '<text x="12" y="'+(T+2)+'" text-anchor="start" font-size="13" font-weight="850" fill="currentColor" fill-opacity=".62">'+yAxisUnit+'</text>';
  const zeroY=y(0);
  let series='';
  const chartLineColor=metric==='balance'?(values[values.length-1]>=values[0]?'#42cf91':'#ff6975'):(metric==='results'?(values[values.length-1]>=values[0]?'#42cf91':'#ff6975'):'#71a9bd');
@@ -2809,5 +2812,10 @@ body.app-shell .chart-current-meta strong{margin:0!important}
 <style id="courtside-chart-scrub-label-v79">
 body.app-shell .chart-current-meta>#chartCurrentDelta{justify-self:end!important;text-align:right!important;width:100%!important;margin-left:auto!important}
 body.app-shell .chart-detail-head>span{display:none!important}
+</style>
+<style id="courtside-chart-axis-v80">
+body.app-shell .chart-canvas{min-height:0!important;padding:8px 4px 2px!important}
+body.app-shell .chart-canvas svg{width:100%!important;height:auto!important;display:block!important;overflow:visible!important}
+@media(max-width:520px){body.app-shell .chart-canvas{padding:8px 0 2px!important}}
 </style>
 </body></html>
