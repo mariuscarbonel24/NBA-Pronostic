@@ -1,12 +1,13 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-matches-v10",
-  "updatedAt": "2027-01-01T19:45:00+01:00",
-  "methodology": "Six-match slate du vendredi 1er janvier 2027 en heure US, affiché en heure française. Les scores sont des projections indicatives recalées sur les totaux de marché publics consultés. Les statistiques joueurs sont des repères de projection publics, pas des moyennes saison certifiées. Les statuts sont à revérifier au dernier rapport officiel avant le coup d'envoi.",
+  "version": "2027-01-01-matches-v11",
+  "updatedAt": "2027-01-01T20:36:00+01:00",
+  "methodology": "Six-match slate du vendredi 1er janvier 2027 en heure US, affiché en heure française. Les scores sont des projections indicatives recalées sur les totaux de marché publics consultés. Les statistiques joueurs sont des repères de projection publics, pas des moyennes saison certifiées. Les statuts sont à revérifier au dernier rapport officiel avant le coup d'envoi. Mise à jour à 20:36 Paris d'après le rapport officiel NBA 14:00 ET (20:00 Paris). Les compositions restent projetées/non confirmées dans les sources consultées ; projections révisées uniquement à titre prudent lorsque des absences majeures supplémentaires sont confirmées.",
   "sources": [
     "Programme NBA du 1er janvier 2027 : https://pronba.com/schedule/2027-01-01/",
     "Références de totaux et projections joueurs publics : https://www.prizepicks.com/sport/nba?date=2027-01-01",
-    "Rapport officiel NBA blessures du 1er janvier 2027 : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_45PM.pdf"
+    "Rapport officiel NBA blessures du 1er janvier 2027 : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_45PM.pdf",
+    "Rapport officiel NBA blessures 01/01/2027 14:00 ET (20:00 Paris) : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_00PM.pdf"
   ],
   "matches": [
     {
@@ -15,12 +16,12 @@
       "time": "23:00",
       "team1": "San Antonio Spurs",
       "team2": "Washington Wizards",
-      "score1": 111,
-      "score2": 106,
-      "total": 217,
+      "score1": 110,
+      "score2": 104,
+      "total": 214,
       "totalMarketReference": 217.5,
-      "injury": "Rapport officiel NBA consulté à 12:15 ET (18:15 Paris) : OUT San Antonio — Stephon Castle, Julian Champagnie, De'Aaron Fox, Keldon Johnson, Jayden Quaintance. Washington — Alex Sarr QUESTIONABLE (pouce droit), Will Riley QUESTIONABLE ; Justin Champagnie, Kyshawn George, Anthony Gill, Tristan Vukcevic, Jamir Watkins OUT ; autres statuts de transaction à confirmer. Wembanyama non listé OUT dans ce rapport, titularisation à confirmer.",
-      "rationale": "Projection indicative 111-106 (217 points), proche du total public de référence 217,5. La création offensive de San Antonio est diminuée par les absences de Fox, Castle et Keldon Johnson. L'incertitude sur Alex Sarr pèse sur la défense intérieure de Washington. Confiance moyenne-faible ; ne pas considérer le score comme une certitude.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : San Antonio OUT — Stephon Castle, Julian Champagnie, De'Aaron Fox, Keldon Johnson, Jayden Quaintance. Washington OUT — Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (transaction), Moses Moody (transaction), Kristaps Porzingis (transaction), Tristan Vukcevic, Jamir Watkins. Will Riley QUESTIONABLE (migraine), Alex Sarr QUESTIONABLE (pouce droit). Aucun AVAILABLE/PROBABLE confirmé pour les joueurs majeurs. Compositions non confirmées ; Wembanyama non listé OUT.",
+      "rationale": "Projection prudente 110-104 (214), inférieure au total de référence public 217,5 après confirmation des absences majeures de San Antonio et des incertitudes de Washington. Le rôle offensif de Wembanyama/Harper/Vassell augmente, mais sans cinq officiel ni cote Winamax actualisée, confiance faible.",
       "recentForm": "San Antonio reste sur une série positive selon les données consultées ; la rotation est fortement affectée par les absences.",
       "teams": [
         {
@@ -69,12 +70,12 @@
       "time": "01:30 (2 janv.)",
       "team1": "Orlando Magic",
       "team2": "Detroit Pistons",
-      "score1": 103,
-      "score2": 108,
-      "total": 211,
+      "score1": 98,
+      "score2": 106,
+      "total": 204,
       "totalMarketReference": 211.5,
-      "injury": "Rapport officiel consulté : Detroit — Cade Cunningham OUT (genou droit), John Collins OUT (cheville gauche). Orlando : rapport d'équipe à vérifier ; Paolo Banchero et Franz Wagner annoncés absents dans le rapport précédemment consulté. Confirmer les statuts juste avant le match.",
-      "rationale": "Projection indicative Orlando 103 – Detroit 108, total 211, proche du repère public 211,5. L'absence de Cunningham réduit la création de Detroit ; les absences offensives d'Orlando expliquent une projection plus basse. Confiance faible à moyenne, sous réserve du rapport final.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Orlando OUT — Paolo Banchero (cheville droite), Franz Wagner (cheville gauche), Goga Bitadze, Jonathan Isaac, Izaiyah Nelson, Noah Penda. Detroit OUT — Cade Cunningham (genou droit), John Collins (cheville gauche), Taurean Prince ; Elijah Harkless et Ugonna Onyenso OUT (G League/two-way). Aucun statut PROBABLE/AVAILABLE majeur confirmé. Cinq de départ non confirmé.",
+      "rationale": "Projection provisoire révisée à 98-106 (204) en raison des absences confirmées de Paolo Banchero et Franz Wagner, en plus de Cade Cunningham. Forte incertitude sur les créateurs et la rotation ; ne pas exploiter le total sans ligne Winamax et compositions.",
       "recentForm": "Projection recalée sur le total public 211,5 et les absences déjà annoncées ; forme récente détaillée non consolidée.",
       "teams": [
         {
@@ -123,12 +124,12 @@
       "time": "01:30 (2 janv.)",
       "team1": "LA Clippers",
       "team2": "Toronto Raptors",
-      "score1": 104,
-      "score2": 115,
-      "total": 219,
+      "score1": 101,
+      "score2": 111,
+      "total": 212,
       "totalMarketReference": 220.5,
-      "injury": "Rapport officiel consulté : Toronto — Scottie Barnes OUT, Trayce Jackson-Davis OUT, Kawhi Leonard OUT ; Jakob Poeltl QUESTIONABLE (côtes), Immanuel Quickley QUESTIONABLE (doigt). Rapport des Clippers non soumis dans le rapport consulté ; vérifier les statuts finaux.",
-      "rationale": "Projection indicative Clippers 104 – Toronto 115, total 219, légèrement sous le total public de référence 220,5. Toronto est favori dans les projections publiques, mais les statuts de Quickley et Poeltl peuvent modifier la distribution des minutes et des responsabilités.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Clippers OUT — Darius Garland (gestion cheville gauche), Bradley Beal, Nick Martinelli, Baba Miller, Jordan Miller. Toronto OUT — Scottie Barnes, Trayce Jackson-Davis, Tyreke Key, Kawhi Leonard. QUESTIONABLE — Jakob Poeltl (côtes), Immanuel Quickley (doigt). Aucun AVAILABLE/PROBABLE majeur confirmé. Cinq non confirmé.",
+      "rationale": "Projection révisée prudemment à 101-111 (212) après confirmation de Darius Garland OUT et des absences persistantes de Barnes/Leonard. Toronto conserve des incertitudes majeures sur Quickley et Poeltl. Écart au total public important mais données de rotation insuffisantes ; confiance faible.",
       "recentForm": "Total de référence public 220,5 ; projection prudente sous réserve de la composition confirmée.",
       "teams": [
         {
@@ -177,12 +178,12 @@
       "time": "02:00 (2 janv.)",
       "team1": "Philadelphia 76ers",
       "team2": "Milwaukee Bucks",
-      "score1": 118,
-      "score2": 111,
-      "total": 229,
+      "score1": 116,
+      "score2": 108,
+      "total": 224,
       "totalMarketReference": 229.5,
-      "injury": "Rapport officiel 12:45 ET : les statuts complets de ce match doivent être reconfirmés dans le rapport final. Les projections joueurs publiques identifient Maxey, Embiid, Giannis, Kel'el Ware et Tyler Herro parmi les principaux marchés ; disponibilité à contrôler avant match.",
-      "rationale": "Projection indicative Philadelphia 118 – Milwaukee 111, total 229, très proche du repère public 229,5. Le total élevé reflète les projections offensives publiques ; incertitude sur les rotations et les statuts joueurs, confiance faible à moyenne.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Philadelphia QUESTIONABLE — Kentavious Caldwell-Pope (orteil gauche), VJ Edgecombe (contusion lombaire) ; OUT — Ariel Hukporti. Milwaukee OUT — Jaime Jaquez Jr. (cheville), Kyle Kuzma (oblique droit), Myles Turner (genou droit), Kam Jones (G League) ; QUESTIONABLE — Ryan Rollins (spasmes lombaires). Rapport Bucks précédemment non soumis, désormais publié. Cinq de départ non confirmé.",
+      "rationale": "Projection provisoire 116-108 (224), revue à la baisse avec les absences confirmées de Kyle Kuzma et Myles Turner et l'incertitude sur Rollins. Les statuts de KCP et Edgecombe restent QUESTIONABLE. Total inférieur au repère 229,5 mais sans prix Winamax vérifié.",
       "recentForm": "Total public de référence 229,5 ; aucune conclusion de pari sans validation des effectifs.",
       "teams": [
         {
@@ -231,12 +232,12 @@
       "time": "02:30 (2 janv.)",
       "team1": "Dallas Mavericks",
       "team2": "Houston Rockets",
-      "score1": 104,
-      "score2": 116,
-      "total": 220,
+      "score1": 100,
+      "score2": 114,
+      "total": 214,
       "totalMarketReference": 219.5,
-      "injury": "Rapport officiel consulté précédemment : Dallas — Cooper Flagg et Daniel Gafford DOUBTFUL ; Kyrie Irving, Dereck Lively II et PJ Washington OUT. Houston — Tari Eason QUESTIONABLE. Vérifier la dernière édition du rapport avant le coup d'envoi.",
-      "rationale": "Projection indicative Dallas 104 – Houston 116, total 220, quasi aligné sur le repère public 219,5. Les absences de Dallas dans la raquette et sur les postes créateurs favorisent Houston ; risque de match à sens unique.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Dallas DOUBTFUL — Cooper Flagg (contusion bras droit), Daniel Gafford (entorse genou gauche), Caleb Martin (contusion cheville gauche) ; OUT — Kyrie Irving, Dereck Lively II, PJ Washington, Jett Howard, Tobi Lawal. Houston QUESTIONABLE — Tari Eason (bandelette ilio-tibiale gauche), Marcus Smart (maladie) ; OUT — Quadir Copeland, Julian Phillips. Cinq non confirmé.",
+      "rationale": "Projection provisoire 100-114 (214), révisée à la baisse côté Dallas après confirmation de PJ Washington OUT et Flagg/Gafford/Caleb Martin DOUBTFUL. Houston a Eason et Smart QUESTIONABLE. Avantage Houston théorique, mais statut final et cinq de départ indispensables.",
       "recentForm": "Repère public 219,5 ; projection sensible aux confirmations de Flagg, Gafford et Eason.",
       "teams": [
         {
@@ -285,12 +286,12 @@
       "time": "03:30 (2 janv.)",
       "team1": "Boston Celtics",
       "team2": "Utah Jazz",
-      "score1": 116,
-      "score2": 110,
-      "total": 226,
+      "score1": 113,
+      "score2": 108,
+      "total": 221,
       "totalMarketReference": 226.5,
-      "injury": "Rapport officiel NBA 12:45 ET : Boston — Marcus Smart QUESTIONABLE (maladie), Devin Carter DOUBTFUL (poignet), Mitchell Robinson QUESTIONABLE (repos), Jayson Tatum QUESTIONABLE (repos). Utah — Ace Bailey OUT, Josh Green OUT, Jaxson Hayes OUT, Chucky Hepburn QUESTIONABLE, Harrison Ingram QUESTIONABLE, Jusuf Nurkic OUT, Darryn Peterson OUT.",
-      "rationale": "Projection indicative Boston 116 – Utah 110, total 226, proche du repère public 226,5. Boston est favori dans les projections publiques, mais Tatum et plusieurs joueurs sont incertains : projection à réviser dès confirmation des cinq majeurs.",
+      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Boston DOUBTFUL — Devin Carter (poignet droit) ; QUESTIONABLE — Mitchell Robinson (repos), Jayson Tatum (repos). Utah OUT — Ace Bailey, Josh Green, Jaxson Hayes, Jusuf Nurkic, Darryn Peterson ; AVAILABLE — Jonas Aidoo et Chucky Hepburn ; QUESTIONABLE — Harrison Ingram. Les statuts Aidoo/Hepburn sont des joueurs two-way/G League, impact limité. Cinq de départ non confirmé.",
+      "rationale": "Projection conditionnelle 113-108 (221). Tatum reste QUESTIONABLE dans le rapport officiel de 14:00 ET ; aucune confirmation de retour ou d'absence définitive. Utah a plusieurs OUT mais les deux AVAILABLE listés sont des joueurs two-way. Recalcul final suspendu aux titulaires et à Tatum.",
       "recentForm": "Total public de référence 226,5 ; risque de révision important selon le statut de Tatum et les rotations.",
       "teams": [
         {
