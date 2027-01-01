@@ -1,50 +1,172 @@
 {
   "date": "2027-01-01",
   "version": "2027-01-01-football-v2",
-  "updatedAt": "2027-01-01T17:26:00+01:00",
+  "updatedAt": "2027-01-01T16:55:00+01:00",
   "bookmaker": "Winamax France",
-  "status": "Grande affiche du 1er janvier identifiée : Al-Nassr–Al-Hilal, coup d'envoi prévu à 17:30 heure française. 365Scores affiche des XI de départ et des absents, mais aucune confirmation officielle du club/ligue ni cote Winamax vérifiée n'a été obtenue dans cette actualisation. Aucun pari football ajouté aux tickets.",
-  "methodology": "Ne retenir que les rencontres à fort intérêt sportif et disposant de données suffisantes. Priorités : Premier League, Ligue 1, Serie A, Saudi Pro League (notamment Al-Nassr, Al-Hilal, Al-Ittihad et Al-Ahli), grandes compétitions UEFA, Liga, Bundesliga et coupes majeures. Ligue 2 uniquement pour les affiches à enjeu particulier. Ne jamais remplir artificiellement la liste.",
+  "status": "Deux affiches majeures vérifiées. Cotes Winamax non accessibles en vérification directe : aucun pari ne doit être considéré comme confirmé. Les analyses de marché restent indicatives et aucune sélection n'est injectée artificiellement dans les tickets.",
+  "methodology": "Programme vérifié sur les calendriers disponibles. Analyses basées sur forme récente, statistiques de saison et prévisions indépendantes. Les séries complètes de 10 à 15 matchs, xG et compositions officielles ne sont pas disponibles de manière fiable pour chaque affiche : signalé comme limite. Heure française Europe/Paris.",
   "competitions": [
     "Premier League",
-    "Ligue 1",
-    "Ligue 2 (affiches à fort enjeu uniquement)",
-    "Serie A",
-    "Saudi Pro League",
-    "Ligue des champions UEFA",
-    "Europa League",
-    "Liga",
-    "Bundesliga",
-    "Grandes coupes nationales"
+    "Saudi Pro League"
   ],
   "sources": [
     {
-      "label": "Calendrier officiel Saudi Pro League — journée 17",
+      "label": "Calendrier football — 1er janvier 2027, The Guardian",
+      "url": "https://www.theguardian.com/football/fixtures/2027/Jan/01"
+    },
+    {
+      "label": "Programme officiel Saudi Pro League — journée 17",
       "url": "https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf"
     },
     {
-      "label": "Al-Nassr–Al-Hilal : informations de match et XI rapportés par 365Scores",
-      "url": "https://www.365scores.com/football/match/saudi-league-649/al-hilal-riyadh-al-nassr-fc-riyadh-5457-7549-649"
+      "label": "Preview Al-Nassr–Al-Hilal, Sports Mole",
+      "url": "https://www.sportsmole.co.uk/football/al-nassr/preview/al-nassr-vs-al-hilal-prediction-team-news-lineups_612115.html"
     },
     {
-      "label": "Reuters — retour de Simone Inzaghi avant le derby, 1er janvier 2027",
-      "url": "https://www.reuters.com/sports/soccer/al-hilal-coach-inzaghi-returns-after-emergency-surgery-ahead-of-riyadh-derby-2027-01-01/"
+      "label": "Modèle probabiliste Al-Nassr–Al-Hilal",
+      "url": "https://www.sportsmole.co.uk/football/saudi-pro-league/al-nassr-vs-al-hilal_game_264189.html"
+    },
+    {
+      "label": "Reuters — retour de Simone Inzaghi avant le derby",
+      "url": "https://www.reuters.com/sports/soccer/al-hilal-coach-inzaghi-returns-after-emergency-surgery-ahead-riyadh-derby-2027-01-01/"
+    },
+    {
+      "label": "Preview Leeds–Everton, Sports Mole",
+      "url": "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/preview/leeds-vs-everton-prediction-team-news-lineups_612101.html"
+    },
+    {
+      "label": "Opta stats / xG Leeds–Everton, Sportsbook Review",
+      "url": "https://www.sportsbookreview.com/picks/soccer/leeds-vs-everton-prediction-odds-picks-premier-league-jan-1-2027/"
+    },
+    {
+      "label": "Leeds–Everton team news et forme, Racing Post",
+      "url": "https://www.racingpost.com/sport/football-tips/premier-league/leeds-vs-everton-betting-tips-predictions-team-news-odds-bet-builder-aNahk5a24uQd/"
     }
   ],
   "matches": [
     {
-      "matchId": "2027-01-01-SPL-AlNassr-AlHilal",
-      "competition": "Saudi Pro League · Journée 17",
+      "matchId": "football-20270101-alnassr-alhilal",
+      "competition": "Saudi Pro League — journée 17",
       "kickoff": "17:30",
       "home": "Al-Nassr",
       "away": "Al-Hilal",
-      "status": "Coup d'envoi imminent selon le calendrier officiel. XI publiés par 365Scores, confirmation officielle non vérifiée.",
-      "projectedScore": "Non recalculé",
-      "projectedGoals": null,
-      "rationale": "Derby de Riyad avec enjeu direct en tête du championnat : Reuters indique qu'Al-Hilal mène Al-Nassr de trois points. Le calendrier officiel Saudi Pro League fixe le match au 1er janvier à 19:30 heure saoudienne, soit 17:30 à Paris. Les XI de départ rapportés par 365Scores sont disponibles, mais les informations de composition n'ont pas été confirmées par un canal officiel consulté. Aucune cote Winamax en direct n'a été vérifiée ; aucun marché n'est donc recommandé dans cette actualisation.",
-      "injuries": "Al-Nassr : absences rapportées Ângelo, Nawaf Boushal, Abdulelah Al-Amri, Iñigo Martínez et Kingsley Coman. Al-Hilal : Salem Al-Dawsari apparaît sur le banc dans le XI rapporté. XI 365Scores : Al-Nassr Bento ; Salem Al-Najdi, Awad Aman, Mohamed Simakan, Samu Costa/Rakan Al-Ghamdi, Cristiano Ronaldo, Sadio Mané, João Félix, Abdullah Al-Hamdan, Ayman Yahya. Al-Hilal Bono ; Theo Hernández, Hassan Al-Tambakti, Kalidou Koulibaly, Mohammed Mahzari ; Milinković-Savić, Rúben Neves, Mohamed Kanno ; Ollie Watkins, Crysencio Summerville, Gabriel Martinelli. Source de composition secondaire, pas une confirmation officielle.",
-      "markets": [],
-      "playerMarkets": []
+      "status": "Pré-match — compositions à confirmer",
+      "projectedScore": "1-2",
+      "projectedGoals": 3,
+      "rationale": "Derby au sommet : Al-Nassr 2e avec 40 points après 16 matchs, Al-Hilal leader avec 43 points. Al-Nassr a gagné ses huit matchs de championnat à domicile ; Al-Hilal a pris 22 points sur 24 à l'extérieur et n'a encaissé que six buts en huit déplacements. Al-Nassr a marqué 37 buts, Al-Hilal 43. Al-Nassr a gagné 4-2 contre Al-Fayha, Al-Hilal 4-0 contre Al-Riyadh ; les deux équipes ont eu un intervalle de repos différent. H2H récents : modèle disponible indique un 1-1 au dernier match et une domination récente d'Al-Hilal (6 victoires, 5 nuls, 1 victoire Al-Nassr depuis 2023). Probabilités Sports Mole : Al-Hilal 49,65 %, nul 23,92 %, Al-Nassr 26,44 % ; BTTS 60,98 %, Over 1,5 82,17 %, Over 2,5 60,05 %. Score central 1-2. Les données détaillées xG et les 15 derniers matchs homogènes ne sont pas recoupées. Enjeux titre élevés.",
+      "injuries": "Al-Nassr : Sultan Al-Ghannam, Angelo Gabriel, Nawaf Boushal, Iñigo Martínez et Abdulelah Al-Amri annoncés absents ; Kingsley Coman incertain (mollet) ; Cristiano Ronaldo attendu apte malgré gêne à la cheville selon preview du 30 décembre. Al-Hilal : Salem Al-Dawsari et Yusuf Akcicek incertains ; Simone Inzaghi a reçu une autorisation médicale pour revenir à Riyad et diriger l'équipe, confirmé par Reuters le 1er janvier. Compositions OFFICIELLES non vérifiées.",
+      "markets": [
+        {
+          "name": "Total buts",
+          "selection": "Plus de 1,5 but",
+          "odds": null,
+          "probability": 82.17,
+          "oddsStatus": "Cote Winamax non vérifiée ; modèle Sports Mole 82,17 %",
+          "reason": "Marché le plus robuste du modèle, mais probabilité non assimilable à une garantie. L'écart au seuil est plus faible que la cote de marché pourrait le laisser croire."
+        },
+        {
+          "name": "Les deux équipes marquent",
+          "selection": "OUI",
+          "odds": null,
+          "probability": 60.98,
+          "oddsStatus": "Cote Winamax non vérifiée",
+          "reason": "Deux attaques prolifiques, mais Al-Hilal a une défense extérieure solide ; risque d'un match fermé tactiquement."
+        },
+        {
+          "name": "Total buts",
+          "selection": "Plus de 2,5 buts",
+          "odds": null,
+          "probability": 60.05,
+          "oddsStatus": "Cote Winamax non vérifiée ; modèle Sports Mole 60,05 %",
+          "reason": "7 des 8 déplacements de championnat d'Al-Hilal ont vu au moins trois buts selon une source de preview ; attention à l'enjeu du derby."
+        },
+        {
+          "name": "Résultat",
+          "selection": "Al-Hilal gagne",
+          "odds": null,
+          "probability": 49.65,
+          "oddsStatus": "Cote Winamax non vérifiée",
+          "reason": "Meilleure probabilité de victoire individuelle selon le modèle, mais moins d'une chance sur deux."
+        }
+      ],
+      "playerMarkets": [
+        {
+          "name": "Cristiano Ronaldo",
+          "team": "Al-Nassr",
+          "market": "1+ tir cadré / buteur",
+          "line": null,
+          "odds": null,
+          "status": "Probable titulaire — non confirmé",
+          "reason": "9 buts sur ses 7 derniers matchs de Saudi Pro League selon preview Sports Mole ; gêne à la cheville signalée, titularisation à confirmer."
+        },
+        {
+          "name": "Ollie Watkins",
+          "team": "Al-Hilal",
+          "market": "Buteur / tir cadré",
+          "line": null,
+          "odds": null,
+          "status": "Titularisation probable — non confirmée",
+          "reason": "Meilleur buteur du club selon le guide de match, mais aucun prix Winamax ou historique détaillé de tirs n'a été vérifié."
+        }
+      ]
+    },
+    {
+      "matchId": "football-20270101-leeds-everton",
+      "competition": "Premier League — journée 19",
+      "kickoff": "21:00",
+      "home": "Leeds United",
+      "away": "Everton",
+      "status": "Pré-match — compositions à confirmer",
+      "projectedScore": "1-0",
+      "projectedGoals": 1.9,
+      "rationale": "Leeds est 4e avec 30 points après 18 journées selon preview ; Everton 14e avec 19 points selon The Stats Zone. Leeds a gagné 5-0 contre Hull et quatre de ses cinq derniers matchs de championnat ; Everton n'a gagné aucun de ses huit derniers matchs de championnat et a perdu cinq de ses six derniers déplacements. Données Opta citées : Leeds 1,50 but marqué/match, 0,78 encaissé, xG 1,60/xGA 1,10 ; Everton 1,00 marqué, 1,39 encaissé, xG 1,29/xGA 1,57. Leeds à domicile 5-3-0, Everton à l'extérieur 1-3-5. H2H PL : 32 rencontres, moyenne 2,19 buts, Leeds 8-6-2 à domicile contre Everton depuis 1992/93 ; historique ancien à sous-pondérer. Projection centrale 1-0 ; les signaux ne sont pas assez forts pour affirmer un total élevé.",
+      "injuries": "Leeds : Brenden Aaronson et Mateo Joseph probables absents ; Anton Stach fitness à surveiller. Everton : Christian Nørgaard en récupération d'une opération du tendon d'Achille ; Jack Grealish devrait revenir après inéligibilité contre son club parent. Compositions prévues mais non officielles.",
+      "markets": [
+        {
+          "name": "Total buts",
+          "selection": "Moins de 3,5 buts",
+          "odds": null,
+          "probability": null,
+          "oddsStatus": "Cote et probabilité exactes non vérifiées",
+          "reason": "Le modèle de score 1-0 et les données défensives de Leeds vont dans ce sens, mais ne suffisent pas à quantifier une edge sans distribution de buts complète."
+        },
+        {
+          "name": "Résultat",
+          "selection": "Leeds ou nul (1X)",
+          "odds": null,
+          "probability": null,
+          "oddsStatus": "Cote Winamax non vérifiée",
+          "reason": "Leeds reste invaincu à domicile cette saison et Everton voyage mal ; moins risqué que le 1 sec, mais prix nécessaire pour juger la valeur."
+        },
+        {
+          "name": "Les deux équipes marquent",
+          "selection": "NON",
+          "odds": null,
+          "probability": null,
+          "oddsStatus": "Cote Winamax non vérifiée",
+          "reason": "Everton a peu marqué en championnat récemment et Leeds concède peu à domicile ; attention au but sur transition ou coup de pied arrêté."
+        }
+      ],
+      "playerMarkets": [
+        {
+          "name": "Dominic Calvert-Lewin",
+          "team": "Leeds United",
+          "market": "1+ tir cadré / buteur",
+          "line": null,
+          "odds": null,
+          "status": "Titulaire probable — non confirmé",
+          "reason": "11 buts en Premier League selon preview TNT Sports ; retour contre son ancien club, mais ligne et prix non vérifiés."
+        },
+        {
+          "name": "James Garner",
+          "team": "Everton",
+          "market": "Carton / tacle",
+          "line": null,
+          "odds": null,
+          "status": "Titulaire probable — non confirmé",
+          "reason": "Profil de milieu exposé à la pression de Leeds ; aucun historique individuel de fautes/cartons récent assez robuste pour une sélection."
+        }
+      ]
     }
   ]
 }
