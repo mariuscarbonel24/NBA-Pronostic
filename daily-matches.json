@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-matches-v8",
-  "updatedAt": "2027-01-01T17:25:00+01:00",
+  "version": "2027-01-01-matches-v9",
+  "updatedAt": "2027-01-01T18:36:00+01:00",
   "methodology": "Périmètre corrigé sur la date civile française Europe/Paris : matchs dont le coup d'envoi local tombe le 1er janvier, y compris les dernières rencontres du 31 décembre ET. Calendrier recoupé NBA.com et CBS Sports. Statuts blessures issus des derniers rapports NBA publiés disponibles pour chaque match ; heure de publication précisée dans injury/rationale. Moyennes joueurs saison 2026-27 publiées le 1er janvier. Les 20 derniers matchs complets et splits domicile/extérieur détaillés ne sont pas accessibles de manière homogène : ne pas inventer ces moyennes. Formes 5/10 rapportées uniquement lorsqu'une source les donne. Projections de score indicatives, lignes totales de marché externes non Winamax. Les matchs du 1er janvier ET démarrant après 00h00 à Paris appartiennent au 2 janvier local et sont exclus de ce flux.",
   "sources": [
     {
@@ -239,12 +239,12 @@
       "time": "23:00",
       "team1": "San Antonio Spurs",
       "team2": "Washington Wizards",
-      "score1": 114,
-      "score2": 108,
-      "total": 222,
+      "score1": 111,
+      "score2": 106,
+      "total": 217,
       "totalMarketReference": 217.5,
-      "injury": "Rapport NBA 10:00 ET / 16:00 Paris : San Antonio NON SOUMIS. Washington : Alex Sarr QUESTIONABLE (pouce), Will Riley QUESTIONABLE (migraine) ; Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (trade pending), Moses Moody (trade pending), Kristaps Porzingis (trade pending), Tristan Vukcevic et Jamir Watkins OUT. Anthony Davis transféré/non avec l'équipe. Lineups NON CONFIRMÉS.",
-      "rationale": "San Antonio arrive sur sept victoires consécutives et a fini décembre à 13-1 ; 17-2 à l'extérieur selon AP. Sa défense n'a concédé que 104,6 points par match sur la saison et moins de 105 durant la série récente. Washington a un bilan 12-22 et perd Anthony Davis après transfert ; l'incertitude sur Sarr pèse sur la protection du cercle. Projection 114-108 (222), soit +4,5 au-dessus de la ligne publique 217,5, mais le rythme et la fatigue des Spurs restent à contrôler. Match-up précédent récent non assez documenté pour une moyenne H2H robuste. Back-to-back des Spurs à confirmer via calendrier complet ; pas de claim ferme sur repos.",
+      "injury": "Rapport officiel NBA du 01/01/2027 à 12:15 ET (18:15 Paris) : San Antonio a désormais soumis son rapport. OUT : Stephon Castle (repos), Julian Champagnie (repos), De'Aaron Fox (ischio-jambiers droits), Keldon Johnson (ischio-jambiers droits), Jayden Quaintance (chirurgie genou droit). Washington : Alex Sarr QUESTIONABLE (pouce droit), Will Riley QUESTIONABLE (migraine) ; Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (trade pending), Moses Moody (trade pending), Kristaps Porzingis (trade pending), Tristan Vukcevic et Jamir Watkins OUT. Aucune composition de départ officielle confirmée dans le rapport. Victor Wembanyama n'est pas listé comme absent dans cette édition, mais cela ne vaut pas confirmation de titularisation.",
+      "rationale": "Projection révisée après publication du rapport officiel NBA du 1er janvier à 12:15 ET (18:15 Paris) : San Antonio 111-106, total 217. L'absence confirmée de De'Aaron Fox, Stephon Castle et Keldon Johnson retire une part importante de création, de portage de balle et de scoring aux Spurs ; la projection offensive est donc abaissée par rapport à 114 points. Alex Sarr reste QUESTIONABLE côté Washington, ce qui entretient une incertitude sur la protection du cercle. Aucun cinq de départ officiel n'est confirmé à cette heure. Projection indicative, confiance faible à moyenne ; ne pas valider le handicap -12,5 sans nouvelle information et prix vérifié.",
       "recentForm": "San Antonio : 7 victoires de suite, 13-1 en décembre. Washington : dernier résultat connu défaite 113-100 contre Toronto. Echantillon 5/10 détaillé non consolidé. Le coup d'envoi est bien le 1er janvier à 23h en France.",
       "teams": [
         {
