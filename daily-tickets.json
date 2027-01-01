@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-tickets-v8",
-  "updatedAt": "2027-01-01T20:24:00+01:00",
+  "version": "2027-01-01-tickets-v9",
+  "updatedAt": "2027-01-01T20:30:00+01:00",
   "bookmaker": "Winamax France",
-  "oddsStatus": "MISE À JOUR 20:23 Paris · Cotes individuelles du match San Antonio Spurs – Washington Wizards vérifiées dans le flux PulseScore/Winamax. Les cotes combinées affichées sont calculées par multiplication des prix individuels ; Winamax peut refuser ou recalculer une association de marchés du même match. Statut WAIT jusqu'au contrôle final des joueurs et du coupon Winamax.",
+  "oddsStatus": "Source contrôlée : API PulseScore Winamax France (/api/winamax/basketball), pas Winamax (ES). Relevé du match Spurs–Wizards actualisé à 20:24 Paris. Les lignes joueur ci-dessous utilisent les marchés « paliers » réellement proposés : Wembanyama +12,5 rebonds (1,96) et Trae Young +6,5 passes (1,40). Cotes individuelles susceptibles de bouger ; contrôle final du coupon Winamax indispensable.",
   "tickets": [
     {
       "name": "SAFE",
@@ -26,76 +26,84 @@
       "name": "MI-FUN",
       "minOdds": 3,
       "maxOdds": 5,
-      "target": "San Antonio Spurs – Washington Wizards · 3 sélections · cote théorique calculée 3,34 (prix individuels Winamax vérifiés)",
+      "target": "San Antonio Spurs – Washington Wizards · lignes Winamax France vérifiées · cote théorique 3,21",
       "validationStatus": "WAIT",
       "legs": [
         {
           "sport": "NBA",
-          "name": "Victor Wembanyama — plus de 11,5 rebonds",
-          "market": "Rebonds joueur · Plus de 11,5",
-          "odds": 1.66,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,66. Repère récent public : 11+ rebonds dans 9 de ses 10 dernières apparitions, moyenne de 13,0. Attention : la ligne Winamax à 11,5 exige 12 rebonds, donc ce relevé 11+ n'est pas un taux de réussite exact sur la ligne. Wembanyama n'apparaît pas comme OUT ou QUESTIONABLE dans le dernier rapport officiel consulté ; titularisation et statut actif à revalider."
+          "name": "Victor Wembanyama — plus de 12,5 rebonds (13+)",
+          "market": "Rebonds joueur (paliers) · Plus de 12,5",
+          "odds": 1.96,
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · ligne palier 12,5, cote 1,96 · feed vérifié à 20:24 Paris.",
+          "reason": "Ligne exacte du palier Winamax France : plus de 12,5 rebonds, soit 13 rebonds ou plus. Sur ses 10 derniers matchs listés, Wembanyama a atteint au moins 13 rebonds 7 fois (13, 9, 13, 16, 12, 13, 16, 12, 15, 14). Ligne nettement plus exigeante que 9,5 ; ne pas la confondre avec le marché standard 11,5."
         },
         {
           "sport": "NBA",
-          "name": "Trae Young — plus de 7,5 passes décisives",
-          "market": "Passes décisives joueur · Plus de 7,5",
-          "odds": 1.72,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,72. Repère récent public : 7+ passes dans 7 de ses 10 dernières apparitions, moyenne de 9,0. Attention : la ligne Winamax à 7,5 exige 8 passes ; le taux 7/10 ne correspond donc pas exactement à cette ligne. Trae Young n'apparaît pas comme OUT ou QUESTIONABLE dans le dernier rapport officiel consulté ; confirmer son statut actif et le cinq de départ."
+          "name": "Trae Young — plus de 6,5 passes décisives (7+)",
+          "market": "Passes décisives joueur (paliers) · Plus de 6,5",
+          "odds": 1.4,
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · ligne palier 6,5, cote 1,40 · feed vérifié à 20:24 Paris.",
+          "reason": "Ligne exacte du palier Winamax France : plus de 6,5 passes, soit 7 passes ou plus. Sur ses 10 derniers matchs listés, Trae Young a atteint 7 passes ou plus 8 fois. Le palier suivant proposé est plus de 9,5 à 2,85 ; je retiens 6,5 pour limiter le risque."
         },
         {
           "sport": "NBA",
-          "name": "San Antonio Spurs — vainqueur",
-          "market": "Vainqueur du match · Temps plein",
+          "name": "San Antonio Spurs — vainqueur du match",
+          "market": "Vainqueur · Temps plein",
           "odds": 1.17,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,17. Les Spurs sont annoncés à 30-6 et sur sept victoires consécutives dans l'aperçu du match. Attention aux absences officielles de De'Aaron Fox, Stephon Castle, Keldon Johnson et Julian Champagnie : la victoire reste une sélection, pas une certitude."
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · vainqueur San Antonio 1,17 · feed vérifié à 20:24 Paris.",
+          "reason": "San Antonio est coté favori à 1,17. Risque à garder en tête : deuxième match en deux soirs et plusieurs absents annoncés par le rapport NBA officiel."
         }
       ]
     },
     {
       "name": "FUN",
-      "minOdds": 5,
+      "minOdds": 6,
       "maxOdds": 12,
-      "target": "San Antonio Spurs – Washington Wizards · 5 sélections · cote théorique calculée 8,23 (prix individuels Winamax vérifiés)",
+      "target": "San Antonio Spurs – Washington Wizards · cinq sélections Winamax France · cote théorique 7,90",
       "validationStatus": "WAIT",
       "legs": [
         {
           "sport": "NBA",
-          "name": "Victor Wembanyama — plus de 11,5 rebonds",
-          "market": "Rebonds joueur · Plus de 11,5",
-          "odds": 1.66,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,66. Repère récent public : 11+ rebonds dans 9 de ses 10 dernières apparitions, moyenne de 13,0. Attention : la ligne Winamax à 11,5 exige 12 rebonds, donc ce relevé 11+ n'est pas un taux de réussite exact sur la ligne. Wembanyama n'apparaît pas comme OUT ou QUESTIONABLE dans le dernier rapport officiel consulté ; titularisation et statut actif à revalider."
+          "name": "Victor Wembanyama — plus de 12,5 rebonds (13+)",
+          "market": "Rebonds joueur (paliers) · Plus de 12,5",
+          "odds": 1.96,
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · ligne palier 12,5, cote 1,96 · feed vérifié à 20:24 Paris.",
+          "reason": "Ligne exacte du palier Winamax France : plus de 12,5 rebonds, soit 13 rebonds ou plus. Sur ses 10 derniers matchs listés, Wembanyama a atteint au moins 13 rebonds 7 fois (13, 9, 13, 16, 12, 13, 16, 12, 15, 14). Ligne nettement plus exigeante que 9,5 ; ne pas la confondre avec le marché standard 11,5."
         },
         {
           "sport": "NBA",
-          "name": "Trae Young — plus de 7,5 passes décisives",
-          "market": "Passes décisives joueur · Plus de 7,5",
-          "odds": 1.72,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,72. Repère récent public : 7+ passes dans 7 de ses 10 dernières apparitions, moyenne de 9,0. Attention : la ligne Winamax à 7,5 exige 8 passes ; le taux 7/10 ne correspond donc pas exactement à cette ligne. Trae Young n'apparaît pas comme OUT ou QUESTIONABLE dans le dernier rapport officiel consulté ; confirmer son statut actif et le cinq de départ."
+          "name": "Trae Young — plus de 6,5 passes décisives (7+)",
+          "market": "Passes décisives joueur (paliers) · Plus de 6,5",
+          "odds": 1.4,
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · ligne palier 6,5, cote 1,40 · feed vérifié à 20:24 Paris.",
+          "reason": "Ligne exacte du palier Winamax France : plus de 6,5 passes, soit 7 passes ou plus. Sur ses 10 derniers matchs listés, Trae Young a atteint 7 passes ou plus 8 fois. Le palier suivant proposé est plus de 9,5 à 2,85 ; je retiens 6,5 pour limiter le risque."
         },
         {
           "sport": "NBA",
-          "name": "San Antonio Spurs — vainqueur",
-          "market": "Vainqueur du match · Temps plein",
+          "name": "San Antonio Spurs — vainqueur du match",
+          "market": "Vainqueur · Temps plein",
           "odds": 1.17,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,17. Les Spurs sont annoncés à 30-6 et sur sept victoires consécutives dans l'aperçu du match. Attention aux absences officielles de De'Aaron Fox, Stephon Castle, Keldon Johnson et Julian Champagnie : la victoire reste une sélection, pas une certitude."
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · vainqueur San Antonio 1,17 · feed vérifié à 20:24 Paris.",
+          "reason": "San Antonio est coté favori à 1,17. Risque à garder en tête : deuxième match en deux soirs et plusieurs absents annoncés par le rapport NBA officiel."
         },
         {
           "sport": "NBA",
           "name": "Victor Wembanyama — plus de 29,5 points",
           "market": "Points joueur · Plus de 29,5",
           "odds": 1.62,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,62. Repère récent public : 25+ points dans 10/10, moyenne de 32,2. La ligne Winamax à 29,5 est plus exigeante que le seuil public de 25+ ; ne pas assimiler le 10/10 à un taux de réussite sur 29,5."
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · ligne standard 29,5, cote 1,62 · feed vérifié à 20:24 Paris.",
+          "reason": "Ligne et cote exactes du marché standard Winamax France. Sur ses 10 derniers matchs listés, Wembanyama a atteint 30 points ou plus 5 fois. C'est la sélection la plus volatile du FUN."
         },
         {
           "sport": "NBA",
           "name": "Victor Wembanyama — plus de 1,5 tirs à 3 points",
           "market": "Tirs à 3 points joueur · Plus de 1,5",
           "odds": 1.52,
-          "reason": "Cote individuelle Winamax vérifiée à 20:23 Paris : 1,52. Repère récent public : 2+ tirs à 3 points réussis dans 8/10, moyenne de 2,1. Marché à forte variance. Le FUN concentre trois sélections sur Wembanyama et reste corrélé au même match."
+          "oddsStatus": "Winamax France (PulseScore /api/winamax) · ligne standard 1,5, cote 1,52 · feed vérifié à 20:24 Paris.",
+          "reason": "Ligne et cote exactes du marché standard Winamax France. Sur ses 10 derniers matchs listés, il a réussi au moins 2 tirs à trois points 8 fois. Cette sélection reste corrélée à ses autres marchés du même match."
         }
       ]
     }
   ],
-  "oddsCheckedAt": "2027-01-01T20:23:43+01:00"
+  "oddsCheckedAt": "2027-01-01T20:24:44+01:00"
 }
