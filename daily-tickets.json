@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-tickets-v4",
-  "updatedAt": "2027-01-01T17:50:00+01:00",
+  "version": "2027-01-01-tickets-v5",
+  "updatedAt": "2027-01-01T18:20:00+01:00",
   "bookmaker": "Winamax France",
-  "oddsStatus": "COTES INDICATIVES — aucune sélection validée à 100 % à 17:50 (Paris). Leeds–Everton : référence Winamax publiée le 31/12, Leeds 1,76 / nul 3,60–3,65 / Everton 4,40 ; prix à recontrôler dans Winamax avant match. Spurs–Wizards : Winamax non consultable directement ; Spurs vainqueur ≈1,12, handicap Spurs -12,5 ≈1,91 et Wembanyama +29,5 points ≈1,88 sont des conversions/estimations issues de lignes publiques FanDuel/Action Network/Covers, pas des cotes Winamax confirmées. Rapport blessures Spurs encore non soumis, Alex Sarr QUESTIONABLE ; Leeds annonce des décisions tardives et les compositions officielles ne sont pas encore publiées. Tous les tickets restent EN ATTENTE : ne pas cliquer « Je prends » tant que les compositions, disponibilités et cotes réelles ne sont pas revérifiées. Al-Nassr–Al-Hilal non retenu en pré-match car l'horaire de coup d'envoi est déjà atteint/dépassé selon les références consultées.",
+  "oddsStatus": "MISE À JOUR 18:20 (Paris). SAFE déjà déclaré validé et misé par l’utilisateur : conservé sans modification. MI-FUN conservé sans modification (Leeds gagne + Spurs -12,5). FUN refait sans sélection commune avec MI-FUN : Tyrese Maxey 25+ points (cote publique indicative +113 ≈ 2,13) et Alperen Sengun 25+ points (+150 ≈ 2,50), combiné indicatif ≈ 5,33. Ces prix proviennent de références publiques américaines, PAS de cotes Winamax confirmées. Maxey : Embiid et LeBron ne figurent pas sur le rapport 76ers et sont annoncés de retour, ce qui peut réduire son volume. Sengun : absent du rapport blessure ; Dallas annonce Flagg DOUBTFUL, Gafford DOUBTFUL, Lively II OUT et P.J. Washington OUT. Tatum 25+ écarté car QUESTIONABLE (repos) ; Wembanyama écarté du nouveau FUN pour éviter le chevauchement avec le match des Spurs du MI-FUN et parce que le rapport Spurs était toujours NOT YET SUBMITTED dans le dernier rapport officiel disponible (11:45 ET / 17:45 Paris). FUN = WAIT jusqu’à vérification des prix Winamax et des dernières compositions.",
   "tickets": [
     {
       "name": "SAFE",
@@ -59,32 +59,24 @@
       "name": "FUN",
       "minOdds": 5,
       "maxOdds": 12,
-      "target": "⏳ EN ATTENTE — cote indicative ≈6,32, dans la fourchette FUN ; risque élevé, surtout à cause du marché joueur Wembanyama qui dépend de sa confirmation.",
+      "target": "⏳ EN ATTENTE — FUN diversifié, sans sélection commune avec MI-FUN : Maxey 25+ points (≈2,13) × Sengun 25+ points (≈2,50), combiné indicatif ≈5,33. Prix publics indicatifs, non confirmés chez Winamax. Ne pas valider tant que les deux marchés et cotes exactes n'ont pas été vérifiés dans Winamax.",
       "validationStatus": "WAIT",
       "legs": [
         {
-          "sport": "Football",
-          "name": "Leeds gagne",
-          "market": "Résultat 1",
-          "odds": 1.76,
-          "oddsStatus": "Référence Winamax publiée le 31/12 (1,76), prix non rafraîchi directement.",
-          "reason": "⏳ ATTENTE — composition de Leeds à confirmer ; les dernières nouvelles du club indiquent plusieurs décisions tardives."
+          "sport": "NBA",
+          "name": "Tyrese Maxey +24,5 points",
+          "market": "Points joueur — 25+ points",
+          "odds": 2.13,
+          "oddsStatus": "Cote publique indicative +113 (≈2,13) relevée dans DraftKings Network le 01/01/2027 ; ce n’est PAS une cote Winamax confirmée. Vérifier la ligne exacte, par exemple 24,5 ou 25+.",
+          "reason": "⏳ ATTENTE — Maxey a marqué au moins 25 points dans 3 de ses 4 derniers matchs et tourne autour de 24,8 points de moyenne cette saison. Risque important : Joel Embiid et LeBron James ne figurent pas sur le rapport de Philadelphie et sont annoncés de retour après repos ; la charge offensive de Maxey peut donc diminuer. Maxey n’est pas signalé blessé dans le dernier rapport consulté."
         },
         {
           "sport": "NBA",
-          "name": "San Antonio Spurs -12,5",
-          "market": "Handicap match",
-          "odds": 1.91,
-          "oddsStatus": "Estimation ≈1,91 à partir d'une cote publique -110 ; non confirmée chez Winamax.",
-          "reason": "⏳ ATTENTE — handicap public de référence, mais rotation des Spurs et statut des titulaires non confirmés."
-        },
-        {
-          "sport": "NBA",
-          "name": "Victor Wembanyama +29,5 points",
-          "market": "Points joueur — plus de 29,5",
-          "odds": 1.88,
-          "oddsStatus": "Estimation ≈1,88 convertie depuis FanDuel -113 ; ligne et prix Winamax non vérifiés.",
-          "reason": "⏳ ATTENTE — Wembanyama affiche 31,7 points de moyenne et la ligne publique repérée est 29,5 ; néanmoins, son statut officiel n'est pas encore confirmé et il sort d'un back-to-back. À retirer immédiatement s'il est annoncé OUT ou limité."
+          "name": "Alperen Sengun +24,5 points",
+          "market": "Points joueur — 25+ points",
+          "odds": 2.5,
+          "oddsStatus": "Cote publique indicative +150 (≈2,50) relevée dans DraftKings Network le 01/01/2027 ; ce n’est PAS une cote Winamax confirmée. La ligne principale observée ailleurs est 22,5 : contrôler que le marché alternatif 25+ est bien proposé.",
+          "reason": "⏳ ATTENTE — Sengun n’est pas listé comme blessé. Dallas est très diminué à l’intérieur : Dereck Lively II et P.J. Washington OUT, Daniel Gafford DOUBTFUL, Cooper Flagg DOUBTFUL. Sengun a dépassé 24,5 points dans 6 de ses 10 derniers matchs selon les données de props consultées, mais sa moyenne saison est proche de 23 points et il sort d’un match à 17 points : sélection FUN à forte variance."
         }
       ]
     }
