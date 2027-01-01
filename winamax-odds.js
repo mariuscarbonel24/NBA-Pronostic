@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const DATA_URL='https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/main/winamax-odds.json';
+const DATA_URL='https://raw.githubusercontent.com/mariuscarbonel24/NBA-Pronostic/odds-data/winamax-odds.json';
 const REFRESH_MS=5*60*1000;
 let lastSuccess=0, busy=false, payload=null, expanded=new Set();
 const $=id=>document.getElementById(id);
