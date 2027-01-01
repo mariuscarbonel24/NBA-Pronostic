@@ -695,7 +695,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v62 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v63 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -1495,8 +1495,8 @@ function renderLiveScores(events){
   const teamName=team=>esc(team.team?.displayName||team.team?.name||team.team?.shortDisplayName||team.team?.abbreviation||'Équipe');
   return '<article class="live-score-game">'+
    '<div class="live-score-meta"><span class="live-score-date">'+esc(liveEventDateLabel(event))+'</span><span class="live-score-state '+status.kind+'">'+(status.kind==='live'?'EN DIRECT':status.kind==='final'?'TERMINÉ':'PROGRAMMÉ')+'</span><span class="live-score-clock">'+esc(status.label)+'</span></div>'+
-   '<div class="live-score-team"><span class="live-score-team-name">'+teamName(away)+'</span><b class="'+(awayLeading?'leader':'')+'">'+esc(awayScore)+'</b></div>'+
-   '<div class="live-score-team"><span class="live-score-team-name">'+teamName(home)+'</span><b class="'+(homeLeading?'leader':'')+'">'+esc(homeScore)+'</b></div>'+
+   '<div class="live-score-team"><span class="live-score-team-name away-team-name">'+teamName(away)+'</span><b class="'+(awayLeading?'leader':'')+'">'+esc(awayScore)+'</b></div>'+
+   '<div class="live-score-team"><span class="live-score-team-name home-team-name">'+teamName(home)+'</span><b class="'+(homeLeading?'leader':'')+'">'+esc(homeScore)+'</b></div>'+
   '</article>';
  }).join('');
 }
@@ -1835,4 +1835,16 @@ body.dark-mode.app-shell #matches .analysis-projection strong{color:#ffb36b!impo
 @media(max-width:520px){body.app-shell #matches .analysis-team{padding:11px 9px 9px}body.app-shell #matches .analysis-team .player-numbers{gap:4px}body.app-shell #matches .stat-metric{padding:7px 2px;gap:2px}body.app-shell #matches .stat-metric b{font-size:13px!important}body.app-shell #matches .stat-metric small{font-size:7px!important}}
 </style>
 
+
+<style id="courtside-team-colors-live-v63">
+/* Conserver les fonds sobres des projections ; colorer les équipes dans le tableau des scores. */
+body.app-shell #matches .analysis-team{background:#f8fafd!important;border:1px solid #e8edf3!important;border-top-width:1px!important;box-shadow:none!important}
+body.app-shell #matches .analysis-team.home-team>b,body.app-shell #matches .analysis-team.away-team>b{color:inherit!important}
+body.dark-mode.app-shell #matches .analysis-team{background:#192431!important;border:1px solid #344355!important;border-top-width:1px!important;box-shadow:none!important}
+body.dark-mode.app-shell #matches .analysis-team.home-team>b,body.dark-mode.app-shell #matches .analysis-team.away-team>b{color:#e1eaf5!important}
+body.app-shell .live-score-team-name.home-team-name{color:#6da8ff!important;font-weight:850!important}
+body.app-shell .live-score-team-name.away-team-name{color:#48cbb4!important;font-weight:850!important}
+body.dark-mode.app-shell .live-score-team-name.home-team-name{color:#8bbaff!important}
+body.dark-mode.app-shell .live-score-team-name.away-team-name{color:#70dfcd!important}
+</style>
 </body></html>
