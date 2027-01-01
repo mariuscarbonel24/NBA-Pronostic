@@ -800,7 +800,7 @@ function footballMarketClass(market){
  if(/but|goal|over|under|plus de|moins de|total/.test(value))return 'football-market-goals';
  return 'football-market-neutral';
 }
-function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v73 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v76 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -864,7 +864,7 @@ const ticketRateLabels=['3 %','1,5 %','0,5 %'];
 $('ticketPanels').innerHTML=`<div class="card bankroll-ticket-summary"><div class="match"><div><h2 style="margin:0">💰 Bankroll actuelle</h2><p class="muted small">Solde disponible après déduction des mises déjà engagées</p></div><div class="score">${money(ticketAvailable)}</div></div><div class="grid" style="margin-top:10px"><div><small class="muted">Mises en attente</small><b>${money(ticketPending)}</b></div><div><small class="muted">Capital disponible pour le prochain pari</small><b>${money(ticketAvailable)}</b></div></div><p class="muted small">Chaque mise de référence ci-dessous est recalculée sur ce solde. Après l’enregistrement d’un pari, la bankroll et les mises proposées sont automatiquement actualisées.</p></div>`+state.tickets.map(renderTicket).join('');
 $('archives').innerHTML=state.archives.length?state.archives.map((a,i)=>`<div class="card"><b>${esc(a.date)}</b> — ${a.matches.length} matchs <button class="btn" data-view-archive="${i}">Voir</button></div>`).join(''):'<div class="empty">Aucune journée archivée.</div>';
 const settledTradeHistory=(state.bankroll.bets||[]).filter(b=>b.result&&b.result!=='pending').slice().sort((a,b)=>new Date(b.resolvedAt||b.date)-new Date(a.resolvedAt||a.date));
- $('betTradeHistory').innerHTML=settledTradeHistory.length?'<div class="card"><h2>📊 Historique des paris réglés</h2><p class="muted small">Tickets gagnés, perdus, cash-outs et annulés, du plus récent au plus ancien.</p>'+settledTradeHistory.map(b=>{const net=betNetProfit(b);const resultLabel=b.result==='won'?'Gagné':b.result==='lost'?'Perdu':b.result==='cashout'?'Cash-out':'Annulé';const date=new Date(b.resolvedAt||b.date);return '<div class="card pending-ticket '+ticketIdentityClass(b.ticket)+'"><div class="match"><b>'+esc(b.ticket||'Ticket')+'</b><span class="tag '+(b.result==='won'?'good':b.result==='lost'?'bad':'')+'">'+resultLabel+'</span></div><div class="grid" style="margin:8px 0"><div><small class="muted">Mise</small><b>'+money(b.stake)+'</b></div><div><small class="muted">Cote</small><b>'+Number(b.odds||0).toFixed(2)+'</b></div><div><small class="muted">Résultat net</small><b class="'+(net>=0?'good':'bad')+'">'+(net>0?'+':'')+money(net)+'</b></div></div><p class="muted small">'+esc(date.toLocaleString('fr-FR'))+'</p></div>';}).join('')+'</div>':'<div class="card"><h2>📊 Historique des paris réglés</h2><p class="muted">Aucun pari gagné ou perdu enregistré pour le moment.</p></div>';
+ $('betTradeHistory').innerHTML=settledTradeHistory.length?'<div class="card"><h2>📊 Historique des paris réglés</h2><p class="muted small">Tickets gagnés, perdus, cash-outs et annulés, du plus récent au plus ancien.</p>'+settledTradeHistory.map(b=>{const net=betNetProfit(b);const resultLabel=b.result==='won'?'Gagné':b.result==='lost'?'Perdu':b.result==='cashout'?'Cash-out':'Annulé';const date=new Date(b.resolvedAt||b.date);return '<div class="card pending-ticket settled-ticket '+ticketIdentityClass(b.ticket)+' settled-'+esc(b.result)+'"><div class="match"><b>'+esc(b.ticket||'Ticket')+'</b><span class="tag settled-result '+(b.result==='won'?'good':b.result==='lost'?'bad':'')+'">'+resultLabel+'</span></div><div class="settled-ticket-metrics"><span><small>Mise</small><b>'+money(b.stake)+'</b></span><span><small>Cote</small><b>'+Number(b.odds||0).toFixed(2)+'</b></span><span class="settled-net"><small>Résultat net</small><b class="'+(net>=0?'good':'bad')+'">'+(net>0?'+':'')+money(net)+'</b></span></div><p class="muted small settled-date">'+esc(date.toLocaleString('fr-FR'))+'</p></div>';}).join('')+'</div>':'<div class="card"><h2>📊 Historique des paris réglés</h2><p class="muted">Aucun pari gagné ou perdu enregistré pour le moment.</p></div>';
  $('matchSelect').innerHTML=state.matches.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');
 selectedChartBucket='';
  renderPortfolioChart();
@@ -2704,6 +2704,71 @@ body.app-shell #ticketSourceInfo{display:none!important}
 <style id="courtside-hide-manage-section-v75">
 /* The manual match editor is no longer part of the everyday navigation. */
 #manage{display:none!important}
+</style>
+
+
+<style id="courtside-settled-history-compact-v76">
+/* Compact settled-bet rows: two lines of metrics, with a clear outcome pill. */
+body.app-shell #betTradeHistory .settled-ticket{
+ padding:12px 14px!important;
+ margin:9px 0!important;
+ border-radius:14px!important;
+}
+body.app-shell #betTradeHistory .settled-ticket>.match{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;margin-bottom:8px!important;
+}
+body.app-shell #betTradeHistory .settled-ticket>.match>b{
+ font-size:14px!important;font-weight:720!important;letter-spacing:-.02em!important;
+}
+body.app-shell #betTradeHistory .settled-ticket .settled-result{
+ padding:5px 10px!important;border-radius:999px!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:.015em!important;
+ border:1px solid transparent!important;
+}
+body.app-shell #betTradeHistory .settled-ticket.settled-lost .settled-result{
+ color:#ff6975!important;background:rgba(217,70,83,.15)!important;
+ border-color:rgba(255,105,117,.38)!important;
+}
+body.app-shell #betTradeHistory .settled-ticket.settled-won .settled-result{
+ color:#42cf91!important;background:rgba(33,170,113,.15)!important;
+ border-color:rgba(66,207,145,.38)!important;
+}
+body.app-shell #betTradeHistory .settled-ticket.settled-cashout .settled-result{
+ color:#78b8ed!important;background:rgba(91,157,229,.14)!important;
+ border-color:rgba(120,184,237,.32)!important;
+}
+body.app-shell #betTradeHistory .settled-ticket.settled-void .settled-result{
+ color:var(--app-muted)!important;background:var(--app-surface-2)!important;
+ border-color:var(--app-line)!important;
+}
+body.app-shell #betTradeHistory .settled-ticket-metrics{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:5px 12px!important;margin:0!important;
+}
+body.app-shell #betTradeHistory .settled-ticket-metrics>span{
+ display:flex!important;align-items:baseline!important;gap:5px!important;
+ min-width:0!important;white-space:nowrap!important;
+}
+body.app-shell #betTradeHistory .settled-ticket-metrics small{
+ color:var(--app-muted)!important;font-size:11px!important;font-weight:550!important;
+}
+body.app-shell #betTradeHistory .settled-ticket-metrics b{
+ color:var(--app-ink)!important;font-size:13px!important;font-weight:720!important;
+ font-variant-numeric:tabular-nums!important;
+}
+body.app-shell #betTradeHistory .settled-ticket-metrics .settled-net{
+ grid-column:1/-1!important;
+}
+body.app-shell #betTradeHistory .settled-ticket-metrics .settled-net b.good{color:#42cf91!important}
+body.app-shell #betTradeHistory .settled-ticket-metrics .settled-net b.bad{color:#ff6975!important}
+body.app-shell #betTradeHistory .settled-date{
+ margin:6px 0 0!important;font-size:10px!important;line-height:1.25!important;
+}
+@media(min-width:520px){
+ body.app-shell #betTradeHistory .settled-ticket-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.app-shell #betTradeHistory .settled-ticket-metrics .settled-net{grid-column:auto!important}
+}
 </style>
 
 </body></html>
