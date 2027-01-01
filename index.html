@@ -596,6 +596,27 @@ body.dark-mode.app-shell .chart-overlay-copy small,body.dark-mode.app-shell .cha
 'use strict';
 const KEY='nbaDashboardMariusV2';
 let completedProjectionMatchIds=new Set();
+const FINAL_RETENTION_KEY='nbaCourtsideFinalSeenV1';
+const FINAL_RETENTION_MS=60*60*1000;
+function readFinalSeenAt(){try{return JSON.parse(localStorage.getItem(FINAL_RETENTION_KEY)||'{}')||{}}catch(_){return {};}}
+function getFinalSeenAt(events){
+ const seen=readFinalSeenAt(),now=Date.now();
+ for(const event of events||[]){
+  const id=String(event&&event.id||'');
+  if(!id)continue;
+  if(liveStatus(event).kind==='final'){
+   if(!Number.isFinite(Number(seen[id]))){
+    const competition=((event.competitions||[])[0]||{});
+    const endDate=event.endDate||competition.endDate||null;
+    const parsed=endDate?new Date(endDate).getTime():NaN;
+    seen[id]=Number.isFinite(parsed)&&parsed<=now?parsed:now;
+   }
+  }else delete seen[id];
+ }
+ Object.keys(seen).forEach(id=>{if(!Number.isFinite(Number(seen[id]))||now-Number(seen[id])>48*60*60*1000)delete seen[id];});
+ try{localStorage.setItem(FINAL_RETENTION_KEY,JSON.stringify(seen));}catch(_){}
+ return seen;
+}
 function normalizedTeamName(value){let name=String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');if(name==='laclippers'||name==='losangelesclippers')return 'losangelesclippers';if(name==='lalakers'||name==='losangeleslakers')return 'losangeleslakers';return name;}
 function projectionMatchIsFinal(match){return completedProjectionMatchIds.has(Number(match.id));}
 function projectionDateLabel(match){const base=String(match.gameDate||state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||'');let year=Number(base.slice(0,4)),month=Number(base.slice(5,7)),day=Number(base.slice(8,10));if(!year||!month||!day){const fallback=new Date();year=fallback.getFullYear();month=fallback.getMonth()+1;day=fallback.getDate();}const rollover=String(match.time||'').match(/\((\d{1,2})\s+([a-zéû]+)\.?\)/i);if(rollover){const months={'janv':1,'janvier':1,'févr':2,'fevr':2,'février':2,'fevrier':2,'mars':3,'avr':4,'avril':4,'mai':5,'juin':6,'juil':7,'juillet':7,'août':8,'aout':8,'sept':9,'septembre':9,'oct':10,'octobre':10,'nov':11,'novembre':11,'déc':12,'dec':12,'décembre':12,'decembre':12};const target=(months[String(rollover[2]).toLowerCase()]||month);if(target<month)year++;month=target;day=Number(rollover[1]);}return new Date(year,month-1,day,12).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});}
@@ -729,7 +750,7 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v67 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v68 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -1552,7 +1573,27 @@ function localScoreDate(date){
  return ''+y+m+d;
 }
 function liveEventDateLabel(event){const date=event&&event.date?new Date(event.date):null;if(!date||Number.isNaN(date.getTime()))return 'Date à confirmer';const day=date.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});const time=date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});return day+' · '+time;}
-function refreshCompletedProjectionIds(events){const finished=(events||[]).filter(event=>liveStatus(event).kind==='final');const next=new Set();for(const match of state.matches||[]){const analysis=(state.gameAnalysis&&Array.isArray(state.gameAnalysis.matches)?state.gameAnalysis.matches:[]).find(item=>Number(item.matchId)===Number(match.id));const fallback=String(match.name||'').split(' – ');const names=[analysis&&analysis.team1||fallback[0]||'',analysis&&analysis.team2||fallback[1]||''].map(normalizedTeamName).filter(Boolean);if(names.length!==2)continue;for(const event of finished){const competitors=((event.competitions||[])[0]||{}).competitors||[];const eventNames=competitors.map(team=>normalizedTeamName(team.team&&(team.team.displayName||team.team.name||team.team.shortDisplayName||team.team.abbreviation))).filter(Boolean);if(eventNames.length>=2&&names.every(name=>eventNames.includes(name))){next.add(Number(match.id));break;}}}completedProjectionMatchIds=next;if($('matchCount'))$('matchCount').textContent=(state.matches||[]).filter(match=>!projectionMatchIsFinal(match)).length;document.querySelectorAll('#matches .game-card[data-match-id]').forEach(card=>{if(completedProjectionMatchIds.has(Number(card.dataset.matchId)))card.remove();});if(!document.querySelector('#matches .game-card')){const target=$('matches');if(target)target.innerHTML='<div class="empty">Tous les matchs projetés sont terminés. Les nouvelles projections apparaîtront dès leur actualisation.</div>';}}
+function refreshCompletedProjectionIds(events){
+ const seen=getFinalSeenAt(events),now=Date.now();
+ const finished=(events||[]).filter(event=>liveStatus(event).kind==='final'&&now-Number(seen[String(event.id)]||now)>=FINAL_RETENTION_MS);
+ const next=new Set();
+ for(const match of state.matches||[]){
+  const analysis=(state.gameAnalysis&&Array.isArray(state.gameAnalysis.matches)?state.gameAnalysis.matches:[]).find(item=>Number(item.matchId)===Number(match.id));
+  const fallback=String(match.name||'').split(' – ');
+  const names=[analysis&&analysis.team1||fallback[0]||'',analysis&&analysis.team2||fallback[1]||''].map(normalizedTeamName).filter(Boolean);
+  if(names.length!==2)continue;
+  for(const event of finished){
+   const competitors=((event.competitions||[])[0]||{}).competitors||[];
+   const eventNames=competitors.map(team=>normalizedTeamName(team.team&&(team.team.displayName||team.team.name||team.team.shortDisplayName||team.team.abbreviation))).filter(Boolean);
+   if(eventNames.length>=2&&names.every(name=>eventNames.includes(name))){next.add(Number(match.id));break;}
+  }
+ }
+ completedProjectionMatchIds=next;
+ if($('matchCount'))$('matchCount').textContent=(state.matches||[]).filter(match=>!projectionMatchIsFinal(match)).length;
+ document.querySelectorAll('#matches .game-card[data-match-id]').forEach(card=>{if(completedProjectionMatchIds.has(Number(card.dataset.matchId)))card.remove();});
+ if(!document.querySelector('#matches .game-card')){const target=$('matches');if(target)target.innerHTML='<div class="empty">Aucun match à afficher : les rencontres terminées sont retirées après une heure.</div>';}
+ return seen;
+}
 function liveStatus(event){
  const status=event.status||{};
  const type=status.type||{};
@@ -1570,7 +1611,9 @@ function renderLiveScores(events){
   return;
  }
  const statusRank={live:0,upcoming:1,final:2};
- refreshCompletedProjectionIds(events);
+ const finalSeenAt=refreshCompletedProjectionIds(events),now=Date.now();
+ events=events.filter(event=>liveStatus(event).kind!=='final'||now-Number(finalSeenAt[String(event.id)]||now)<FINAL_RETENTION_MS);
+ if(!events.length){target.innerHTML='<div class="live-score-empty">Les scores des matchs terminés sont retirés après une heure.</div>';return;}
  events.sort((a,b)=>{
   const sa=liveStatus(a),sb=liveStatus(b);
   return statusRank[sa.kind]-statusRank[sb.kind]||new Date(a.date)-new Date(b.date);
