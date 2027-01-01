@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-tickets-v5",
-  "updatedAt": "2027-01-01T18:20:00+01:00",
+  "version": "2027-01-01-tickets-v4",
+  "updatedAt": "2027-01-01T18:36:00+01:00",
   "bookmaker": "Winamax France",
   "oddsStatus": "MISE À JOUR 18:20 (Paris). SAFE déjà déclaré validé et misé par l’utilisateur : conservé sans modification. MI-FUN conservé sans modification (Leeds gagne + Spurs -12,5). FUN refait sans sélection commune avec MI-FUN : Tyrese Maxey 25+ points (cote publique indicative +113 ≈ 2,13) et Alperen Sengun 25+ points (+150 ≈ 2,50), combiné indicatif ≈ 5,33. Ces prix proviennent de références publiques américaines, PAS de cotes Winamax confirmées. Maxey : Embiid et LeBron ne figurent pas sur le rapport 76ers et sont annoncés de retour, ce qui peut réduire son volume. Sengun : absent du rapport blessure ; Dallas annonce Flagg DOUBTFUL, Gafford DOUBTFUL, Lively II OUT et P.J. Washington OUT. Tatum 25+ écarté car QUESTIONABLE (repos) ; Wembanyama écarté du nouveau FUN pour éviter le chevauchement avec le match des Spurs du MI-FUN et parce que le rapport Spurs était toujours NOT YET SUBMITTED dans le dernier rapport officiel disponible (11:45 ET / 17:45 Paris). FUN = WAIT jusqu’à vérification des prix Winamax et des dernières compositions.",
   "tickets": [
@@ -9,7 +9,7 @@
       "name": "SAFE",
       "minOdds": 1.6,
       "maxOdds": 2,
-      "target": "⏳ EN ATTENTE — cote indicative ≈1,34, donc sous ton objectif SAFE de 1,60 à 2,00. Je ne le valide pas et je ne conseille pas de le jouer tel quel.",
+      "target": "⏳ INCOMPLET — la sélection Spurs est retirée après confirmation de plusieurs absences majeures. Il ne reste que Leeds 1X (cote indicative ≈1,20), sous la cible 1,60–2,00. Aucun ajout artificiel.",
       "validationStatus": "WAIT",
       "legs": [
         {
@@ -19,14 +19,6 @@
           "odds": 1.2,
           "oddsStatus": "Estimation ≈1,20 déduite des cotes 1N2 Winamax publiées (référence du 31/12), pas une cote 1X directement confirmée.",
           "reason": "⏳ ATTENTE — Leeds reste invaincu à domicile dans l'échantillon de saison consulté, mais les compositions ne sont pas publiées. Farke a annoncé des décisions tardives pour Okafor, Rodon, Stach et Gudmundsson. Recontrôler le 1X exact sur Winamax."
-        },
-        {
-          "sport": "NBA",
-          "name": "San Antonio Spurs vainqueur",
-          "market": "Moneyline",
-          "odds": 1.12,
-          "oddsStatus": "Estimation ≈1,12 calculée à partir de lignes publiques autour de -800/-820 ; cote Winamax non vérifiée.",
-          "reason": "⏳ ATTENTE — les Spurs sont largement favoris, mais le rapport officiel de San Antonio n'était pas encore soumis à 17:50. Ne pas valider avant confirmation de Wembanyama et de la rotation."
         }
       ]
     },
@@ -34,7 +26,7 @@
       "name": "MI-FUN",
       "minOdds": 3,
       "maxOdds": 5,
-      "target": "⏳ EN ATTENTE — cote indicative ≈3,36, dans la fourchette MI-FUN ; aucune sélection n'est validée à 100 % pour le moment.",
+      "target": "⏳ INCOMPLET — la sélection Spurs -12,5 est retirée après confirmation de plusieurs absences majeures. Il ne reste que Leeds gagne (référence Winamax du 31/12 ≈1,76), sous la cible 3,00–5,00. Aucun ajout artificiel.",
       "validationStatus": "WAIT",
       "legs": [
         {
@@ -44,14 +36,6 @@
           "odds": 1.76,
           "oddsStatus": "Référence Winamax publiée le 31/12 (1,76), prix susceptible d'avoir évolué ; à vérifier dans l'application avant match.",
           "reason": "⏳ ATTENTE — référence Winamax retrouvée, mais pas de rafraîchissement direct en temps réel. Décisions tardives annoncées par Leeds ; attendre le onze officiel."
-        },
-        {
-          "sport": "NBA",
-          "name": "San Antonio Spurs -12,5",
-          "market": "Handicap match",
-          "odds": 1.91,
-          "oddsStatus": "Estimation ≈1,91 convertie depuis une ligne publique -110 ; pas une cote Winamax confirmée.",
-          "reason": "⏳ ATTENTE — spread public de référence -12,5. Les Spurs sont sur sept victoires consécutives mais jouent un back-to-back ; rapport blessures Spurs non soumis et statut d'Alex Sarr encore QUESTIONABLE."
         }
       ]
     },
