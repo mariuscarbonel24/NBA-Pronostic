@@ -1,44 +1,52 @@
 {
   "date": "2027-01-01",
   "version": "2027-01-01-matches-v5",
-  "updatedAt": "2027-01-01T17:26:00+01:00",
-  "methodology": "Actualisation à 15h03 heure de Paris. Projections indicatives reprises et recoupées avec le modèle DRatings (points projetés par équipe), les ratings offensifs/défensifs et bilans sur 10 matchs publiés par MySyndicate (données au 29-30 décembre), le tableau de lignes publiques actualisé à 08:49 ET et le rapport officiel NBA de blessures de 08:45 ET (14:45 Paris). Les statistiques des 20 derniers matchs, le pace détaillé, les splits domicile/extérieur complets et les lineups confirmés ne sont pas tous vérifiables : ne pas traiter ces projections comme certitudes. Les prix de marché ne remplacent pas une vérification finale des cotes dans Winamax. Correctif d'intégration : matchId numériques 1 à 6, identiques aux IDs numériques utilisés par l'application pour relier chaque match à sa projection. Actualisation complémentaire à 17:26 heure de Paris : dernier PDF officiel NBA accessible sur la page NBA.com = rapport 11:15 AM ET (17:15 Paris). Les équipes San Antonio, LA Clippers, Orlando et Milwaukee sont toujours indiquées NOT YET SUBMITTED ; aucune composition officielle confirmée trouvée. Statuts du rapport 11:15 ET substitués aux statuts du rapport 08:45 ET lorsqu'ils diffèrent. Aucune cote Winamax directement vérifiée dans cette actualisation ; projections existantes conservées, faute de nouveau modèle recalculé et de lignes actualisées fiables.",
+  "updatedAt": "2027-01-01T16:55:00+01:00",
+  "methodology": "Rapport actualisé à 16h55 heure de Paris. Calendrier recoupé NBA.com et CBS Sports. Statuts blessures issus du rapport officiel NBA du 1er janvier à 10:00 ET (16:00 Paris), complétés par les dépêches Reuters/AP lorsqu'elles apportent le contexte. Les moyennes joueurs sont les moyennes saison 2026-27 publiées le 1er janvier et les moyennes équipe sont celles des game notes NBA / previews disponibles. L'échantillon complet des 20 derniers matchs et les splits domicile/extérieur détaillés ne sont pas publiquement vérifiables pour toutes les équipes dans les sources consultées : ils ne sont pas simulés. Les formes 5/10 sont données uniquement quand une source les publie. Les projections de score sont des estimations composites et non des cotes ni des certitudes. Les lignes totales sont des références de marché publiques, non des prix Winamax confirmés. Vérifier les compositions et marchés avant match.",
   "sources": [
     {
-      "label": "Rapport officiel NBA blessures — 1er janvier 2027, 11:15 ET (17:15 Paris)",
-      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_11_15AM.pdf"
-    },
-    {
       "label": "Calendrier NBA officiel — 1er janvier 2027",
-      "url": "https://www.nba.com/schedule?cal=January"
+      "url": "https://www.nba.com/games?date=2027-01-01"
     },
     {
-      "label": "Projections de score par équipe — DRatings, matchs du 1er janvier",
-      "url": "https://www.dratings.com/predictor/nba-basketball-predictions/completed/10"
+      "label": "Calendrier détaillé CBS Sports — 1er janvier 2027",
+      "url": "https://www.cbssports.com/nba/schedule/20270101/"
     },
     {
-      "label": "Ratings attaque/défense et forme des équipes — MySyndicate, données au 29-30 décembre",
-      "url": "https://www.mysyndicate.io/nba/2027-01-01"
+      "label": "Rapport officiel NBA blessures — 1er janvier 2027, 10:00 ET (16:00 Paris)",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_10_00AM.pdf"
     },
     {
-      "label": "Lignes publiques NBA — tableau actualisé à 08:49 ET",
+      "label": "Moyennes joueurs 2026-27 actualisées au 1er janvier — données NBA.com",
+      "url": "https://court-kingz.com/nba/players"
+    },
+    {
+      "label": "Game notes Dallas-Houston — statistiques saison et confrontations",
+      "url": "https://www.nba.com/gamenotes/mavericks.pdf"
+    },
+    {
+      "label": "Cotes et lignes publiques NBA du 1er janvier",
       "url": "https://freeodds.com/nba/"
     },
     {
-      "label": "Cotes Winamax et marchés de score — comparateur SportyTrader (Wizards-Spurs)",
-      "url": "https://www.sportytrader.com/cotes/washington-wizards-san-antonio-spurs-8741915/"
+      "label": "Sixers-Bucks — statistiques saison, bilan et H2H",
+      "url": "https://basketball.realgm.com/nba/preview/2027-01-01/Philadelphia-at-Milwaukee/531000"
     },
     {
-      "label": "Cotes Winamax et marchés de score — comparateur SportyTrader (Houston-Dallas)",
-      "url": "https://www.sportytrader.com/cotes/houston-rockets-dallas-mavericks-8741919/"
+      "label": "Spurs-Wizards — forme et contexte",
+      "url": "https://sports.yahoo.com/nba/articles/spurs-face-wizards-look-8th-070341175.html"
     },
     {
-      "label": "Cotes Winamax et marchés de score — comparateur SportyTrader (Utah-Boston)",
-      "url": "https://www.sportytrader.com/cotes/utah-jazz-boston-celtics-8741920/"
+      "label": "Celtics-Jazz — forme et contexte",
+      "url": "https://www.reuters.com/sports/basketball/after-perfect-december-celtics-aim-extend-streak-vs-jazz--flm-2027-01-01/"
     },
     {
-      "label": "Cotes Winamax — Detroit-Orlando",
-      "url": "https://www.sportytrader.com/pronostics/detroit-pistons-orlando-magic-397765/"
+      "label": "Clippers-Raptors — forme et moyennes joueurs",
+      "url": "https://www.fubo.tv/news/nba/la-clippers-vs-toronto-raptors-where-to-watch-january-1-2027/"
+    },
+    {
+      "label": "Mavericks-Rockets — forme et moyennes joueurs",
+      "url": "https://www.fubo.tv/news/nba/dallas-mavericks-vs-houston-rockets-where-to-watch-january-1-2027/"
     }
   ],
   "matches": [
@@ -51,8 +59,9 @@
       "score2": 108,
       "total": 222,
       "totalMarketReference": 217.5,
-      "injury": "Rapport officiel NBA 11:15 ET / 17:15 Paris : San Antonio NON SOUMIS (aucun statut Spurs publié). Washington : Alex Sarr QUESTIONABLE (pouce droit), Will Riley QUESTIONABLE (migraine), Kyshawn George OUT (aine), Justin Champagnie OUT (pied), Anthony Gill OUT (non avec l'équipe), Tristan Vukcevic OUT (hanche), Jamir Watkins OUT (genou). Draymond Green, Moses Moody et Kristaps Porzingis également OUT (trade pending). Le statut d'Anthony Davis n'apparaît plus dans ce rapport; ne pas le présenter comme statut actualisé. Sources secondaires signalent Fox/Keldon Johnson OUT côté Spurs, non confirmés par le rapport officiel 11:15 ET car San Antonio n'a pas soumis.",
-      "rationale": "Projection de référence DRatings : 113,9–108,0, total 221,9 ; estimation arrondie 114–108. Ligne publique de référence 217,5, écart modèle d'environ +4,4 points vers OVER. San Antonio est à 9-1 sur ses dix derniers selon le relevé disponible, mais joue un back-to-back et un troisième match en quatre jours ; Washington sort d'une journée de repos. L'absence de Sarr, s'il est finalement OUT, affaiblirait encore Washington. Le rapport Spurs n'est pas soumis et le modèle ne donne qu'un avantage modéré sur le total : OVER à surveiller, pas un pari prioritaire. Actualisation 17:26 Paris : le rapport officiel 11:15 ET ne comporte toujours aucun rapport des Spurs ; côté Wizards, le rapport a évolué et inclut Anthony Gill ainsi que Draymond Green, Moses Moody et Kristaps Porzingis OUT (trade pending). Alex Sarr et Will Riley restent QUESTIONABLE. La projection 114-108 n'a pas été recalculée après ces statuts ; prudence renforcée.",
+      "injury": "Rapport NBA 10:00 ET / 16:00 Paris : San Antonio NON SOUMIS. Washington : Alex Sarr QUESTIONABLE (pouce), Will Riley QUESTIONABLE (migraine) ; Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (trade pending), Moses Moody (trade pending), Kristaps Porzingis (trade pending), Tristan Vukcevic et Jamir Watkins OUT. Anthony Davis transféré/non avec l'équipe. Lineups NON CONFIRMÉS.",
+      "rationale": "San Antonio arrive sur sept victoires consécutives et a fini décembre à 13-1 ; 17-2 à l'extérieur selon AP. Sa défense n'a concédé que 104,6 points par match sur la saison et moins de 105 durant la série récente. Washington a un bilan 12-22 et perd Anthony Davis après transfert ; l'incertitude sur Sarr pèse sur la protection du cercle. Projection 114-108 (222), soit +4,5 au-dessus de la ligne publique 217,5, mais le rythme et la fatigue des Spurs restent à contrôler. Match-up précédent récent non assez documenté pour une moyenne H2H robuste. Back-to-back des Spurs à confirmer via calendrier complet ; pas de claim ferme sur repos.",
+      "recentForm": "San Antonio : 7 victoires de suite, 13-1 en décembre. Washington : dernier résultat connu défaite 113-100 contre Toronto. Echantillon 5/10 détaillé non consolidé.",
       "teams": [
         {
           "name": "San Antonio Spurs",
@@ -62,7 +71,14 @@
               "pts": 31.7,
               "reb": 12.6,
               "ast": 2.9,
-              "status": "NON VÉRIFIÉ"
+              "status": "NON VÉRIFIÉ — rapport équipe non soumis"
+            },
+            {
+              "name": "Stephon Castle",
+              "pts": 17.9,
+              "reb": 5,
+              "ast": 7.1,
+              "status": "NON VÉRIFIÉ — rapport équipe non soumis"
             }
           ]
         },
@@ -74,7 +90,14 @@
               "pts": 11.1,
               "reb": 6.1,
               "ast": 1.5,
-              "status": "QUESTIONABLE"
+              "status": "QUESTIONABLE — pouce droit"
+            },
+            {
+              "name": "AJ Dybantsa",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — 24 points au dernier match, moyennes saison non recoupées"
             }
           ]
         }
@@ -88,9 +111,10 @@
       "score1": 103,
       "score2": 110,
       "total": 213,
-      "totalMarketReference": 211.5,
-      "injury": "Rapport officiel NBA 11:15 ET / 17:15 Paris : Orlando NON SOUMIS. Detroit : Cade Cunningham OUT (tendinopathie genou droit), John Collins OUT (cheville gauche), Taurean Prince OUT (arthroscopie genou droit). Statuts des joueurs two-way secondaires. Lineups non confirmés. Les absences de Paolo Banchero/Franz Wagner apparaissent dans des sources secondaires mais ne figurent pas dans le rapport officiel consulté.",
-      "rationale": "Projection DRatings : Orlando 103,3 – Detroit 109,6, total 212,9 ; ligne publique 211,5, avantage théorique OVER d'environ 1,4 point seulement. Orlando reste sur un succès 135-110 à Indiana, mais Banchero et Wagner sont signalés absents ; Cade Cunningham est OUT côté Detroit. Bilans sur les dix derniers : Orlando 6-4, Detroit 5-5 selon le relevé au 30 décembre. La faible marge modèle/marché et les absences rendent le match trop incertain pour un ticket.",
+      "totalMarketReference": 210.5,
+      "injury": "Rapport NBA 10:00 ET : Orlando NON SOUMIS. Detroit : Cade Cunningham OUT (tendinopathie genou droit), John Collins OUT (cheville), Taurean Prince OUT (arthroscopie genou). Statuts des autres joueurs à revalider. Lineups NON CONFIRMÉS.",
+      "rationale": "Projection 103-110 (213), légèrement au-dessus de la ligne publique 210,5, écart trop faible pour soutenir seul un OVER. Detroit a remporté quatre de ses cinq derniers matchs ; Orlando est à 3-2 sur ses cinq derniers selon RealGM, mais sort d'une défaite à l'extérieur. La perte de Cunningham retire création et volume de passes aux Pistons ; la disponibilité de Paolo Banchero/Franz Wagner n'est pas confirmée dans le rapport officiel consulté et ne doit pas être présumée. Repos/calendrier et H2H récents non établis assez solidement.",
+      "recentForm": "Detroit 4-1 sur les cinq derniers ; Orlando 3-2 sur les cinq derniers selon RealGM. Série 10/20 non vérifiée.",
       "teams": [
         {
           "name": "Orlando Magic",
@@ -100,7 +124,14 @@
               "pts": 19.3,
               "reb": 3.4,
               "ast": 3.1,
-              "status": "NON VÉRIFIÉ"
+              "status": "NON VÉRIFIÉ — rapport équipe non soumis"
+            },
+            {
+              "name": "Franz Wagner",
+              "pts": 24.7,
+              "reb": 6.8,
+              "ast": 7.7,
+              "status": "NON VÉRIFIÉ — ne pas supposer absent sans rapport"
             }
           ]
         },
@@ -113,6 +144,13 @@
               "reb": 8.4,
               "ast": 5.8,
               "status": "NON VÉRIFIÉ"
+            },
+            {
+              "name": "Cade Cunningham",
+              "pts": 24.2,
+              "reb": 5.1,
+              "ast": 8.3,
+              "status": "OUT — tendinopathie genou droit"
             }
           ]
         }
@@ -126,9 +164,10 @@
       "score1": 107,
       "score2": 113,
       "total": 220,
-      "totalMarketReference": 218.5,
-      "injury": "Rapport officiel NBA 11:15 ET / 17:15 Paris : LA Clippers NON SOUMIS. Toronto : Scottie Barnes OUT (genou droit), Kawhi Leonard OUT (chirurgie genou gauche), Trayce Jackson-Davis OUT (cheville gauche), Jakob Poeltl QUESTIONABLE (côtes), Immanuel Quickley QUESTIONABLE (doigt droit). Lineups non confirmés.",
-      "rationale": "Projection DRatings : Clippers 107,2 – Toronto 113,1, total 220,3 ; référence publique 218,5, écart d'environ +1,8. Les Clippers sont à 1-9 sur les dix derniers matchs et disputent un back-to-back ; Toronto est à 4-6 et a bénéficié de deux jours de repos. Toutefois, Barnes et Leonard sont OUT et Quickley/Poeltl QUESTIONABLE : le profil offensif de Toronto est très différent selon les disponibilités. Pas de pari avant lineups confirmés.",
+      "totalMarketReference": 217.5,
+      "injury": "Rapport NBA 10:00 ET : Clippers NON SOUMIS. Toronto : Scottie Barnes OUT (genou droit), Kawhi Leonard OUT (chirurgie genou), Trayce Jackson-Davis OUT (cheville), Jakob Poeltl QUESTIONABLE (côtes), Immanuel Quickley QUESTIONABLE (doigt). Lineups NON CONFIRMÉS.",
+      "rationale": "Projection 107-113 (220), +2,5 points sur la ligne de référence 217,5. Toronto a l'avantage du terrain et reste sur deux victoires parmi ses cinq derniers ; les Clippers ont perdu quatre de leurs cinq derniers et restent sur quatre défaites consécutives selon les previews consultées. Toutefois les absences de Barnes et Leonard réduisent fortement la création et le scoring de Toronto ; Poeltl/Quickley incertains peuvent modifier les rotations. H2H récent trop faible/non consolidé pour tirer une conclusion. Éviter les props Toronto tant que Quickley et Poeltl ne sont pas confirmés.",
+      "recentForm": "Clippers 1-4 ou quatre défaites consécutives selon les aperçus ; Toronto 2 victoires sur les 5 derniers et 2 victoires de suite à domicile. Echantillon exact à confirmer.",
       "teams": [
         {
           "name": "LA Clippers",
@@ -138,6 +177,13 @@
               "pts": 19,
               "reb": 2,
               "ast": 6.7,
+              "status": "NON VÉRIFIÉ — rapport équipe non soumis"
+            },
+            {
+              "name": "Brandon Ingram",
+              "pts": 15.8,
+              "reb": 4.4,
+              "ast": 3.9,
               "status": "NON VÉRIFIÉ"
             }
           ]
@@ -151,6 +197,13 @@
               "reb": 5.9,
               "ast": 4.3,
               "status": "NON VÉRIFIÉ"
+            },
+            {
+              "name": "Immanuel Quickley",
+              "pts": 18,
+              "reb": 3.8,
+              "ast": 7.1,
+              "status": "QUESTIONABLE — doigt droit"
             }
           ]
         }
@@ -164,9 +217,10 @@
       "score1": 117,
       "score2": 109,
       "total": 226,
-      "totalMarketReference": 228.5,
-      "injury": "Rapport officiel NBA 11:15 ET / 17:15 Paris : Philadelphia : Kentavious Caldwell-Pope QUESTIONABLE (orteil gauche), VJ Edgecombe QUESTIONABLE (contusion lombaire), Ariel Hukporti OUT (rupture tendon d'Achille). Milwaukee NON SOUMIS. Lineups non confirmés.",
-      "rationale": "Projection DRatings : Philadelphia 117,2 – Milwaukee 108,5, total 225,7 ; ligne publique à 228,5 après une hausse d'environ 4 points par rapport à l'ouverture. Écart modèle d'environ -2,8 points vers UNDER. Milwaukee a perdu ses dix derniers matchs dans le relevé disponible et n'a qu'un jour de repos ; Philadelphia est à 4-6 sur les dix derniers. L'UNDER est un angle à surveiller, mais l'absence du rapport Milwaukee et la hausse de marché créent une incertitude importante.",
+      "totalMarketReference": 225.5,
+      "injury": "Rapport NBA 10:00 ET : Philadelphia — Kentavious Caldwell-Pope QUESTIONABLE (orteil), VJ Edgecombe QUESTIONABLE (dos), Ariel Hukporti OUT (Achille). Milwaukee NON SOUMIS : statut de Giannis/rotation non confirmé. Lineups NON CONFIRMÉS.",
+      "rationale": "Projection 117-109 (226), quasi alignée sur le total de marché 225,5 : aucun avantage de total clair. Philadelphia 22-12, 11-6 à l'extérieur ; Milwaukee 5-30, 4-13 à domicile selon RealGM. Les deux H2H de saison régulière ont été gagnés par Philly (127-116 et 132-129), mais deux matchs ne suffisent pas à une projection stable. Sur la saison, Philly marque 111,7 et concède 111,8 ; Milwaukee marque 108,6 et concède 119,8. Le contexte Bucks est très mauvais, mais rapport d'équipe non soumis : attendre le statut des cadres avant de considérer le moneyline ou un handicap.",
+      "recentForm": "Bilan saison 76ers 22-12 ; Bucks 5-30. Les résultats exacts sur 5/10 derniers ne sont pas consolidés.",
       "teams": [
         {
           "name": "Philadelphia 76ers",
@@ -177,6 +231,13 @@
               "reb": 3.4,
               "ast": 5.3,
               "status": "NON VÉRIFIÉ"
+            },
+            {
+              "name": "Joel Embiid",
+              "pts": 19.8,
+              "reb": 9,
+              "ast": 4.2,
+              "status": "NON VÉRIFIÉ"
             }
           ]
         },
@@ -184,11 +245,18 @@
           "name": "Milwaukee Bucks",
           "players": [
             {
-              "name": "Kel'el Ware",
-              "pts": 12.4,
-              "reb": 8.4,
-              "ast": 1.5,
-              "status": "NON VÉRIFIÉ"
+              "name": "Tyler Herro",
+              "pts": 20.4,
+              "reb": 4.2,
+              "ast": 4.6,
+              "status": "NON VÉRIFIÉ — rapport équipe non soumis"
+            },
+            {
+              "name": "Giannis Antetokounmpo",
+              "pts": 26.7,
+              "reb": 12.3,
+              "ast": 5.2,
+              "status": "NON VÉRIFIÉ — rapport équipe non soumis"
             }
           ]
         }
@@ -202,9 +270,10 @@
       "score1": 109,
       "score2": 117,
       "total": 226,
-      "totalMarketReference": 221.5,
-      "injury": "Rapport officiel NBA 11:15 ET / 17:15 Paris : Dallas : Cooper Flagg DOUBTFUL (contusion bras droit), Daniel Gafford DOUBTFUL (entorse genou gauche), Kyrie Irving OUT (gestion genou gauche), Dereck Lively II OUT (chirurgie pied), P.J. Washington OUT (entorse annulaire gauche), Caleb Martin DOUBTFUL (contusion cheville gauche), Jett Howard et Tobi Lawal OUT. Houston : Tari Eason QUESTIONABLE (bandelette ilio-tibiale), Julian Phillips OUT. Lineups non confirmés.",
-      "rationale": "Projection DRatings : Dallas 109,2 – Houston 117,2, total 226,4 ; ligne publique de référence 221,5, écart modèle +4,9 vers OVER. Dallas reste sur cinq victoires et a trois jours de repos, mais le grand nombre d'absents, surtout Flagg/Gafford DOUBTFUL et Lively/Kyrie/P.J. Washington OUT, peut fortement changer le profil du match. Houston est solide à domicile mais arrive avec trois défaites de suite. Le modèle ne doit pas être pris au pied de la lettre tant que les minutes et rotations de Dallas ne sont pas confirmées : marché FUN uniquement, voire à éviter si Flagg et Gafford sont OUT.",
+      "totalMarketReference": 220.5,
+      "injury": "Rapport NBA 10:00 ET : Dallas — Cooper Flagg DOUBTFUL (bras), Daniel Gafford DOUBTFUL (genou), Caleb Martin DOUBTFUL (cheville), Kyrie Irving OUT (genou), Dereck Lively II OUT (pied), P.J. Washington OUT (doigt), Jett Howard et Tobi Lawal OUT. Houston — Tari Eason QUESTIONABLE (bandelette ilio-tibiale), Julian Phillips OUT. Lineups NON CONFIRMÉS.",
+      "rationale": "Projection 109-117 (226), +5,5 au-dessus de la ligne publique 220,5. Les moyennes saison des game notes sont Dallas 114,5 marqués / 111,4 encaissés et Houston 117,2 / 109,9 ; Dallas a gagné cinq matchs de suite et Houston en a perdu trois. H2H 2026-27 partagé : Houston 128-110 le 21 octobre, Dallas 116-111 le 30 octobre (2 rencontres). Les absences de Flagg/Gafford (doubtful) et Irving/Lively/P.J. Washington (out) bouleversent l'attaque et la protection du cercle. Malgré un total projeté supérieur, l'incertitude de rotation rend le match trop fragile pour ticket avant lineups.",
+      "recentForm": "Dallas 5 victoires consécutives et 8-2 sur les dix derniers selon aperçu Fubo ; Houston 3 défaites consécutives. Saison : DAL 114,5 PPG / 111,4 OPP PPG ; HOU 117,2 / 109,9.",
       "teams": [
         {
           "name": "Dallas Mavericks",
@@ -214,7 +283,14 @@
               "pts": 28,
               "reb": 7,
               "ast": 8.2,
-              "status": "DOUBTFUL"
+              "status": "DOUBTFUL — contusion bras droit"
+            },
+            {
+              "name": "Daniel Gafford",
+              "pts": 10.3,
+              "reb": 6.3,
+              "ast": 2.1,
+              "status": "DOUBTFUL — entorse genou gauche"
             }
           ]
         },
@@ -226,6 +302,13 @@
               "pts": 23,
               "reb": 9.2,
               "ast": 7.3,
+              "status": "NON VÉRIFIÉ"
+            },
+            {
+              "name": "Kevin Durant",
+              "pts": 21.3,
+              "reb": 4.7,
+              "ast": 3.8,
               "status": "NON VÉRIFIÉ"
             }
           ]
@@ -240,9 +323,10 @@
       "score1": 116,
       "score2": 108,
       "total": 224,
-      "totalMarketReference": 226.5,
-      "injury": "Rapport officiel NBA 11:15 ET / 17:15 Paris : Boston : Jayson Tatum QUESTIONABLE (repos), Mitchell Robinson QUESTIONABLE (repos), Devin Carter DOUBTFUL (poignet droit). Utah : Ace Bailey OUT (hanche), Josh Green OUT (cheville), Jaxson Hayes OUT (tendinite genou), Jusuf Nurkic OUT (gestion pied/talon), Darryn Peterson OUT (adducteur). Lineups non confirmés.",
-      "rationale": "Projection DRatings : Boston 116,1 – Utah 107,6, total 223,7 ; ligne publique 226,5, avantage théorique UNDER d'environ 2,8 points. Boston est à 10-0 sur les dix derniers matchs selon le relevé disponible, Utah à 4-6 ; les Celtics ont remporté treize matchs de suite selon l'avant-match. La ligne totale a toutefois progressé d'environ 3 points depuis l'ouverture. L'UNDER 227,5 est un marché à étudier, surtout si Tatum est absent ou limité ; son statut QUESTIONABLE reste le principal risque.",
+      "totalMarketReference": 225.5,
+      "injury": "Rapport NBA 10:00 ET : Boston — Jayson Tatum QUESTIONABLE (repos), Mitchell Robinson QUESTIONABLE (repos), Devin Carter DOUBTFUL (poignet). Utah — Ace Bailey OUT (hanche), Josh Green OUT (cheville), Jaxson Hayes OUT (genou), Jusuf Nurkic OUT (gestion pied/talon), Darryn Peterson OUT (adducteur) ; statuts two-way incertains. Lineups NON CONFIRMÉS.",
+      "rationale": "Projection 116-108 (224), environ 1,5 point sous la ligne publique 225,5 : edge théorique faible. Boston reste sur 12-0 en décembre et vise une 14e victoire consécutive ; Reuters indique que les Celtics ont battu Utah 144-129 le 18 décembre. Boston encaisse seulement 104,2 points par match ; Utah concède 117,3 et a perdu sept de ses neuf derniers, avec 3-14 à domicile. Tatum QUESTIONABLE est le pivot du match ; si absent ou limité, la création et le total Boston baissent. Utah commet le plus de pertes de balle en NBA (16,3 par match). Ne pas jouer l'UNDER sans confirmation Tatum.",
+      "recentForm": "Boston 12-0 en décembre, série de 13 victoires évoquée par Reuters ; Utah 2-3 sur les cinq derniers selon RealGM, 7 défaites sur les 9 derniers selon Reuters. H2H récent : Boston a gagné 144-129 le 18 décembre.",
       "teams": [
         {
           "name": "Boston Celtics",
@@ -252,7 +336,14 @@
               "pts": 27.4,
               "reb": 6.9,
               "ast": 7,
-              "status": "QUESTIONABLE"
+              "status": "QUESTIONABLE — repos"
+            },
+            {
+              "name": "Jaylen Brown",
+              "pts": 20.6,
+              "reb": 5.6,
+              "ast": 3.3,
+              "status": "NON VÉRIFIÉ"
             }
           ]
         },
@@ -264,6 +355,13 @@
               "pts": 18.8,
               "reb": 6.2,
               "ast": 1.8,
+              "status": "NON VÉRIFIÉ"
+            },
+            {
+              "name": "Keyonte George",
+              "pts": 20.2,
+              "reb": 3.7,
+              "ast": 7.4,
               "status": "NON VÉRIFIÉ"
             }
           ]
