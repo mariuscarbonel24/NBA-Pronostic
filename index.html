@@ -800,7 +800,7 @@ function footballMarketClass(market){
  if(/but|goal|over|under|plus de|moins de|total/.test(value))return 'football-market-goals';
  return 'football-market-neutral';
 }
-function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v77 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v78 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -2778,5 +2778,16 @@ body.app-shell #betHistory .pending-ticket .take-panel>p{margin:10px 0 0!importa
 body.app-shell .chart-detail-head>div>small{display:block!important}
 body.app-shell .chart-detail-head>div>strong{display:block!important}
 body.app-shell .chart-detail-head strong:before{display:none!important}
+</style>
+<style id="courtside-chart-current-layout-v78">
+body.app-shell .chart-current{display:block!important;width:100%!important;min-width:0!important;margin:0 0 8px!important;padding:12px 14px!important;box-sizing:border-box!important;text-align:left!important}
+body.app-shell .chart-current>div{display:block!important;width:100%!important;min-width:0!important}
+body.app-shell .chart-current>span{display:none!important}
+body.app-shell .chart-current small{display:block!important;text-align:left!important;margin:0!important}
+body.app-shell .chart-current strong{display:block!important;width:100%!important;text-align:left!important;margin:2px 0 0!important}
+body.app-shell .chart-current-meta{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important;justify-content:stretch!important;gap:4px 12px!important;width:100%!important;margin-top:8px!important;text-align:left!important}
+body.app-shell .chart-current-meta>span,body.app-shell .chart-current-meta>strong{display:block!important;min-width:0!important;text-align:left!important;overflow-wrap:anywhere!important}
+body.app-shell .chart-current-meta strong{margin:0!important}
+@media(max-width:360px){body.app-shell .chart-current-meta{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </body></html>
