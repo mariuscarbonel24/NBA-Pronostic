@@ -1391,23 +1391,6 @@ $('ticketPanels').addEventListener('click',e=>{
  if(stakePreset){const i=Number(stakePreset.dataset.stakeTicket),field=document.querySelector('[data-real-stake="'+i+'"]');if(field)field.value=(Number(state.bankroll.balance)*Number(stakePreset.dataset.stakePct)).toFixed(2);return;}
  const confirm=e.target.closest('[data-confirm-ticket]');
  if(confirm){const i=Number(confirm.dataset.confirmTicket),t=state.tickets[i],key=ticketDecisionKey(t);const odds=Number(document.querySelector(`[data-real-odds="${i}"]`)?.value),stake=Number(document.querySelector(`[data-real-stake="${i}"]`)?.value);const minimum=Number(t.minOdds||(i===1?3:i===2?5:0));if(!(odds>1)){alert("Entre la cote combinée réellement obtenue sur Winamax.");return;}if(minimum&&odds<minimum){alert(`Cote réelle ${odds.toFixed(2)} inférieure au minimum demandé (${minimum.toFixed(2)}). Ce ticket ne peut pas être enregistré comme joué.`);return;}if(!(stake>0)||stake>Number(state.bankroll.balance)){alert("Entre une mise valide, positive et ne dépassant pas ton solde actuel.");return;}const actualBet={date:new Date().toISOString(),ticket:t.name,stake:Number(stake.toFixed(2)),odds:Number(odds.toFixed(2)),referenceOdds:combined(t),balanceAtPlacement:Number(state.bankroll.balance)||0,referencePct:Number((stakeRates[i]*100).toFixed(2)),referenceStake:Number(((Number(state.bankroll.balance)||0)*stakeRates[i]).toFixed(2)),stakePctOfBankroll:Number((stake/(Number(state.bankroll.balance)||1)*100).toFixed(2)),legs:JSON.parse(JSON.stringify(t.legs)),result:"pending",stakeDebited:true,appliedDelta:0};state.bankroll.bets.unshift(actualBet);state.bankroll.balance=Number(((Number(state.bankroll.balance)||0)-actualBet.stake).toFixed(2));recordSnapshot("Mise engagée · "+actualBet.ticket);state.ticketDecisions[key]={choice:"taken",actualOdds:actualBet.odds,actualStake:actualBet.stake,betDate:actualBet.date};persist();alert("Pari enregistré : la mise a été retirée du solde disponible et reste en attente. Tu peux maintenant recalculer les autres mises sur le solde restant.");return;}
- const saveCustomOdds=e.target.closest('[data-save-custom-bet-odds]');
- if(saveCustomOdds){
-  const index=Number(saveCustomOdds.dataset.saveCustomBetOdds);
-  const bet=state.bankroll.bets[index];
-  const input=document.querySelector('[data-custom-bet-odds="'+index+'"]');
-  const nextOdds=Number(input?.value);
-  if(!bet||!bet.custom||bet.result!=='pending'){alert('Ce ticket personnel n’est plus modifiable.');return;}
-  if(!(nextOdds>1)||!Number.isFinite(nextOdds)){alert('Entre une cote valide supérieure à 1.');return;}
-  const previousOdds=Number(bet.odds)||0;
-  bet.odds=Number(nextOdds.toFixed(2));
-  bet.oddsUpdatedAt=new Date().toISOString();
-  recordSnapshot('Cote modifiée · '+bet.ticket+' · '+previousOdds.toFixed(2)+' → '+bet.odds.toFixed(2));
-  persist();
-  render();
-  alert('Nouvelle cote enregistrée : '+bet.odds.toFixed(2)+'. La mise reste inchangée et le gain potentiel a été recalculé.');
-  return;
- }
  });
 $('ticketPanels').addEventListener('change',e=>{const n=e.target.closest('[data-leg-name]'),o=e.target.closest('[data-leg-odds]');if(n||o){const el=n||o,[i,j]=el.dataset[n?'legName':'legOdds'].split(':').map(Number);state.tickets[i].legs[j][n?'name':'odds']=el.value;const score=el.closest('.ticket').querySelector('.score');score.textContent=combined(state.tickets[i])===null?'À confirmer':combined(state.tickets[i]).toFixed(2);try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}}});
 $('archiveBtn').addEventListener('click',()=>{state.archives.unshift({date:new Date().toLocaleDateString('fr-FR'),matches:JSON.parse(JSON.stringify(state.matches)),tickets:JSON.parse(JSON.stringify(state.tickets)),bankroll:JSON.parse(JSON.stringify(state.bankroll))});persist();alert('Journée archivée 👍')});
@@ -1419,7 +1402,33 @@ document.addEventListener('click',e=>{if(e.target.closest('#createCustomTicket')
 $('customTicketPanel').addEventListener('input',e=>{if(e.target.id==='customStakeRate'){const pct=Number(e.target.value)||0;const amount=Number(((Number(state.bankroll.balance)||0)*pct).toFixed(2));const preview=$('customStakePreview');if(preview)preview.textContent=money(amount);}});
 $('customTicketPanel').addEventListener('change',e=>{if(e.target.id==='customStakeRate'){const pct=Number(e.target.value)||0;const amount=Number(((Number(state.bankroll.balance)||0)*pct).toFixed(2));const preview=$('customStakePreview');if(preview)preview.textContent=money(amount);}});
 $('betHistory').addEventListener('change',e=>{const select=e.target.closest('[data-bet-result]');if(!select)return;const bet=state.bankroll.bets[Number(select.dataset.betResult)];if(!bet)return;bet.pendingResult=select.value;render();});
-$('betHistory').addEventListener('click',e=>{const button=e.target.closest('[data-confirm-bet-result]');if(!button)return;const index=Number(button.dataset.confirmBetResult);const bet=state.bankroll.bets[index];if(!bet)return;const card=button.closest('.card');const select=card&&card.querySelector('[data-bet-result]');const result=select?select.value:(bet.pendingResult||bet.result);let payout=null;if(result==='won'||result==='cashout'){const input=card&&card.querySelector('[data-bet-payout-draft]');const raw=input?input.value.trim():'';if(raw===''){alert('Saisis le montant réellement encaissé avant de confirmer ce ticket gagnant.');return;}payout=Number(raw);if(!Number.isFinite(payout)||payout<0.01){alert('Entre un montant encaissé valide, supérieur à 0 €.');return;}}bet.result=result;if(result==='pending'){delete bet.resolvedAt;bet.payoutAmount=null;bet.needsPayoutEntry=false;}else{bet.resolvedAt=new Date().toISOString();if(result==='won'||result==='cashout'){bet.payoutAmount=Number(payout.toFixed(2));bet.needsPayoutEntry=false;}else{bet.payoutAmount=null;bet.needsPayoutEntry=false;}}delete bet.pendingResult;updateBetAccounting(bet,(result==='cashout'?'Cash-out confirmé · ':result==='won'?'Gain confirmé · ':result==='lost'?'Perte confirmée · ':result==='void'?'Ticket annulé · ':'Résultat remis en attente · ')+bet.ticket);render();alert(result==='won'?'Gain enregistré et bankroll actualisée.':result==='lost'?'Perte enregistrée. La mise déjà engagée reste déduite de la bankroll.':result==='void'?'Ticket annulé : mise remboursée dans la bankroll.':'Résultat enregistré et suivi actualisé.');});
+$('betHistory').addEventListener('click',e=>{
+ const saveOddsButton=e.target.closest('[data-save-custom-bet-odds]');
+ if(saveOddsButton){
+  const index=Number(saveOddsButton.dataset.saveCustomBetOdds);
+  const bet=state.bankroll.bets[index];
+  const card=saveOddsButton.closest('.card');
+  const input=card&&card.querySelector('[data-custom-bet-odds]');
+  const nextOdds=input?Number(input.value):NaN;
+  if(!bet||bet.custom!==true||bet.result!=='pending'){
+   alert('Ce ticket personnel n’est plus modifiable.');
+   return;
+  }
+  if(!Number.isFinite(nextOdds)||nextOdds<=1){
+   alert('Entre une cote valide supérieure à 1.');
+   if(input)input.focus();
+   return;
+  }
+  const previousOdds=Number(bet.odds)||0;
+  bet.odds=Number(nextOdds.toFixed(2));
+  bet.oddsUpdatedAt=new Date().toISOString();
+  bet.oddsChange={from:previousOdds,to:bet.odds,at:bet.oddsUpdatedAt};
+  persist();
+  alert('Cote mise à jour : '+bet.odds.toFixed(2)+'. La mise reste inchangée et le gain potentiel a été recalculé.');
+  return;
+ }
+ const button=e.target.closest('[data-confirm-bet-result]');
+ if(!button)return;const index=Number(button.dataset.confirmBetResult);const bet=state.bankroll.bets[index];if(!bet)return;const card=button.closest('.card');const select=card&&card.querySelector('[data-bet-result]');const result=select?select.value:(bet.pendingResult||bet.result);let payout=null;if(result==='won'||result==='cashout'){const input=card&&card.querySelector('[data-bet-payout-draft]');const raw=input?input.value.trim():'';if(raw===''){alert('Saisis le montant réellement encaissé avant de confirmer ce ticket gagnant.');return;}payout=Number(raw);if(!Number.isFinite(payout)||payout<0.01){alert('Entre un montant encaissé valide, supérieur à 0 €.');return;}}bet.result=result;if(result==='pending'){delete bet.resolvedAt;bet.payoutAmount=null;bet.needsPayoutEntry=false;}else{bet.resolvedAt=new Date().toISOString();if(result==='won'||result==='cashout'){bet.payoutAmount=Number(payout.toFixed(2));bet.needsPayoutEntry=false;}else{bet.payoutAmount=null;bet.needsPayoutEntry=false;}}delete bet.pendingResult;updateBetAccounting(bet,(result==='cashout'?'Cash-out confirmé · ':result==='won'?'Gain confirmé · ':result==='lost'?'Perte confirmée · ':result==='void'?'Ticket annulé · ':'Résultat remis en attente · ')+bet.ticket);render();alert(result==='won'?'Gain enregistré et bankroll actualisée.':result==='lost'?'Perte enregistrée. La mise déjà engagée reste déduite de la bankroll.':result==='void'?'Ticket annulé : mise remboursée dans la bankroll.':'Résultat enregistré et suivi actualisé.');});
 function setChartExpanded(expanded){
  chartExpanded=!!expanded;
  const panel=document.querySelector('.chart-dashboard');
@@ -2066,6 +2075,18 @@ body.app-shell #matches .analysis-team.home-team,body.app-shell #matches .analys
 body.app-shell #matches .analysis-team.home-team>b,body.app-shell #matches .analysis-team.away-team>b{color:inherit!important}
 body.dark-mode.app-shell #matches .analysis-team.home-team,body.dark-mode.app-shell #matches .analysis-team.away-team{background:#192431!important;border:1px solid #344355!important;border-top-width:1px!important;box-shadow:none!important}
 body.dark-mode.app-shell #matches .analysis-team.home-team>b,body.dark-mode.app-shell #matches .analysis-team.away-team>b{color:#e1eaf5!important}
+</style>
+<style id="ios-input-zoom-fix-v1">
+html,body{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body.app-shell input:not([type="checkbox"]):not([type="radio"]),
+body.app-shell select,
+body.app-shell textarea{
+ font-size:16px!important;
+}
+body.app-shell .chart-metric-control .field,
+body.app-shell #chart .chart-controls .field{
+ font-size:16px!important;
+}
 </style>
 <script src="/winamax-odds.js?v=20270101-odds5"></script>
 </body></html>
