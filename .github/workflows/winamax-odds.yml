@@ -72,47 +72,44 @@ jobs:
           console.log('NBA events found:', nbaEvents.length);
           if (!nbaEvents.length) throw new Error('No NBA events returned; refusing to publish an empty feed.');
 
-          const results = new Array(nbaEvents.length);
-          let cursor = 0;
-          async function worker() {
-            while (true) {
-              const index = cursor++;
-              if (index >= nbaEvents.length) return;
-              const event = nbaEvents[index];
-              const eventId = event.eventId ?? event.id;
-              if (!eventId) continue;
-              const detail = await getJson(`${base}/events/${encodeURIComponent(eventId)}`, 'Event ' + eventId);
-              const root = detail?.event ?? detail?.data ?? detail;
-              const markets = Array.isArray(root?.markets) ? root.markets : (Array.isArray(detail?.markets) ? detail.markets : []);
-              const cleanMarkets = markets.filter(m => m && m.isActive !== false).map(m => ({
-                canonicalMarket: m.canonicalMarket ?? 'OTHER',
-                rawName: m.rawName ?? m.canonicalMarket ?? 'Marché',
-                period: m.period ?? null,
-                line: m.line ?? null,
-                moreInfo: m.moreInfo && typeof m.moreInfo === 'object' ? { player: m.moreInfo.player ?? null } : null,
-                isActive: m.isActive !== false,
-                selections: (Array.isArray(m.selections) ? m.selections : [])
-                  .filter(s => s && s.isActive !== false && Number(s.odds) > 1)
-                  .map(s => ({
-                    canonicalOutcome: s.canonicalOutcome ?? null,
-                    rawName: s.rawName ?? s.canonicalOutcome ?? 'Sélection',
-                    odds: Number(s.odds),
-                    line: s.line ?? null,
-                    isActive: s.isActive !== false
-                  }))
-              })).filter(m => m.selections.length);
-              results[index] = {
-                eventId: String(eventId),
-                home: event.home?.name ?? event.home ?? null,
-                away: event.away?.name ?? event.away ?? null,
-                league: event.league?.name ?? event.league ?? 'NBA',
-                startTime: event.startTime ?? null,
-                markets: cleanMarkets
-              };
-              console.log('Event', eventId, ':', cleanMarkets.length, 'active markets');
-            }
+          const results = [];
+          for (let index = 0; index < nbaEvents.length; index++) {
+            // PulseScore BASIC permits one request per second per bookmaker.
+            // Keep detail requests sequential and leave a safety margin.
+            await new Promise(resolve => setTimeout(resolve, 1250));
+            const event = nbaEvents[index];
+            const eventId = event.eventId ?? event.id;
+            if (!eventId) continue;
+            const detail = await getJson(`${base}/events/${encodeURIComponent(eventId)}`, 'Event ' + eventId);
+            const root = detail?.event ?? detail?.data ?? detail;
+            const markets = Array.isArray(root?.markets) ? root.markets : (Array.isArray(detail?.markets) ? detail.markets : []);
+            const cleanMarkets = markets.filter(m => m && m.isActive !== false).map(m => ({
+              canonicalMarket: m.canonicalMarket ?? 'OTHER',
+              rawName: m.rawName ?? m.canonicalMarket ?? 'Marché',
+              period: m.period ?? null,
+              line: m.line ?? null,
+              moreInfo: m.moreInfo && typeof m.moreInfo === 'object' ? { player: m.moreInfo.player ?? null } : null,
+              isActive: m.isActive !== false,
+              selections: (Array.isArray(m.selections) ? m.selections : [])
+                .filter(s => s && s.isActive !== false && Number(s.odds) > 1)
+                .map(s => ({
+                  canonicalOutcome: s.canonicalOutcome ?? null,
+                  rawName: s.rawName ?? s.canonicalOutcome ?? 'Sélection',
+                  odds: Number(s.odds),
+                  line: s.line ?? null,
+                  isActive: s.isActive !== false
+                }))
+            })).filter(m => m.selections.length);
+            results.push({
+              eventId: String(eventId),
+              home: event.home?.name ?? event.home ?? null,
+              away: event.away?.name ?? event.away ?? null,
+              league: event.league?.name ?? event.league ?? 'NBA',
+              startTime: event.startTime ?? null,
+              markets: cleanMarkets
+            });
+            console.log('Event', eventId, ':', cleanMarkets.length, 'active markets');
           }
-          await Promise.all(Array.from({ length: Math.min(4, nbaEvents.length) }, () => worker()));
           const events = results.filter(Boolean);
           if (!events.length) throw new Error('No event details could be retrieved.');
           const output = {
