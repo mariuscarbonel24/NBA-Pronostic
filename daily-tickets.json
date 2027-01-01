@@ -1,87 +1,30 @@
 {
-  "date": "2026-12-31",
-  "version": "2026-12-31-v9",
-  "updatedAt": "2026-12-31T16:44:01.975Z",
+  "date": "2027-01-01",
+  "version": "2027-01-01-tickets-v1",
+  "updatedAt": "2027-01-01T12:54:00+01:00",
   "bookmaker": "Winamax France",
-  "oddsStatus": "SAFE : cote de référence à vérifier dans Winamax. MI-FUN et FUN : lignes et cotes indicatives ; seules les sélections réellement disponibles dans Winamax doivent être retenues, puis saisir la cote combinée réelle.",
+  "oddsStatus": "Aucune cote Winamax n'a pu être vérifiée. Les lignes totales citées dans l'analyse sont des références publiques américaines, pas des prix Winamax. Aucun ticket n'est forcé : les trois listes de sélections restent vides tant que les statuts, compositions et prix exploitables ne sont pas suffisamment confirmés.",
   "tickets": [
     {
       "name": "SAFE",
-      "minOdds": 0,
-      "target": "Pacers – Magic : total du match, moins de 217,5 points · cote de référence 1,74",
-      "legs": [
-        {
-          "name": "Indiana Pacers – Orlando Magic",
-          "market": "TOTAL DU MATCH : moins de 217,5 points",
-          "odds": "1.74",
-          "reason": "Les absences de Banchero, Franz Wagner et Haliburton pèsent sur les rotations offensives. La ligne reste à contrôler dans Winamax.",
-          "oddsStatus": "Cote de référence publique 1,74 ; à confirmer dans Winamax."
-        }
-      ]
+      "minOdds": 1.6,
+      "maxOdds": 2,
+      "target": "Non constitué : aucune sélection suffisamment robuste et vérifiée pour le moment.",
+      "legs": []
     },
     {
       "name": "MI-FUN",
       "minOdds": 3,
-      "target": "NOUVEAU TICKET TEST – Combiné 3 totaux : Spurs–Hornets +207,5 · Nuggets–Timberwolves -230,5 · Heat–Thunder +229,5 · cote indicative ~5,12 (minimum exigé 3,00)",
-      "legs": [
-        {
-          "name": "San Antonio Spurs – Charlotte Hornets",
-          "market": "TOTAL DU MATCH : plus de 207,5 points",
-          "odds": "1.70",
-          "reason": "Projection du fichier NBA du jour : 109–100, soit 209 points, légèrement au-dessus de la référence de marché à 207,5. Écart limité : pari à considérer comme spéculatif.",
-          "oddsStatus": "Cote indicative de test, non vérifiée dans Winamax."
-        },
-        {
-          "name": "Denver Nuggets – Minnesota Timberwolves",
-          "market": "TOTAL DU MATCH : moins de 230,5 points",
-          "odds": "1.75",
-          "reason": "Projection du fichier NBA du jour : 114–116, soit 230 points, légèrement sous la référence de marché à 230,5. Statut OUT d'Anthony Edwards mentionné dans les données ; vérifier les compositions.",
-          "oddsStatus": "Cote indicative de test, non vérifiée dans Winamax."
-        },
-        {
-          "name": "Miami Heat – Oklahoma City Thunder",
-          "market": "TOTAL DU MATCH : plus de 229,5 points",
-          "odds": "1.72",
-          "reason": "Projection du fichier NBA du jour : 111–119, soit 230 points, juste au-dessus de la référence de marché à 229,5. Plusieurs absences du Thunder sont signalées ; vérifier les titulaires avant le match.",
-          "oddsStatus": "Cote indicative de test, non vérifiée dans Winamax."
-        }
-      ]
+      "maxOdds": 5,
+      "target": "Non constitué : aucune combinaison diversifiée avec avantage démontré et cotes Winamax vérifiées.",
+      "legs": []
     },
     {
       "name": "FUN",
       "minOdds": 5,
-      "target": "Combiné 4 matchs : Atlanta HT/FT + Booker 28,5+ points + Wembanyama 11,5+ rebonds + Randle 6,5+ rebonds · cote indicative ~8,68 (minimum exigé 5,00)",
-      "legs": [
-        {
-          "name": "Milwaukee Bucks – Atlanta Hawks",
-          "market": "RÉSULTAT MI-TEMPS / FIN DE MATCH : Atlanta mène à la mi-temps ET gagne le match",
-          "odds": "1.49",
-          "reason": "Marché plus risqué qu'une victoire simple ; Atlanta était donné favori dans le pronostic du jour.",
-          "oddsStatus": "Cote indicative issue d'un pronostic publié ; à vérifier sur Winamax."
-        },
-        {
-          "name": "New York Knicks – Phoenix Suns",
-          "market": "JOUEUR – Devin Booker : plus de 28,5 points",
-          "odds": "1.85",
-          "reason": "Moyenne 32,9 points sur ses dix derniers matchs et ligne dépassée 8 fois sur 10. Rapport de blessures NYK-PHX encore non soumis dans le rapport NBA de 6 h ET : vérifier la disponibilité avant de jouer.",
-          "oddsStatus": "Prix indicatif estimé ; cote et disponibilité à revalider dans Winamax."
-        },
-        {
-          "name": "San Antonio Spurs – Charlotte Hornets",
-          "market": "JOUEUR – Victor Wembanyama : plus de 11,5 rebonds",
-          "odds": "1.80",
-          "reason": "Moyenne 12,6 rebonds sur dix matchs ; over réalisé 8 fois sur 10. Cinq de départ à confirmer.",
-          "oddsStatus": "Prix indicatif estimé ; cote Winamax non vérifiée."
-        },
-        {
-          "name": "Brooklyn Nets – Sacramento Kings",
-          "market": "JOUEUR – Julius Randle : plus de 6,5 rebonds",
-          "odds": "1.75",
-          "reason": "Moyenne 8,2 rebonds sur dix matchs ; ligne dépassée 7 fois sur 10. Vérifier la disponibilité et les minutes annoncées.",
-          "oddsStatus": "Prix indicatif estimé ; cote Winamax non vérifiée."
-        }
-      ]
+      "maxOdds": 12,
+      "target": "Non constitué : aucune combinaison spéculative suffisamment documentée ; ne pas forcer une cote.",
+      "legs": []
     }
-  ],
-  "oddsCheckedAt": "2026-12-31T16:16:00+01:00"
+  ]
 }
