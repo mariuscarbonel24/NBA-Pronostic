@@ -2,6 +2,10 @@ name: Winamax NBA odds sync
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'winamax-odds.json'
   schedule:
     - cron: "*/10 * * * *"
 
