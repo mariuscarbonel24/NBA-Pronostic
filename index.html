@@ -770,7 +770,37 @@ $('themeToggle').addEventListener('click',()=>{
  applyTheme(next);
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
-function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v72 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
+function footballMatchExpired(match,footballData){
+ const status=String(match.status||match.state||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const finalStatus=/(termine|finished|full.?time|\bft\b|after penalties|apres prolongation|ended|complete|final)/i.test(status);
+ const endedRaw=match.finishedAt||match.endedAt||match.endTime||match.completedAt;
+ const endedAt=endedRaw?new Date(endedRaw):null;
+ if(finalStatus&&endedAt&&!Number.isNaN(endedAt.getTime()))return Date.now()-endedAt.getTime()>=30*60*1000;
+ const kickoff=String(match.kickoff||match.time||'').trim();
+ const date=String(match.date||match.matchDate||footballData.date||state.analysisDate||state.ticketsDate||'').trim();
+ let start=null;
+ if(kickoff){
+  const iso=kickoff.match(/^\\d{4}-\\d{2}-\\d{2}T/)?kickoff:(date&&/^\\d{4}-\\d{2}-\\d{2}$/.test(date)?date+'T'+kickoff: '');
+  if(iso){const candidate=new Date(iso);if(!Number.isNaN(candidate.getTime()))start=candidate;}
+  if(!start&&/^\\d{1,2}:\\d{2}/.test(kickoff)&&date){
+   const d=new Date(date+'T00:00:00');if(!Number.isNaN(d.getTime())){const parts=kickoff.match(/^(\\d{1,2}):(\\d{2})/);d.setHours(Number(parts[1]),Number(parts[2]),0,0);start=d;}
+  }
+ }
+ // Fallback when the feed marks a match as finished but omits its exact end timestamp:
+ // keep it visible for approximately 2 hours 30 minutes after kickoff (regular match + 30 min).
+ if(finalStatus&&start)return Date.now()-start.getTime()>=150*60*1000;
+ return false;
+}
+function footballMarketClass(market){
+ const value=String((market&&market.name)||market&&market.market||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ if(/deux equipes marquent|les deux equipes|both teams|btts/.test(value))return 'football-market-btts';
+ if(/resultat|1x2|double chance|vainqueur|equipe gagnante|draw|match nul/.test(value))return 'football-market-result';
+ if(/corner/.test(value))return 'football-market-corners';
+ if(/joueur|buteur|tir cadre|carton joueur|player/.test(value))return 'football-market-player';
+ if(/but|goal|over|under|plus de|moins de|total/.test(value))return 'football-market-goals';
+ return 'football-market-neutral';
+}
+function render(){ $('dateLabel').textContent='Programme NBA + Football · '+(state.analysisDate||(state.gameAnalysis&&state.gameAnalysis.date)||state.ticketsDate||new Date().toLocaleDateString('fr-FR'))+' · heures françaises';$('matchCount').textContent=state.matches.filter(m=>!projectionMatchIsFinal(m)).length;$('archiveCount').textContent=state.archives.length;const refreshStamp=state.lastRefreshAt?new Date(state.lastRefreshAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'pas encore actualisée';if($('lastRefreshLabel'))$('lastRefreshLabel').textContent='Dernière actualisation : '+refreshStamp+(state.lastRefreshStatus?' · '+state.lastRefreshStatus:'');if($('appBuildLabel'))$('appBuildLabel').textContent='Application v2027.01.01-v73 · tickets '+(state.ticketsVersion||'—')+' · analyses '+(state.analysisVersion||'—');if($('analysisNotice'))$('analysisNotice').textContent=state.gameAnalysis?('Projections du '+state.gameAnalysis.date+' · '+(state.gameAnalysis.methodology||'Projections indicatives.')+(state.analysisSyncMessage?' · '+state.analysisSyncMessage:'')):'Projections non chargées. Appuie sur « Tout actualiser ».';
 const bank=state.bankroll, balance=Number(bank.balance)||0;
 const pending=bank.bets.filter(b=>b.result==='pending');
  const pendingBets=bank.bets.map((b,i)=>({b,i})).filter(item=>item.b.result==='pending');
@@ -818,13 +848,13 @@ $('matches').innerHTML=orderedMatches.length?orderedMatches.map(({m,index})=>{
 const footballData=state.footballAnalysis||{};
 const footballMatches=Array.isArray(footballData.matches)?footballData.matches:[];
 if($('footballSyncInfo'))$('footballSyncInfo').textContent=(footballData.updatedAt?'Mis à jour '+new Date(footballData.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Aucune mise à jour')+' · '+(footballData.status||footballData.methodology||'Les grandes affiches seront affichées ici.');
-$('footballMatches').innerHTML=footballMatches.length?footballMatches.slice().sort((a,b)=>String(a.kickoff||'99:99').localeCompare(String(b.kickoff||'99:99'))).map(m=>{
+$('footballMatches').innerHTML=footballMatches.length?footballMatches.filter(m=>!footballMatchExpired(m,footballData)).slice().sort((a,b)=>String(a.kickoff||'99:99').localeCompare(String(b.kickoff||'99:99'))).map(m=>{
  const home=m.home||m.homeTeam||'Équipe domicile';
  const away=m.away||m.awayTeam||'Équipe extérieure';
  const projection=m.projectedScore||(m.projectedHomeGoals!=null&&m.projectedAwayGoals!=null?m.projectedHomeGoals+'–'+m.projectedAwayGoals:'À établir');
  const markets=Array.isArray(m.markets)?m.markets:[];
  const players=Array.isArray(m.playerMarkets)?m.playerMarkets:(Array.isArray(m.players)?m.players:[]);
- const marketHtml=markets.length?markets.map(x=>{const odds=Number(x.odds)>1?Number(x.odds).toFixed(2):'Cote à vérifier';const probability=Number(x.probability)>0?Number(x.probability).toFixed(0)+' %':'Probabilité non chiffrée';return '<div class="market-entry"><div class="market-label">⚽ '+esc(x.name||x.market||'Marché')+' · '+esc(x.selection||x.pick||'')+'</div><p class="muted small">Cote : <b>'+esc(odds)+'</b> · '+esc(probability)+' · '+esc(x.oddsStatus||'Statut de cote à vérifier')+'</p>'+(x.reason?'<p class="muted small">'+esc(x.reason)+'</p>':'')+'</div>';}).join(''):'<p class="muted small">Aucun marché ne présente actuellement un avantage suffisant.</p>';
+ const marketHtml=markets.length?markets.map(x=>{const odds=Number(x.odds)>1?Number(x.odds).toFixed(2):'Cote à vérifier';const probability=Number(x.probability)>0?Number(x.probability).toFixed(0)+' %':'Probabilité non chiffrée';return '<div class="market-entry '+footballMarketClass(x)+'"><div class="market-label">⚽ '+esc(x.name||x.market||'Marché')+' · '+esc(x.selection||x.pick||'')+'</div><p class="muted small">Cote : <b>'+esc(odds)+'</b> · '+esc(probability)+' · '+esc(x.oddsStatus||'Statut de cote à vérifier')+'</p>'+(x.reason?'<p class="muted small">'+esc(x.reason)+'</p>':'')+'</div>';}).join(''):'<p class="muted small">Aucun marché ne présente actuellement un avantage suffisant.</p>';
  const playerHtml=players.length?'<div class="analysis-teams">'+players.map(p=>'<div class="analysis-team"><b>'+esc(p.name||'Joueur')+'</b><small>'+esc(p.team||'')+' · '+esc(p.market||'Marché joueur à étudier')+'</small><p class="muted small">'+esc(p.reason||p.status||'À confirmer avec la composition officielle.')+'</p></div>').join('')+'</div>':'';
  return '<article class="card game-card"><div class="game-time">⚽ '+esc(m.competition||'Compétition à préciser')+' · '+esc(m.kickoff||'Horaire à confirmer')+'</div><div class="match"><div><b>'+esc(home)+' <span class="versus">vs</span> '+esc(away)+'</b><div class="muted">'+esc(m.status||'Analyse indicative')+'</div></div><div class="score">'+esc(projection)+'</div></div><div class="analysis-projection"><div><small>Buts projetés</small><strong>'+esc(m.projectedGoals!=null?Number(m.projectedGoals).toFixed(1):'—')+'</strong></div><div><small>Pronostic score</small><strong>'+esc(projection)+'</strong></div><div><small>Marchés retenus</small><strong>'+markets.length+'</strong></div></div><p class="muted small">'+esc(m.rationale||m.analysis||'Analyse en cours.')+'</p>'+marketHtml+playerHtml+(m.injuries?'<div class="injury-note"><b>Absences / compositions :</b> '+esc(m.injuries)+'</div>':'')+'</article>';
 }).join(''):'<div class="card empty"><h3>Aucune grande affiche publiée pour le moment.</h3><p>Le modèle ne force pas de pronostic : les rencontres ordinaires ou insuffisamment documentées sont laissées de côté. Les sélections apparaîtront ici après le prochain rapport football.</p></div>';
@@ -2639,6 +2669,29 @@ body.dark-mode.app-shell #matches .player-numbers .stat-metric.stat-rebounds b,
 body.dark-mode.app-shell #matches .player-numbers .stat-metric.stat-rebounds small{color:#83e5d7!important}
 body.dark-mode.app-shell #matches .player-numbers .stat-metric.stat-assists b,
 body.dark-mode.app-shell #matches .player-numbers .stat-metric.stat-assists small{color:#d0b4ff!important}
+</style>
+
+
+<style id="courtside-football-cleanup-v73">
+/* Football market families: distinct but restrained, consistent with the dark UI. */
+body.app-shell #football .market-entry{
+ margin:10px 0!important;padding:12px!important;border:1px solid var(--app-line)!important;
+ border-left-width:4px!important;border-radius:14px!important;background:var(--app-surface-2)!important;
+}
+body.app-shell #football .football-market-goals{border-left-color:#e49a43!important;background:color-mix(in srgb,#e49a43 9%,var(--app-surface))!important}
+body.app-shell #football .football-market-result{border-left-color:#5b9de5!important;background:color-mix(in srgb,#5b9de5 9%,var(--app-surface))!important}
+body.app-shell #football .football-market-btts{border-left-color:#a47bd5!important;background:color-mix(in srgb,#a47bd5 10%,var(--app-surface))!important}
+body.app-shell #football .football-market-corners{border-left-color:#35b9ae!important;background:color-mix(in srgb,#35b9ae 9%,var(--app-surface))!important}
+body.app-shell #football .football-market-player{border-left-color:#d6ad55!important;background:color-mix(in srgb,#d6ad55 9%,var(--app-surface))!important}
+body.app-shell #football .football-market-neutral{border-left-color:var(--app-muted)!important}
+body.app-shell #football .football-market-goals .market-label{color:#d58b37!important}
+body.app-shell #football .football-market-result .market-label{color:#6ba8e8!important}
+body.app-shell #football .football-market-btts .market-label{color:#b28bdd!important}
+body.app-shell #football .football-market-corners .market-label{color:#45c9bd!important}
+body.app-shell #football .football-market-player .market-label{color:#d8b45f!important}
+/* The metric is already selected in the chart controls and repeated in the detail card. */
+body.app-shell #chart .chart-current>span{display:none!important}
+body.app-shell #chart .chart-current{justify-content:flex-start!important}
 </style>
 
 </body></html>
