@@ -511,381 +511,7 @@ body.dark-mode.app-shell .chart-overlay-copy small,body.dark-mode.app-shell .cha
 @media(max-width:520px){body.app-shell .chart-overlay-control{margin:8px 1px 4px}body.app-shell .chart-current-meta{gap:3px 9px}}
 </style>
 
-<style id="courtside-fintech-redesign-2027">
-/* COURTSIDE — finance-inspired visual system, mobile-first */
-:root{
- --app-good:#159b70;
- --app-bad:#d95562;
- --app-warn:#b98743;
-}
-body.app-shell:not(.dark-mode){
- --app-bg:#f4f6f6;
- --app-surface:#ffffff;
- --app-surface-2:#f7f9f9;
- --app-ink:#172126;
- --app-muted:#75828a;
- --app-line:#e4e9e9;
- --app-accent:#188b64;
- --app-good:#159b70;
- --app-bad:#d95562;
- --app-warn:#ae8142;
- background:var(--app-bg);
-}
-body.dark-mode.app-shell{
- color-scheme:dark;
- --app-bg:#090c10;
- --app-surface:#12171d;
- --app-surface-2:#181f27;
- --app-ink:#f1f4f6;
- --app-muted:#8e9ba8;
- --app-line:#252e37;
- --app-accent:#42cf91;
- --app-good:#42cf91;
- --app-bad:#ff6975;
- --app-warn:#e1b36b;
- background:var(--app-bg);
-}
-body.app-shell{
- font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;
- -webkit-font-smoothing:antialiased;
- text-rendering:optimizeLegibility;
- font-kerning:normal;
-}
-body.app-shell header.app-header{
- background:var(--app-bg)!important;
- border-bottom:1px solid var(--app-line)!important;
-}
-body.app-shell main{max-width:1100px}
-body.app-shell .app-brand-mark{
- width:40px;height:40px;border-radius:13px;
- background:var(--app-surface-2)!important;
- color:var(--app-accent)!important;
- border:1px solid var(--app-line);
- box-shadow:none!important;
-}
-body.app-shell .app-brand-mark svg{width:24px;height:24px}
-body.app-shell .app-brand-copy strong{
- color:var(--app-ink)!important;
- font-size:14px;letter-spacing:.11em;font-weight:800;
-}
-body.app-shell .app-brand-copy span{
- color:var(--app-muted)!important;font-size:10px;font-weight:600;
-}
-body.app-shell .app-icon-action{
- width:39px;height:39px;border-radius:13px;
- background:var(--app-surface)!important;
- border:1px solid var(--app-line)!important;
- color:var(--app-ink)!important;
-}
-body.app-shell .app-icon-action.app-refresh-action{
- background:var(--app-accent)!important;
- border-color:var(--app-accent)!important;
- color:#07130d!important;
-}
-body.app-shell .app-status-line{color:var(--app-muted);font-size:9px}
-body.app-shell #appBuildLabel{opacity:.55}
-body.app-shell h1,body.app-shell h2,body.app-shell h3,
-body.app-shell .card>h2,body.app-shell .chart-title-row h2{
- color:var(--app-ink)!important;
-}
-body.app-shell h2{
- font-size:16px;font-weight:720;letter-spacing:-.025em;
-}
-body.app-shell h3{font-size:14px;font-weight:700}
-body.app-shell .card>h2,
-body.app-shell .chart-title-row h2{
- border-bottom:1px solid var(--app-line)!important;
- padding-bottom:9px;
-}
-body.app-shell p,body.app-shell .muted,body.app-shell label{
- color:var(--app-muted);
-}
-body.app-shell .card{
- background:var(--app-surface)!important;
- color:var(--app-ink)!important;
- border:1px solid var(--app-line)!important;
- border-radius:18px!important;
- box-shadow:none!important;
-}
-body.app-shell .stat{
- color:var(--app-ink);
- font-weight:760!important;
- letter-spacing:-.04em;
-}
-body.app-shell .good,body.app-shell .stat.good,
-body.app-shell b.good,body.app-shell strong.good{
- color:var(--app-good)!important;
-}
-body.app-shell .bad,body.app-shell .stat.bad,
-body.app-shell b.bad,body.app-shell strong.bad{
- color:var(--app-bad)!important;
-}
-body.app-shell .warn,body.app-shell .stat.warn{
- color:var(--app-warn)!important;
-}
-body.app-shell .field{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- border-radius:12px!important;
- color:var(--app-ink)!important;
-}
-body.app-shell .field::placeholder{color:var(--app-muted);opacity:.7}
-body.app-shell .field:focus{
- border-color:var(--app-accent)!important;
- box-shadow:0 0 0 3px color-mix(in srgb,var(--app-accent) 15%,transparent)!important;
-}
-body.app-shell .btn{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- color:var(--app-ink)!important;
- border-radius:12px!important;
- box-shadow:none!important;
- font-weight:680;
- transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
-}
-body.app-shell .btn.primary{
- background:var(--app-accent)!important;
- border-color:var(--app-accent)!important;
- color:#07130d!important;
- box-shadow:none!important;
-}
-body.app-shell .btn:disabled{opacity:.42}
-body.app-shell button:active{transform:scale(.985)!important}
-body.app-shell .tag{
- background:var(--app-surface-2)!important;
- color:var(--app-muted)!important;
- border:1px solid var(--app-line);
-}
-body.app-shell .ticket{border-left:3px solid var(--app-good)!important}
-body.app-shell .ticket.mid{border-left-color:#7ba7d8!important}
-body.app-shell .ticket.fun{border-left-color:var(--app-warn)!important}
-body.app-shell .threshold-tag{
- background:color-mix(in srgb,var(--app-warn) 13%,var(--app-surface))!important;
- color:var(--app-warn)!important;
-}
-body.app-shell .market-label{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- color:var(--app-muted)!important;
- border-radius:11px!important;
-}
-body.app-shell .notice,body.app-shell .injury-note{
- background:color-mix(in srgb,var(--app-warn) 8%,var(--app-surface))!important;
- border:1px solid color-mix(in srgb,var(--app-warn) 25%,var(--app-line))!important;
- color:var(--app-ink)!important;
- border-radius:13px!important;
-}
-body.app-shell .take-panel{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- color:var(--app-ink)!important;
- border-radius:14px!important;
-}
-body.app-shell .decision-state{
- background:color-mix(in srgb,var(--app-good) 12%,var(--app-surface))!important;
- color:var(--app-good)!important;
-}
-body.app-shell .decision-state.pass{
- background:var(--app-surface-2)!important;color:var(--app-muted)!important;
-}
-body.app-shell .empty{
- background:var(--app-surface-2)!important;
- border:1px dashed var(--app-line)!important;
- color:var(--app-muted)!important;
-}
-body.app-shell .analysis-projection>div,
-body.app-shell #matches .analysis-projection>div{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- border-radius:13px!important;
-}
-body.app-shell .analysis-projection small,
-body.app-shell #matches .analysis-projection small{
- color:var(--app-muted)!important;
-}
-body.app-shell .analysis-projection strong,
-body.app-shell #matches .analysis-projection strong{
- color:var(--app-ink)!important;
-}
-body.app-shell .analysis-team,
-body.app-shell #matches .analysis-team,
-body.dark-mode.app-shell #matches .analysis-team{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- border-radius:14px!important;
- box-shadow:none!important;
-}
-body.app-shell .analysis-team>b{color:var(--app-ink)!important}
-body.app-shell .team-side-label{
- background:color-mix(in srgb,var(--app-good) 12%,var(--app-surface))!important;
- color:var(--app-good)!important;
-}
-body.app-shell .team-side-label.away{
- background:color-mix(in srgb,#7ba7d8 13%,var(--app-surface))!important;
- color:#7ba7d8!important;
-}
-body.app-shell .game-time{color:var(--app-accent)!important}
-body.app-shell .score{color:var(--app-ink)!important}
-body.app-shell .player-stat{border-color:var(--app-line)!important}
-body.app-shell .player-stat small,
-body.app-shell .player-numbers{color:var(--app-muted)!important}
-body.app-shell .player-numbers b{color:var(--app-ink)!important}
-body.app-shell .stat-points,body.app-shell .stat-rebounds,body.app-shell .stat-assists{
- background:var(--app-surface)!important;
- color:var(--app-ink)!important;
- border:1px solid var(--app-line);
-}
-body.app-shell .chart-dashboard{
- background:var(--app-surface)!important;
- border-color:var(--app-line)!important;
- padding:17px!important;
-}
-body.app-shell .chart-current{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- border-radius:14px!important;
-}
-body.app-shell .chart-current small{color:var(--app-muted)!important}
-body.app-shell .chart-current strong{color:var(--app-ink)!important}
-body.app-shell .chart-current span{color:var(--app-accent)!important}
-body.app-shell .chart-canvas{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- border-radius:16px!important;
- box-shadow:none!important;
- padding:13px 9px 10px!important;
-}
-body.app-shell .chart-canvas svg{
- shape-rendering:geometricPrecision;
- text-rendering:geometricPrecision;
-}
-body.app-shell .chart-kpi,
-body.app-shell .chart-detail-item{
- background:var(--app-surface-2)!important;
- border:1px solid var(--app-line)!important;
- box-shadow:none!important;
- border-radius:12px!important;
-}
-body.app-shell .chart-kpi .muted,
-body.app-shell .chart-kpi-sub,
-body.app-shell .chart-detail-item small,
-body.app-shell .chart-footnote,
-body.app-shell .chart-legend{
- color:var(--app-muted)!important;
-}
-body.app-shell .chart-detail{
- background:var(--app-surface)!important;
- border:1px solid var(--app-line)!important;
- box-shadow:none!important;
-}
-body.app-shell .chart-detail-head strong,
-body.app-shell .chart-activity-title,
-body.app-shell .chart-activity-row span:first-child,
-body.app-shell .chart-activity-row b{
- color:var(--app-ink);
-}
-body.app-shell .chart-activity,
-body.app-shell .chart-activity-row{border-color:var(--app-line)!important}
-body.app-shell .chart-range-switch{
- background:var(--app-surface-2)!important;
- border-color:var(--app-line)!important;
-}
-body.app-shell .chart-range-switch button{color:var(--app-muted)!important}
-body.app-shell .chart-range-switch button.active{
- background:var(--app-surface)!important;
- color:var(--app-ink)!important;
- box-shadow:0 1px 4px rgba(0,0,0,.12)!important;
-}
-body.app-shell .chart-overlay-toggle input:checked+.chart-overlay-switch{
- background:var(--app-accent)!important;
-}
-body.app-shell .chart-overlay-copy b,
-body.app-shell .chart-current-meta strong{color:var(--app-ink)!important}
-body.app-shell .chart-overlay-copy small,
-body.app-shell .chart-current-meta{color:var(--app-muted)!important}
-body.app-shell .chart-overlay-toggle input:checked+.chart-overlay-switch{
- background:var(--app-accent)!important;
-}
-body.dark-mode.app-shell .chart-touch-halo{fill:var(--app-accent)!important}
-body.app-shell .live-score-team{border-radius:12px}
-body.app-shell .live-score-team.winner{
- background:color-mix(in srgb,var(--app-good) 12%,var(--app-surface))!important;
- border-color:color-mix(in srgb,var(--app-good) 28%,var(--app-line))!important;
-}
-body.app-shell .live-score-team.loser{
- background:color-mix(in srgb,var(--app-bad) 10%,var(--app-surface))!important;
- border-color:color-mix(in srgb,var(--app-bad) 25%,var(--app-line))!important;
-}
-body.app-shell .live-score-team.winner .live-score-number{color:var(--app-good)!important}
-body.app-shell .live-score-team.loser .live-score-number{color:var(--app-bad)!important}
-body.app-shell .tabs.app-tabbar{
- width:min(560px,calc(100% - 24px))!important;
- bottom:calc(9px + env(safe-area-inset-bottom))!important;
- border:1px solid var(--app-line)!important;
- border-radius:20px!important;
- border-bottom:1px solid var(--app-line)!important;
- padding:7px!important;
- background:var(--app-surface)!important;
- box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
-}
-body.app-shell .tabs.app-tabbar .nav-item{
- min-height:50px;
- border-radius:13px!important;
- color:var(--app-muted)!important;
-}
-body.app-shell .tabs.app-tabbar .nav-item.active{
- background:color-mix(in srgb,var(--app-accent) 12%,var(--app-surface))!important;
- color:var(--app-accent)!important;
-}
-body.app-shell .tabs.app-tabbar .nav-create .nav-create-mark{
- background:var(--app-accent)!important;
- color:#07130d!important;
- border-radius:10px!important;
- box-shadow:none!important;
-}
-body.app-shell .tabs.app-tabbar .nav-create.active{background:transparent!important}
-body.app-shell .more-nav-menu{
- background:var(--app-surface)!important;
- border:1px solid var(--app-line)!important;
- box-shadow:0 14px 40px rgba(0,0,0,.28)!important;
-}
-body.app-shell .more-nav-menu button{color:var(--app-ink)!important}
-body.app-shell .more-nav-menu button.active{
- color:var(--app-accent)!important;
- background:color-mix(in srgb,var(--app-accent) 12%,var(--app-surface))!important;
-}
-body.app-shell footer{color:var(--app-muted);padding-bottom:10px}
-@media(min-width:700px){
- body.app-shell .tabs.app-tabbar{
-  bottom:12px!important;
-  border:1px solid var(--app-line)!important;
-  border-radius:20px!important;
-  padding:7px!important;
- }
-}
-@media(max-width:520px){
- body.app-shell .app-brand-mark{width:37px;height:37px;border-radius:12px}
- body.app-shell .app-icon-action{width:37px;height:37px;border-radius:12px}
- body.app-shell .card{padding:14px!important;border-radius:16px!important}
- body.app-shell .chart-dashboard{padding:14px!important}
- body.app-shell .tabs.app-tabbar{width:calc(100% - 20px)!important}
-}
-@media(hover:hover){
- body.app-shell .card{transition:border-color .18s ease,background .18s ease}
- body.app-shell .btn:hover{
-  border-color:color-mix(in srgb,var(--app-accent) 45%,var(--app-line))!important;
- }
- body.app-shell .tabs.app-tabbar .nav-item:not(.active):hover{
-  background:var(--app-surface-2)!important;
- }
-}
-@media(prefers-reduced-motion:reduce){
- body.app-shell .btn,body.app-shell .card,
- body.app-shell .tabs.app-tabbar .nav-item{
-  transition:none!important;
- }
-}
-</style>
+
 
 </head>
 <body class="app-shell">
@@ -2469,4 +2095,379 @@ body.app-shell #chart .chart-controls .field{
 }
 </style>
 <script src="/winamax-odds.js?v=20270101-odds5"></script>
+<style id="courtside-fintech-redesign-2027">
+/* COURTSIDE — finance-inspired visual system, mobile-first */
+:root{
+ --app-good:#159b70;
+ --app-bad:#d95562;
+ --app-warn:#b98743;
+}
+body.app-shell:not(.dark-mode){
+ --app-bg:#f4f6f6;
+ --app-surface:#ffffff;
+ --app-surface-2:#f7f9f9;
+ --app-ink:#172126;
+ --app-muted:#75828a;
+ --app-line:#e4e9e9;
+ --app-accent:#188b64;
+ --app-good:#159b70;
+ --app-bad:#d95562;
+ --app-warn:#ae8142;
+ background:var(--app-bg);
+}
+body.dark-mode.app-shell{
+ color-scheme:dark;
+ --app-bg:#090c10;
+ --app-surface:#12171d;
+ --app-surface-2:#181f27;
+ --app-ink:#f1f4f6;
+ --app-muted:#8e9ba8;
+ --app-line:#252e37;
+ --app-accent:#42cf91;
+ --app-good:#42cf91;
+ --app-bad:#ff6975;
+ --app-warn:#e1b36b;
+ background:var(--app-bg);
+}
+body.app-shell{
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+ font-kerning:normal;
+}
+body.app-shell header.app-header{
+ background:var(--app-bg)!important;
+ border-bottom:1px solid var(--app-line)!important;
+}
+body.app-shell main{max-width:1100px}
+body.app-shell .app-brand-mark{
+ width:40px;height:40px;border-radius:13px;
+ background:var(--app-surface-2)!important;
+ color:var(--app-accent)!important;
+ border:1px solid var(--app-line);
+ box-shadow:none!important;
+}
+body.app-shell .app-brand-mark svg{width:24px;height:24px}
+body.app-shell .app-brand-copy strong{
+ color:var(--app-ink)!important;
+ font-size:14px;letter-spacing:.11em;font-weight:800;
+}
+body.app-shell .app-brand-copy span{
+ color:var(--app-muted)!important;font-size:10px;font-weight:600;
+}
+body.app-shell .app-icon-action{
+ width:39px;height:39px;border-radius:13px;
+ background:var(--app-surface)!important;
+ border:1px solid var(--app-line)!important;
+ color:var(--app-ink)!important;
+}
+body.app-shell .app-icon-action.app-refresh-action{
+ background:var(--app-accent)!important;
+ border-color:var(--app-accent)!important;
+ color:#07130d!important;
+}
+body.app-shell .app-status-line{color:var(--app-muted);font-size:9px}
+body.app-shell #appBuildLabel{opacity:.55}
+body.app-shell h1,body.app-shell h2,body.app-shell h3,
+body.app-shell .card>h2,body.app-shell .chart-title-row h2{
+ color:var(--app-ink)!important;
+}
+body.app-shell h2{
+ font-size:16px;font-weight:720;letter-spacing:-.025em;
+}
+body.app-shell h3{font-size:14px;font-weight:700}
+body.app-shell .card>h2,
+body.app-shell .chart-title-row h2{
+ border-bottom:1px solid var(--app-line)!important;
+ padding-bottom:9px;
+}
+body.app-shell p,body.app-shell .muted,body.app-shell label{
+ color:var(--app-muted);
+}
+body.app-shell .card{
+ background:var(--app-surface)!important;
+ color:var(--app-ink)!important;
+ border:1px solid var(--app-line)!important;
+ border-radius:18px!important;
+ box-shadow:none!important;
+}
+body.app-shell .stat{
+ color:var(--app-ink);
+ font-weight:760!important;
+ letter-spacing:-.04em;
+}
+body.app-shell .good,body.app-shell .stat.good,
+body.app-shell b.good,body.app-shell strong.good{
+ color:var(--app-good)!important;
+}
+body.app-shell .bad,body.app-shell .stat.bad,
+body.app-shell b.bad,body.app-shell strong.bad{
+ color:var(--app-bad)!important;
+}
+body.app-shell .warn,body.app-shell .stat.warn{
+ color:var(--app-warn)!important;
+}
+body.app-shell .field{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ border-radius:12px!important;
+ color:var(--app-ink)!important;
+}
+body.app-shell .field::placeholder{color:var(--app-muted);opacity:.7}
+body.app-shell .field:focus{
+ border-color:var(--app-accent)!important;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--app-accent) 15%,transparent)!important;
+}
+body.app-shell .btn{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ color:var(--app-ink)!important;
+ border-radius:12px!important;
+ box-shadow:none!important;
+ font-weight:680;
+ transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+body.app-shell .btn.primary{
+ background:var(--app-accent)!important;
+ border-color:var(--app-accent)!important;
+ color:#07130d!important;
+ box-shadow:none!important;
+}
+body.app-shell .btn:disabled{opacity:.42}
+body.app-shell button:active{transform:scale(.985)!important}
+body.app-shell .tag{
+ background:var(--app-surface-2)!important;
+ color:var(--app-muted)!important;
+ border:1px solid var(--app-line);
+}
+body.app-shell .ticket{border-left:3px solid var(--app-good)!important}
+body.app-shell .ticket.mid{border-left-color:#7ba7d8!important}
+body.app-shell .ticket.fun{border-left-color:var(--app-warn)!important}
+body.app-shell .threshold-tag{
+ background:color-mix(in srgb,var(--app-warn) 13%,var(--app-surface))!important;
+ color:var(--app-warn)!important;
+}
+body.app-shell .market-label{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ color:var(--app-muted)!important;
+ border-radius:11px!important;
+}
+body.app-shell .notice,body.app-shell .injury-note{
+ background:color-mix(in srgb,var(--app-warn) 8%,var(--app-surface))!important;
+ border:1px solid color-mix(in srgb,var(--app-warn) 25%,var(--app-line))!important;
+ color:var(--app-ink)!important;
+ border-radius:13px!important;
+}
+body.app-shell .take-panel{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ color:var(--app-ink)!important;
+ border-radius:14px!important;
+}
+body.app-shell .decision-state{
+ background:color-mix(in srgb,var(--app-good) 12%,var(--app-surface))!important;
+ color:var(--app-good)!important;
+}
+body.app-shell .decision-state.pass{
+ background:var(--app-surface-2)!important;color:var(--app-muted)!important;
+}
+body.app-shell .empty{
+ background:var(--app-surface-2)!important;
+ border:1px dashed var(--app-line)!important;
+ color:var(--app-muted)!important;
+}
+body.app-shell .analysis-projection>div,
+body.app-shell #matches .analysis-projection>div{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ border-radius:13px!important;
+}
+body.app-shell .analysis-projection small,
+body.app-shell #matches .analysis-projection small{
+ color:var(--app-muted)!important;
+}
+body.app-shell .analysis-projection strong,
+body.app-shell #matches .analysis-projection strong{
+ color:var(--app-ink)!important;
+}
+body.app-shell .analysis-team,
+body.app-shell #matches .analysis-team,
+body.dark-mode.app-shell #matches .analysis-team{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ border-radius:14px!important;
+ box-shadow:none!important;
+}
+body.app-shell .analysis-team>b{color:var(--app-ink)!important}
+body.app-shell .team-side-label{
+ background:color-mix(in srgb,var(--app-good) 12%,var(--app-surface))!important;
+ color:var(--app-good)!important;
+}
+body.app-shell .team-side-label.away{
+ background:color-mix(in srgb,#7ba7d8 13%,var(--app-surface))!important;
+ color:#7ba7d8!important;
+}
+body.app-shell .game-time{color:var(--app-accent)!important}
+body.app-shell .score{color:var(--app-ink)!important}
+body.app-shell .player-stat{border-color:var(--app-line)!important}
+body.app-shell .player-stat small,
+body.app-shell .player-numbers{color:var(--app-muted)!important}
+body.app-shell .player-numbers b{color:var(--app-ink)!important}
+body.app-shell .stat-points,body.app-shell .stat-rebounds,body.app-shell .stat-assists{
+ background:var(--app-surface)!important;
+ color:var(--app-ink)!important;
+ border:1px solid var(--app-line);
+}
+body.app-shell .chart-dashboard{
+ background:var(--app-surface)!important;
+ border-color:var(--app-line)!important;
+ padding:17px!important;
+}
+body.app-shell .chart-current{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ border-radius:14px!important;
+}
+body.app-shell .chart-current small{color:var(--app-muted)!important}
+body.app-shell .chart-current strong{color:var(--app-ink)!important}
+body.app-shell .chart-current span{color:var(--app-accent)!important}
+body.app-shell .chart-canvas{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ border-radius:16px!important;
+ box-shadow:none!important;
+ padding:13px 9px 10px!important;
+}
+body.app-shell .chart-canvas svg{
+ shape-rendering:geometricPrecision;
+ text-rendering:geometricPrecision;
+}
+body.app-shell .chart-kpi,
+body.app-shell .chart-detail-item{
+ background:var(--app-surface-2)!important;
+ border:1px solid var(--app-line)!important;
+ box-shadow:none!important;
+ border-radius:12px!important;
+}
+body.app-shell .chart-kpi .muted,
+body.app-shell .chart-kpi-sub,
+body.app-shell .chart-detail-item small,
+body.app-shell .chart-footnote,
+body.app-shell .chart-legend{
+ color:var(--app-muted)!important;
+}
+body.app-shell .chart-detail{
+ background:var(--app-surface)!important;
+ border:1px solid var(--app-line)!important;
+ box-shadow:none!important;
+}
+body.app-shell .chart-detail-head strong,
+body.app-shell .chart-activity-title,
+body.app-shell .chart-activity-row span:first-child,
+body.app-shell .chart-activity-row b{
+ color:var(--app-ink);
+}
+body.app-shell .chart-activity,
+body.app-shell .chart-activity-row{border-color:var(--app-line)!important}
+body.app-shell .chart-range-switch{
+ background:var(--app-surface-2)!important;
+ border-color:var(--app-line)!important;
+}
+body.app-shell .chart-range-switch button{color:var(--app-muted)!important}
+body.app-shell .chart-range-switch button.active{
+ background:var(--app-surface)!important;
+ color:var(--app-ink)!important;
+ box-shadow:0 1px 4px rgba(0,0,0,.12)!important;
+}
+body.app-shell .chart-overlay-toggle input:checked+.chart-overlay-switch{
+ background:var(--app-accent)!important;
+}
+body.app-shell .chart-overlay-copy b,
+body.app-shell .chart-current-meta strong{color:var(--app-ink)!important}
+body.app-shell .chart-overlay-copy small,
+body.app-shell .chart-current-meta{color:var(--app-muted)!important}
+body.app-shell .chart-overlay-toggle input:checked+.chart-overlay-switch{
+ background:var(--app-accent)!important;
+}
+body.dark-mode.app-shell .chart-touch-halo{fill:var(--app-accent)!important}
+body.app-shell .live-score-team{border-radius:12px}
+body.app-shell .live-score-team.winner{
+ background:color-mix(in srgb,var(--app-good) 12%,var(--app-surface))!important;
+ border-color:color-mix(in srgb,var(--app-good) 28%,var(--app-line))!important;
+}
+body.app-shell .live-score-team.loser{
+ background:color-mix(in srgb,var(--app-bad) 10%,var(--app-surface))!important;
+ border-color:color-mix(in srgb,var(--app-bad) 25%,var(--app-line))!important;
+}
+body.app-shell .live-score-team.winner .live-score-number{color:var(--app-good)!important}
+body.app-shell .live-score-team.loser .live-score-number{color:var(--app-bad)!important}
+body.app-shell .tabs.app-tabbar{
+ width:min(560px,calc(100% - 24px))!important;
+ bottom:calc(9px + env(safe-area-inset-bottom))!important;
+ border:1px solid var(--app-line)!important;
+ border-radius:20px!important;
+ border-bottom:1px solid var(--app-line)!important;
+ padding:7px!important;
+ background:var(--app-surface)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
+}
+body.app-shell .tabs.app-tabbar .nav-item{
+ min-height:50px;
+ border-radius:13px!important;
+ color:var(--app-muted)!important;
+}
+body.app-shell .tabs.app-tabbar .nav-item.active{
+ background:color-mix(in srgb,var(--app-accent) 12%,var(--app-surface))!important;
+ color:var(--app-accent)!important;
+}
+body.app-shell .tabs.app-tabbar .nav-create .nav-create-mark{
+ background:var(--app-accent)!important;
+ color:#07130d!important;
+ border-radius:10px!important;
+ box-shadow:none!important;
+}
+body.app-shell .tabs.app-tabbar .nav-create.active{background:transparent!important}
+body.app-shell .more-nav-menu{
+ background:var(--app-surface)!important;
+ border:1px solid var(--app-line)!important;
+ box-shadow:0 14px 40px rgba(0,0,0,.28)!important;
+}
+body.app-shell .more-nav-menu button{color:var(--app-ink)!important}
+body.app-shell .more-nav-menu button.active{
+ color:var(--app-accent)!important;
+ background:color-mix(in srgb,var(--app-accent) 12%,var(--app-surface))!important;
+}
+body.app-shell footer{color:var(--app-muted);padding-bottom:10px}
+@media(min-width:700px){
+ body.app-shell .tabs.app-tabbar{
+  bottom:12px!important;
+  border:1px solid var(--app-line)!important;
+  border-radius:20px!important;
+  padding:7px!important;
+ }
+}
+@media(max-width:520px){
+ body.app-shell .app-brand-mark{width:37px;height:37px;border-radius:12px}
+ body.app-shell .app-icon-action{width:37px;height:37px;border-radius:12px}
+ body.app-shell .card{padding:14px!important;border-radius:16px!important}
+ body.app-shell .chart-dashboard{padding:14px!important}
+ body.app-shell .tabs.app-tabbar{width:calc(100% - 20px)!important}
+}
+@media(hover:hover){
+ body.app-shell .card{transition:border-color .18s ease,background .18s ease}
+ body.app-shell .btn:hover{
+  border-color:color-mix(in srgb,var(--app-accent) 45%,var(--app-line))!important;
+ }
+ body.app-shell .tabs.app-tabbar .nav-item:not(.active):hover{
+  background:var(--app-surface-2)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.app-shell .btn,body.app-shell .card,
+ body.app-shell .tabs.app-tabbar .nav-item{
+  transition:none!important;
+ }
+}
+</style>
 </body></html>
