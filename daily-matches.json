@@ -1,8 +1,8 @@
 {
   "date": "2027-01-01",
-  "version": "2027-01-01-matches-v3",
-  "updatedAt": "2027-01-01T15:03:00+01:00",
-  "methodology": "Actualisation à 15h03 heure de Paris. Projections indicatives reprises et recoupées avec le modèle DRatings (points projetés par équipe), les ratings offensifs/défensifs et bilans sur 10 matchs publiés par MySyndicate (données au 29-30 décembre), le tableau de lignes publiques actualisé à 08:49 ET et le rapport officiel NBA de blessures de 08:45 ET (14:45 Paris). Les statistiques des 20 derniers matchs, le pace détaillé, les splits domicile/extérieur complets et les lineups confirmés ne sont pas tous vérifiables : ne pas traiter ces projections comme certitudes. Les prix de marché ne remplacent pas une vérification finale des cotes dans Winamax.",
+  "version": "2027-01-01-matches-v4",
+  "updatedAt": "2027-01-01T15:07:00+01:00",
+  "methodology": "Actualisation à 15h03 heure de Paris. Projections indicatives reprises et recoupées avec le modèle DRatings (points projetés par équipe), les ratings offensifs/défensifs et bilans sur 10 matchs publiés par MySyndicate (données au 29-30 décembre), le tableau de lignes publiques actualisé à 08:49 ET et le rapport officiel NBA de blessures de 08:45 ET (14:45 Paris). Les statistiques des 20 derniers matchs, le pace détaillé, les splits domicile/extérieur complets et les lineups confirmés ne sont pas tous vérifiables : ne pas traiter ces projections comme certitudes. Les prix de marché ne remplacent pas une vérification finale des cotes dans Winamax. Correctif d'intégration : matchId numériques 1 à 6, identiques aux IDs numériques utilisés par l'application pour relier chaque match à sa projection.",
   "sources": [
     {
       "label": "Calendrier NBA officiel — 1er janvier 2027",
@@ -43,7 +43,7 @@
   ],
   "matches": [
     {
-      "matchId": "2027-01-01-SAS-WAS",
+      "matchId": 1,
       "time": "23:00",
       "team1": "San Antonio Spurs",
       "team2": "Washington Wizards",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "matchId": "2027-01-01-ORL-DET",
+      "matchId": 2,
       "time": "01:30 (2 janv.)",
       "team1": "Orlando Magic",
       "team2": "Detroit Pistons",
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "matchId": "2027-01-01-LAC-TOR",
+      "matchId": 3,
       "time": "01:30 (2 janv.)",
       "team1": "LA Clippers",
       "team2": "Toronto Raptors",
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "matchId": "2027-01-01-PHI-MIL",
+      "matchId": 4,
       "time": "02:00 (2 janv.)",
       "team1": "Philadelphia 76ers",
       "team2": "Milwaukee Bucks",
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "matchId": "2027-01-01-DAL-HOU",
+      "matchId": 5,
       "time": "02:30 (2 janv.)",
       "team1": "Dallas Mavericks",
       "team2": "Houston Rockets",
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "matchId": "2027-01-01-BOS-UTA",
+      "matchId": 6,
       "time": "03:30 (2 janv.)",
       "team1": "Boston Celtics",
       "team2": "Utah Jazz",
