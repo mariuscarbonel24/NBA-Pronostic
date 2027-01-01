@@ -771,7 +771,7 @@ $('themeToggle').addEventListener('click',()=>{
 });
 function persist(){try{const previous=localStorage.getItem(KEY);if(previous&&previous!==JSON.stringify(state)){const older=localStorage.getItem(KEY+'.backup');if(older)localStorage.setItem(KEY+'.backup2',older);localStorage.setItem(KEY+'.backup',previous);}localStorage.setItem(KEY,JSON.stringify(state));render()}catch(e){alert('Sauvegarde locale indisponible dans ce mode d’ouverture. Ouvre le fichier dans Safari ou un navigateur.')}}
 function footballMatchExpired(match,footballData){
- const status=String(match.status||match.state||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const status=String(match.status||match.state||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const finalStatus=/(termine|finished|full.?time|\bft\b|after penalties|apres prolongation|ended|complete|final)/i.test(status);
  const endedRaw=match.finishedAt||match.endedAt||match.endTime||match.completedAt;
  const endedAt=endedRaw?new Date(endedRaw):null;
@@ -780,10 +780,10 @@ function footballMatchExpired(match,footballData){
  const date=String(match.date||match.matchDate||footballData.date||state.analysisDate||state.ticketsDate||'').trim();
  let start=null;
  if(kickoff){
-  const iso=kickoff.match(/^\\d{4}-\\d{2}-\\d{2}T/)?kickoff:(date&&/^\\d{4}-\\d{2}-\\d{2}$/.test(date)?date+'T'+kickoff: '');
+  const iso=kickoff.match(/^\d{4}-\d{2}-\d{2}T/)?kickoff:(date&&/^\d{4}-\d{2}-\d{2}$/.test(date)?date+'T'+kickoff: '');
   if(iso){const candidate=new Date(iso);if(!Number.isNaN(candidate.getTime()))start=candidate;}
-  if(!start&&/^\\d{1,2}:\\d{2}/.test(kickoff)&&date){
-   const d=new Date(date+'T00:00:00');if(!Number.isNaN(d.getTime())){const parts=kickoff.match(/^(\\d{1,2}):(\\d{2})/);d.setHours(Number(parts[1]),Number(parts[2]),0,0);start=d;}
+  if(!start&&/^\d{1,2}:\d{2}/.test(kickoff)&&date){
+   const d=new Date(date+'T00:00:00');if(!Number.isNaN(d.getTime())){const parts=kickoff.match(/^(\d{1,2}):(\d{2})/);d.setHours(Number(parts[1]),Number(parts[2]),0,0);start=d;}
   }
  }
  // Fallback when the feed marks a match as finished but omits its exact end timestamp:
@@ -792,7 +792,7 @@ function footballMatchExpired(match,footballData){
  return false;
 }
 function footballMarketClass(market){
- const value=String((market&&market.name)||market&&market.market||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const value=String((market&&market.name)||market&&market.market||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  if(/deux equipes marquent|les deux equipes|both teams|btts/.test(value))return 'football-market-btts';
  if(/resultat|1x2|double chance|vainqueur|equipe gagnante|draw|match nul/.test(value))return 'football-market-result';
  if(/corner/.test(value))return 'football-market-corners';
