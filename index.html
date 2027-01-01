@@ -788,7 +788,7 @@ function footballMatchExpired(match,footballData){
  }
  // Fallback when the feed marks a match as finished but omits its exact end timestamp:
  // keep it visible for approximately 2 hours 30 minutes after kickoff (regular match + 30 min).
- if(finalStatus&&start)return Date.now()-start.getTime()>=150*60*1000;
+ if(start&&!/(live|in progress|en cours|delayed|postponed|reporte|annule)/i.test(status))return Date.now()-start.getTime()>=150*60*1000;
  return false;
 }
 function footballMarketClass(market){
