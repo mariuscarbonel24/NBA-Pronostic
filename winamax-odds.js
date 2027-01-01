@@ -83,10 +83,13 @@ function decorate(){
  cards.forEach(card=>{
   const text=norm(card.querySelector('.match')?.innerText||card.innerText||'');
   const event=payload.events.find(item=>sameTeam(text,teamName(item.home))&&sameTeam(text,teamName(item.away)));
-  const old=card.querySelector('.winamax-market-panel');if(old)old.remove();
-  if(!event)return;
+  const old=card.querySelector('.winamax-market-panel');
+  if(!event){if(old)old.remove();return;}
+  if(old&&old.dataset.eventId===String(event.eventId)&&old.dataset.updatedAt===String(payload.updatedAt||''))return;
+  if(old)old.remove();
   const markets=(event.markets||[]).filter(m=>m&&m.isActive!==false&&activeSelections(m).length).slice().sort((a,b)=>priority(a)-priority(b));
   const panel=document.createElement('details');panel.className='winamax-market-panel';
+  panel.dataset.eventId=String(event.eventId);panel.dataset.updatedAt=String(payload.updatedAt||'');
   const summary=document.createElement('summary');summary.textContent='🎯 Cotes Winamax · '+markets.length+' marchés disponibles';
   panel.appendChild(summary);
   const content=document.createElement('div');content.className='winamax-market-content';
