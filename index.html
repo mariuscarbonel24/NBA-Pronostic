@@ -488,6 +488,28 @@ body.dark-mode.app-shell .tabs.app-tabbar .nav-item.active{color:#ffb36f;backgro
 body.dark-mode.app-shell .chart-kpi,
 body.dark-mode.app-shell .chart-detail-item{background:#172330;border-color:#2b3a4b}
 </style>
+<style id="courtside-deposit-curve-toggle">
+body.app-shell .chart-overlay-control{display:flex;align-items:center;margin:10px 1px 5px}
+body.app-shell .chart-overlay-toggle{display:inline-flex;align-items:center;gap:9px;min-height:32px;cursor:pointer;user-select:none}
+body.app-shell .chart-overlay-toggle input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+body.app-shell .chart-overlay-switch{position:relative;display:inline-block;flex:none;width:36px;height:21px;border-radius:20px;background:#a2adba;transition:background .18s ease}
+body.app-shell .chart-overlay-switch:after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s ease}
+body.app-shell .chart-overlay-toggle input:checked+.chart-overlay-switch{background:#269fe5}
+body.app-shell .chart-overlay-toggle input:checked+.chart-overlay-switch:after{transform:translateX(15px)}
+body.app-shell .chart-overlay-toggle input:focus-visible+.chart-overlay-switch{outline:3px solid rgba(38,159,229,.25);outline-offset:3px}
+body.app-shell .chart-overlay-toggle input:disabled+.chart-overlay-switch{opacity:.45}
+body.app-shell .chart-overlay-copy{display:flex;flex-direction:column;gap:1px}
+body.app-shell .chart-overlay-copy b{font-size:10px;font-weight:850;color:var(--ink,#18283a)}
+body.app-shell .chart-overlay-copy small{font-size:9px;color:var(--muted,#8490a0)}
+body.app-shell .chart-current-meta{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:4px;font-size:9px;font-weight:750;color:var(--muted,#8490a0)}
+body.app-shell .chart-current-meta strong{font-size:9px;letter-spacing:0;color:var(--ink,#18283a)}
+body.app-shell .chart-current-meta strong.good{color:var(--app-good,#159b63)}
+body.app-shell .chart-current-meta strong.bad{color:var(--app-bad,#d94350)}
+body.dark-mode.app-shell .chart-overlay-switch{background:#526274}
+body.dark-mode.app-shell .chart-overlay-copy b,body.dark-mode.app-shell .chart-current-meta strong{color:#eaf0f7}
+body.dark-mode.app-shell .chart-overlay-copy small,body.dark-mode.app-shell .chart-current-meta{color:#9aa9bd}
+@media(max-width:520px){body.app-shell .chart-overlay-control{margin:8px 1px 4px}body.app-shell .chart-current-meta{gap:3px 9px}}
+</style>
 </head>
 <body class="app-shell">
 <header class="app-header">
@@ -545,6 +567,13 @@ body.dark-mode.app-shell .chart-detail-item{background:#172330;border-color:#2b3
   <div class="chart-metric-control"><label for="chartMetric">Afficher</label><select id="chartMetric" class="field"><option value="balance">Solde disponible</option><option value="deposits">Dépôts</option><option value="results">Pertes totales</option><option value="bets">Paris gagnés / perdus</option></select></div>
   <div class="chart-period-control"><span class="chart-control-label">Période</span><div class="chart-range-switch" role="group" aria-label="Choisir la période"><button type="button" data-chart-range="7d" class="active">7J</button><button type="button" data-chart-range="30d">30J</button><button type="button" data-chart-range="all">Tout</button></div></div>
   <select id="chartRange" class="hidden" aria-hidden="true" tabindex="-1"><option value="7d" selected>7 derniers jours</option><option value="30d">30 derniers jours</option><option value="all">Depuis le début</option></select>
+ </div>
+ <div class="chart-overlay-control">
+  <label class="chart-overlay-toggle" for="chartShowDeposits">
+   <input type="checkbox" id="chartShowDeposits" checked>
+   <span class="chart-overlay-switch" aria-hidden="true"></span>
+   <span class="chart-overlay-copy"><b>Capital net versé</b><small>Afficher ou masquer la courbe des dépôts</small></span>
+  </label>
  </div>
  <div id="chartPlot"></div>
  <div id="chartSummary" class="grid chart-kpis"></div>
@@ -818,6 +847,8 @@ function renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets
   return Number.isFinite(settledAt)&&settledAt<selectedEnd;
  });
  const allLostBets=allSettledBets.filter(b=>b.result==='lost');
+ const capitalDifference=Number(((selected.totalValue??selected.balance)-(Number(selected.capitalNet)||0)).toFixed(2));
+ const capitalDifferenceTone=capitalDifference>=0?'good':'bad';
  const detailEvents=rangeSettledBets.slice().sort((a,b)=>(b.resolved||b.placed)-(a.resolved||a.placed));
  const eventRows=detailEvents.length?detailEvents.map(item=>{
   const b=item.raw,at=item.resolved||item.placed,stake=Number(b.stake)||0;
@@ -836,6 +867,8 @@ function renderChartDetail(selected,dateDetail,metricTitle,unit,rangeSettledBets
   '<div class="chart-detail-item"><small>Paris perdus · '+esc(rangeLabel)+'</small><b class="bad">'+periodLostCount+'</b></div>'+
   '<div class="chart-detail-item"><small>Paris gagnés ce jour</small><b class="good">'+selected.wins+'</b></div>'+
   '<div class="chart-detail-item"><small>Paris perdus cumulés</small><b class="bad">'+allLostBets.length+'</b></div>'+
+  '<div class="chart-detail-item"><small>Capital net versé</small><b>'+money(selected.capitalNet)+'</b></div>'+
+  '<div class="chart-detail-item"><small>Écart global · mises incluses</small><b class="'+capitalDifferenceTone+'">'+(capitalDifference>0?'+':'')+money(capitalDifference)+'</b></div>'+
   '</div><div class="chart-activity"><div class="chart-activity-title">Paris réglés · '+esc(rangeLabel)+'</div>'+eventRows+'</div>';
 }
 function renderPortfolioChart(){
@@ -870,6 +903,9 @@ function renderPortfolioChart(){
  ].join('');
 
  const metric=$('chartMetric')?$('chartMetric').value:'balance';
+ const showDepositsCurve=metric==='balance'&&state.chartShowDeposits!==false;
+ const depositToggle=$('chartShowDeposits');
+ if(depositToggle){depositToggle.checked=state.chartShowDeposits!==false;depositToggle.disabled=metric!=='balance';}
  const unit='day';
  const range=$('chartRange')?$('chartRange').value:'7d';
   document.querySelectorAll('[data-chart-range]').forEach(button=>button.classList.toggle('active',button.dataset.chartRange===range));
@@ -994,7 +1030,7 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
  };
  const values=chartBuckets.map(item=>metric==='balance'?item.balance:(metric==='deposits'?item.depositTotal:(metric==='results'?-item.lossAmount:Math.max(item.wins,item.losses))));
  const capitalValues=chartBuckets.map(item=>item.capitalNet);
- const rangeValues=values;
+ const rangeValues=metric==='balance'&&showDepositsCurve?values.concat(capitalValues):values;
  let minValue=metric==='balance'?Math.min.apply(null,rangeValues):Math.min(0,Math.min.apply(null,values));
  let maxValue=Math.max(0,Math.max.apply(null,rangeValues));
  if(metric==='balance'){maxValue=Math.max.apply(null,rangeValues);const pad=Math.max(2,(maxValue-minValue)*.16);minValue-=pad;maxValue+=pad;}
@@ -1025,6 +1061,12 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
    const areaPath=curve+' L '+coords[coords.length-1].x.toFixed(1)+' '+(H-B)+' L '+coords[0].x.toFixed(1)+' '+(H-B)+' Z';
    const marker=coords.map((point,index)=>(index===0||index===coords.length-1)?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="4" fill="'+chartLineColor+'"/>':'').join('');
    series='<path d="'+areaPath+'" fill="url(#chartAreaFill)"/><path d="'+curve+'" fill="none" stroke="'+chartLineColor+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'+marker;
+   if(showDepositsCurve){
+    const capitalCoords=capitalValues.map((value,index)=>({x:x(index),y:y(value)}));
+    const capitalCurve=makeCurve(capitalCoords);
+    const capitalMarkers=capitalCoords.map((point,index)=>(index===0||index===capitalCoords.length-1)?'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="4" fill="#47a9ed"/>':'').join('');
+    series+='<path d="'+capitalCurve+'" fill="none" stroke="#47a9ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>'+capitalMarkers;
+   }
   }else if(metric==='bets'){
   const bw=Math.max(2,Math.min(12,slot*.23));
   series=chartBuckets.map((item,index)=>{
@@ -1047,6 +1089,11 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
  const selectedValue=values[selectedIndex]??0;
  const selectedValueLabel=metric==='bets'?String(Math.round(selectedValue)):(money(selectedValue));
  const selectedValueTone=metric==='results'?(selectedValue>=0?'good':'bad'):'';
+ const selectedCapital=capitalValues[selectedIndex]??0;
+ const selectedDifference=Number(((selected.totalValue??selected.balance)-selectedCapital).toFixed(2));
+ const selectedDifferenceTone=selectedDifference>=0?'good':'bad';
+ const currentCapitalMarkup=metric==='balance'?'<div class="chart-current-meta"><span id="chartCurrentCapital">Capital net versé : '+money(selectedCapital)+'</span><strong id="chartCurrentDelta" class="'+selectedDifferenceTone+'">Écart global : '+(selectedDifference>0?'+':'')+money(selectedDifference)+'</strong></div>':'';
+ const capitalCursor=showDepositsCurve?'<circle id="chartTouchCapitalDot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedCapital).toFixed(2)+'" r="5.5" fill="#47a9ed" stroke="#fff" stroke-width="2.5"/>':'';
  const selectedLine='<line x1="'+selectedX.toFixed(1)+'" y1="'+T+'" x2="'+selectedX.toFixed(1)+'" y2="'+(H-B)+'" stroke="#087f86" stroke-width="2.5" stroke-dasharray="5 5" opacity=".8"/>'+
   (metric==='balance'?'<circle cx="'+selectedX.toFixed(1)+'" cy="'+y(selectedValue).toFixed(1)+'" r="10" fill="#087f86" fill-opacity=".14"/><circle cx="'+selectedX.toFixed(1)+'" cy="'+y(selectedValue).toFixed(1)+'" r="5.5" fill="#087f86" stroke="#fff" stroke-width="2.5"/>':'');
  const hits=chartBuckets.map((item,index)=>{
@@ -1057,8 +1104,8 @@ const effectiveStart=Math.max(rangeStart,buckets[0].start.getTime());
  const labelIndexes=[0,Math.floor((chartBuckets.length-1)/2),chartBuckets.length-1].filter((value,index,array)=>array.indexOf(value)===index);
  const xLabels=labelIndexes.map(index=>'<text x="'+x(index).toFixed(1)+'" y="'+(H-15)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#40516a">'+esc(dateLabel(chartBuckets[index].start))+'</text>').join('');
  const metricTitle=metric==='balance'?'Solde disponible':(metric==='deposits'?'Dépôts':(metric==='results'?'Pertes totales':'Paris gagnés / perdus'));
- const legend=metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':'';
- const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue" class="'+selectedValueTone+'">'+esc(selectedValueLabel)+'</strong></div><span>'+esc(metricTitle)+'</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+chartLineColor+'" stop-opacity=".18"/><stop offset="100%" stop-color="'+chartLineColor+'" stop-opacity="0"/></linearGradient></defs>'+yGrid+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".9"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="'+chartLineColor+'" stroke-width="1.5" stroke-dasharray="3 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="12" fill="'+chartLineColor+'" fill-opacity=".12"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="5.5" fill="'+chartLineColor+'" stroke="#fff" stroke-width="2.5"/></g></svg>'+legend+'</div>';
+ const legend=metric==='bets'?'<div class="chart-legend"><span><i style="background:#20a46b"></i>Gagnés</span><span><i style="background:#d95a62"></i>Perdus</span></div>':(showDepositsCurve?'<div class="chart-legend"><span><i style="background:'+chartLineColor+'"></i>Solde disponible</span><span><i style="background:#47a9ed"></i>Capital net versé</span></div>':'');
+ const chartSvg='<div class="chart-current"><div><small id="chartCurrentDate">'+esc(dateDetail(selected.start))+'</small><strong id="chartCurrentValue" class="'+selectedValueTone+'">'+esc(selectedValueLabel)+'</strong>'+currentCapitalMarkup+'</div><span>'+esc(metricTitle)+'</span></div><div class="chart-canvas"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(metricTitle)+' par '+esc(unitLabel)+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="chartAreaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+chartLineColor+'" stop-opacity=".18"/><stop offset="100%" stop-color="'+chartLineColor+'" stop-opacity="0"/></linearGradient></defs>'+yGrid+series+hits+xLabels+'<g id="chartTouchCursor" pointer-events="none" opacity=".9"><line id="chartTouchLine" x1="'+selectedX.toFixed(2)+'" y1="'+T+'" x2="'+selectedX.toFixed(2)+'" y2="'+(H-B)+'" stroke="'+chartLineColor+'" stroke-width="1.5" stroke-dasharray="3 5"/><circle id="chartTouchHalo" class="chart-touch-halo" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="12" fill="'+chartLineColor+'" fill-opacity=".12"/><circle id="chartTouchDot" class="chart-touch-dot" cx="'+selectedX.toFixed(2)+'" cy="'+y(selectedValue).toFixed(2)+'" r="5.5" fill="'+chartLineColor+'" stroke="#fff" stroke-width="2.5"/>'+capitalCursor+'</g></svg>'+legend+'</div>';
  $('chartPlot').innerHTML=chartSvg+'<p class="muted chart-footnote">'+chartBuckets.length+' '+unitLabel+'(s) affiché(s) · '+(capped?'Affichage limité aux 240 dernières périodes pour garder le graphique fluide. · ':'')+'Glisse horizontalement pour parcourir les périodes.</p>';
  chartPointerCache={
   svg:$('chartPlot').querySelector('svg'),
@@ -1318,6 +1365,11 @@ function setChartExpanded(expanded){
 $('chartExpandButton').addEventListener('click',()=>setChartExpanded(!chartExpanded));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chartExpanded)setChartExpanded(false);});
 $('chartMetric').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
+$('chartShowDeposits').addEventListener('change',()=>{
+ state.chartShowDeposits=$('chartShowDeposits').checked;
+ selectedChartBucket='';
+ persist();
+});
 
 $('chartRange').addEventListener('change',()=>{selectedChartBucket='';renderPortfolioChart();});
 document.querySelectorAll('[data-chart-range]').forEach(button=>button.addEventListener('click',()=>{
@@ -1376,7 +1428,14 @@ function selectChartBucketFromPointer(clientX){
   if(currentDate)currentDate.textContent=dateDetail(bucket.start);
   if(currentAmount){currentAmount.textContent=metric==='bets'?String(Math.round(bucketValue)):money(bucketValue);currentAmount.classList.toggle('good',metric==='results'&&bucketValue>=0);currentAmount.classList.toggle('bad',metric==='results'&&bucketValue<0);}
   const currentCapitalLabel=$('chartCurrentCapital');
-  if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net déposé : '+money(bucketCapital);
+  if(currentCapitalLabel&&metric==='balance')currentCapitalLabel.textContent='Capital net versé : '+money(bucketCapital);
+  const currentDeltaLabel=$('chartCurrentDelta');
+  if(currentDeltaLabel&&metric==='balance'){
+   const difference=Number(((buckets[nearest].totalValue??values[nearest])-bucketCapital).toFixed(2));
+   currentDeltaLabel.textContent='Écart global : '+(difference>0?'+':'')+money(difference);
+   currentDeltaLabel.classList.toggle('good',difference>=0);
+   currentDeltaLabel.classList.toggle('bad',difference<0);
+  }
   if(interaction.renderDetail)interaction.renderDetail(bucket);
  }
 }
