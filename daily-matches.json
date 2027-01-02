@@ -1,335 +1,531 @@
 {
-  "date": "2027-01-01",
-  "version": "2027-01-01-matches-v12",
-  "updatedAt": "2027-01-01T22:36:00+01:00",
-  "methodology": "Six-match slate du vendredi 1er janvier 2027 en heure US, affiché en heure française. Les scores sont des projections indicatives recalées sur les totaux de marché publics consultés. Les statistiques joueurs sont des repères de projection publics, pas des moyennes saison certifiées. Les statuts sont à revérifier au dernier rapport officiel avant le coup d'envoi. Mise à jour à 20:36 Paris d'après le rapport officiel NBA 14:00 ET (20:00 Paris). Les compositions restent projetées/non confirmées dans les sources consultées ; projections révisées uniquement à titre prudent lorsque des absences majeures supplémentaires sont confirmées. Actualisation 22:36 Paris à partir du rapport officiel NBA 16:00 ET (22:00 Paris). Changements : Alex Sarr AVAILABLE, Will Riley OUT, Jayson Tatum OUT, Mitchell Robinson OUT ; aucun cinq officiel confirmé dans les sources consultées.",
+  "date": "2027-01-02",
+  "version": "2027-01-02-matches-v13",
+  "updatedAt": "2027-01-02T12:07:00+01:00",
+  "methodology": "10 matchs du calendrier NBA du samedi 2 janvier 2027 en heure ET, convertis en heure Europe/Paris. Projections indicatives calculées à partir de la moyenne des points marqués par chaque équipe sur ses 10 derniers matchs et des points encaissés sur 10 par l'adversaire, sans ajustement fiable du pace ni des absences; elles ne constituent pas une analyse de 20 matchs. Les données individuelles PTS/REB/AST et compositions confirmées n'ont pas été établies et sont explicitement laissées NON VÉRIFIÉES. Totaux de référence non Winamax omis sauf CLE-CHA (217,5, source RotoWire).",
   "sources": [
-    "Programme NBA du 1er janvier 2027 : https://pronba.com/schedule/2027-01-01/",
-    "Références de totaux et projections joueurs publics : https://www.prizepicks.com/sport/nba?date=2027-01-01",
-    "Rapport officiel NBA blessures du 1er janvier 2027 : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_12_45PM.pdf",
-    "Rapport officiel NBA blessures 01/01/2027 14:00 ET (20:00 Paris) : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_02_00PM.pdf",
-    "Rapport officiel NBA blessures 01/01/2027 16:00 ET (22:00 Paris) : https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_00PM.pdf"
+    "Calendrier officiel NBA 2026-27 : https://cdn.nba.com/manage/2026/08/2026-27-NBA-Regular-Season-Schedule-By-Date-1.pdf",
+    "Rapport officiel NBA blessures 02/01/2027 05:30 ET (11:30 Paris): https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-02_05_30AM.pdf",
+    "Statistiques équipes, saison et 10 derniers matchs, consultées le 02/01/2027 11:51 Paris : https://bisyssports.com/en/nba/stats",
+    "Compositions projetées, non confirmées : https://www.rotowire.com/basketball/nba-lineups.php?hl=en_US",
+    "Ligne publique Cleveland-Charlotte 217,5, non Winamax : https://www.rotowire.com/basketball/nba-lineups.php?hl=en_US"
   ],
   "matches": [
     {
-      "matchId": 1,
-      "date": "2027-01-01",
-      "time": "23:00",
-      "team1": "San Antonio Spurs",
-      "team2": "Washington Wizards",
-      "score1": 110,
-      "score2": 106,
-      "total": 216,
-      "totalMarketReference": 217.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : San Antonio OUT — Stephon Castle, Julian Champagnie, De'Aaron Fox, Keldon Johnson, Jayden Quaintance. Washington OUT — Justin Champagnie, Kyshawn George, Anthony Gill, Draymond Green (transaction), Moses Moody (transaction), Kristaps Porzingis (transaction), Tristan Vukcevic, Jamir Watkins. Will Riley OUT (migraine), Alex Sarr AVAILABLE (pouce droit, rapport 16:00 ET). Aucun AVAILABLE/PROBABLE confirmé pour les joueurs majeurs. Compositions non confirmées ; Wembanyama non listé OUT.",
-      "rationale": "Projection révisée à 110-106 (216) après confirmation d'Alex Sarr AVAILABLE et Will Riley OUT dans le rapport NBA 16:00 ET. Sarr renforce la présence intérieure de Washington ; l'impact exact reste incertain, sans composition officielle publiée.",
-      "recentForm": "San Antonio reste sur une série positive selon les données consultées ; la rotation est fortement affectée par les absences.",
-      "teams": [
-        {
-          "name": "San Antonio Spurs",
-          "players": [
-            {
-              "name": "Victor Wembanyama",
-              "pts": 29.5,
-              "reb": 11.5,
-              "ast": 2.9,
-              "status": "Projection publique : 29,5 PTS / 11,5 REB — statut de participation à reconfirmer"
-            },
-            {
-              "name": "Dylan Harper",
-              "pts": 19.5,
-              "reb": 3.5,
-              "ast": 4.5,
-              "status": "Projection publique points : 19,5 — rôle accru attendu, titulaire à confirmer"
-            }
-          ]
-        },
-        {
-          "name": "Washington Wizards",
-          "players": [
-            {
-              "name": "Trae Young",
-              "pts": 20.5,
-              "reb": 3,
-              "ast": 7.5,
-              "status": "Projection publique passes : 7,5 — disponibilité à confirmer"
-            },
-            {
-              "name": "Alex Sarr",
-              "pts": 11.1,
-              "reb": 7,
-              "ast": 1.5,
-              "status": "QUESTIONABLE — pouce droit ; projection conditionnelle"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "matchId": 2,
-      "date": "2027-01-02",
-      "time": "01:30 (2 janv.)",
-      "team1": "Orlando Magic",
-      "team2": "Detroit Pistons",
-      "score1": 98,
-      "score2": 106,
-      "total": 204,
-      "totalMarketReference": 211.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Orlando OUT — Paolo Banchero (cheville droite), Franz Wagner (cheville gauche), Goga Bitadze, Jonathan Isaac, Izaiyah Nelson, Noah Penda. Detroit OUT — Cade Cunningham (genou droit), John Collins (cheville gauche), Taurean Prince ; Elijah Harkless et Ugonna Onyenso OUT (G League/two-way). Aucun statut PROBABLE/AVAILABLE majeur confirmé. Cinq de départ non confirmé.",
-      "rationale": "Projection provisoire révisée à 98-106 (204) en raison des absences confirmées de Paolo Banchero et Franz Wagner, en plus de Cade Cunningham. Forte incertitude sur les créateurs et la rotation ; ne pas exploiter le total sans ligne Winamax et compositions.",
-      "recentForm": "Projection recalée sur le total public 211,5 et les absences déjà annoncées ; forme récente détaillée non consolidée.",
-      "teams": [
-        {
-          "name": "Orlando Magic",
-          "players": [
-            {
-              "name": "Desmond Bane",
-              "pts": 18.5,
-              "reb": 3.5,
-              "ast": 3.5,
-              "status": "Projection publique points : 18,5 — statut à confirmer"
-            },
-            {
-              "name": "Jalen Suggs",
-              "pts": 14.5,
-              "reb": 3.5,
-              "ast": 5,
-              "status": "Projection publique passes : 5,0 — statut à confirmer"
-            }
-          ]
-        },
-        {
-          "name": "Detroit Pistons",
-          "players": [
-            {
-              "name": "Isaiah Joe",
-              "pts": 15.5,
-              "reb": 2.5,
-              "ast": 2,
-              "status": "Projection publique points : 15,5 — minutes à confirmer"
-            },
-            {
-              "name": "Jalen Duren",
-              "pts": 14.5,
-              "reb": 7,
-              "ast": 2,
-              "status": "Projection publique rebonds : 7,0 — statut à confirmer"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "matchId": 3,
-      "date": "2027-01-02",
-      "time": "01:30 (2 janv.)",
-      "team1": "LA Clippers",
-      "team2": "Toronto Raptors",
-      "score1": 101,
-      "score2": 111,
-      "total": 212,
-      "totalMarketReference": 220.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Clippers OUT — Darius Garland (gestion cheville gauche), Bradley Beal, Nick Martinelli, Baba Miller, Jordan Miller. Toronto OUT — Scottie Barnes, Trayce Jackson-Davis, Tyreke Key, Kawhi Leonard. QUESTIONABLE — Jakob Poeltl (côtes), Immanuel Quickley (doigt). Aucun AVAILABLE/PROBABLE majeur confirmé. Cinq non confirmé.",
-      "rationale": "Projection révisée prudemment à 101-111 (212) après confirmation de Darius Garland OUT et des absences persistantes de Barnes/Leonard. Toronto conserve des incertitudes majeures sur Quickley et Poeltl. Écart au total public important mais données de rotation insuffisantes ; confiance faible.",
-      "recentForm": "Total de référence public 220,5 ; projection prudente sous réserve de la composition confirmée.",
-      "teams": [
-        {
-          "name": "LA Clippers",
-          "players": [
-            {
-              "name": "James Harden",
-              "pts": 20.5,
-              "reb": 5.5,
-              "ast": 7.5,
-              "status": "Projection indicative passes : 7,5 — statut à confirmer"
-            },
-            {
-              "name": "Darius Garland",
-              "pts": 16.5,
-              "reb": 2.5,
-              "ast": 6,
-              "status": "Projection publique indicative — statut et minutes à confirmer"
-            }
-          ]
-        },
-        {
-          "name": "Toronto Raptors",
-          "players": [
-            {
-              "name": "RJ Barrett",
-              "pts": 23.5,
-              "reb": 5.5,
-              "ast": 3.5,
-              "status": "Projection publique points : 23,5 — statut à confirmer"
-            },
-            {
-              "name": "Immanuel Quickley",
-              "pts": 17.5,
-              "reb": 3.5,
-              "ast": 7,
-              "status": "QUESTIONABLE — doigt droit ; projection conditionnelle"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "matchId": 4,
-      "date": "2027-01-02",
-      "time": "02:00 (2 janv.)",
-      "team1": "Philadelphia 76ers",
-      "team2": "Milwaukee Bucks",
-      "score1": 116,
-      "score2": 108,
-      "total": 224,
-      "totalMarketReference": 229.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Philadelphia QUESTIONABLE — Kentavious Caldwell-Pope (orteil gauche), VJ Edgecombe (contusion lombaire) ; OUT — Ariel Hukporti. Milwaukee OUT — Jaime Jaquez Jr. (cheville), Kyle Kuzma (oblique droit), Myles Turner (genou droit), Kam Jones (G League) ; QUESTIONABLE — Ryan Rollins (spasmes lombaires). Rapport Bucks précédemment non soumis, désormais publié. Cinq de départ non confirmé.",
-      "rationale": "Projection provisoire 116-108 (224), revue à la baisse avec les absences confirmées de Kyle Kuzma et Myles Turner et l'incertitude sur Rollins. Les statuts de KCP et Edgecombe restent QUESTIONABLE. Total inférieur au repère 229,5 mais sans prix Winamax vérifié.",
-      "recentForm": "Total public de référence 229,5 ; aucune conclusion de pari sans validation des effectifs.",
-      "teams": [
-        {
-          "name": "Philadelphia 76ers",
-          "players": [
-            {
-              "name": "Tyrese Maxey",
-              "pts": 23.5,
-              "reb": 3.5,
-              "ast": 5.5,
-              "status": "Projection publique points : 23,5 — disponibilité à confirmer"
-            },
-            {
-              "name": "Joel Embiid",
-              "pts": 21.5,
-              "reb": 8.5,
-              "ast": 3.5,
-              "status": "Projection publique points : 21,5 et rebonds : 8,5 — disponibilité à confirmer"
-            }
-          ]
-        },
-        {
-          "name": "Milwaukee Bucks",
-          "players": [
-            {
-              "name": "Giannis Antetokounmpo",
-              "pts": 30.5,
-              "reb": 11.5,
-              "ast": 6,
-              "status": "Projection indicative points : 30,5 — disponibilité à confirmer"
-            },
-            {
-              "name": "Kel'el Ware",
-              "pts": 10.5,
-              "reb": 10,
-              "ast": 1.5,
-              "status": "Projection publique rebonds : 10,0 — minutes à confirmer"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "matchId": 5,
-      "date": "2027-01-02",
-      "time": "02:30 (2 janv.)",
-      "team1": "Dallas Mavericks",
-      "team2": "Houston Rockets",
-      "score1": 100,
+      "matchId": "nba-20270102-cle-cha",
+      "time": "19:00",
+      "team1": "Cleveland Cavaliers",
+      "team2": "Charlotte Hornets",
+      "score1": 112,
       "score2": 114,
-      "total": 214,
-      "totalMarketReference": 219.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Dallas DOUBTFUL — Cooper Flagg (contusion bras droit), Daniel Gafford (entorse genou gauche), Caleb Martin (contusion cheville gauche) ; OUT — Kyrie Irving, Dereck Lively II, PJ Washington, Jett Howard, Tobi Lawal. Houston QUESTIONABLE — Tari Eason (bandelette ilio-tibiale gauche), Marcus Smart (maladie) ; OUT — Quadir Copeland, Julian Phillips. Cinq non confirmé.",
-      "rationale": "Projection provisoire 100-114 (214), révisée à la baisse côté Dallas après confirmation de PJ Washington OUT et Flagg/Gafford/Caleb Martin DOUBTFUL. Houston a Eason et Smart QUESTIONABLE. Avantage Houston théorique, mais statut final et cinq de départ indispensables.",
-      "recentForm": "Repère public 219,5 ; projection sensible aux confirmations de Flagg, Gafford et Eason.",
+      "total": 226,
+      "totalMarketReference": 217.5,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): CLE Jarrett Allen QUESTIONABLE (genou droit), Jaylon Tyson QUESTIONABLE (cheville); Nae'Qwan Tomlin OUT. CHA Kon Knueppel OUT (ischio-jambiers), Coby White OUT (aine). Statuts des autres joueurs majeurs non signalés dans ce rapport. Cinq non confirmés.",
+      "rationale": "Projection indicative calculée à partir des moyennes saison et des 10 derniers matchs publiés (Cleveland 118,7 marqués/115,1 encaissés sur 10; Charlotte 111,9/104,7). Projection basse confiance car Allen est QUESTIONABLE et deux titulaires/rotation extérieurs de Charlotte sont OUT. Total projeté 226; ligne publique externe 217,5, non Winamax.",
+      "teams": [
+        {
+          "name": "Cleveland Cavaliers",
+          "players": [
+            {
+              "name": "Donovan Mitchell",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Jarrett Allen",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "Charlotte Hornets",
+          "players": [
+            {
+              "name": "LaMelo Ball",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Brandon Miller",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-nyk-den",
+      "time": "23:00",
+      "team1": "New York Knicks",
+      "team2": "Denver Nuggets",
+      "score1": 109,
+      "score2": 115,
+      "total": 224,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): NYK OG Anunoby QUESTIONABLE (orteil), Jordan Clarkson OUT (pied), Miles McBride OUT (pubalgie), Mohamed Diawara OUT, Landry Shamet DOUBTFUL. DEN Kris Dunn OUT (suspension), Rui Hachimura OUT (maladie), Derrick Jones Jr. OUT (adducteur), Spencer Jones OUT. Statut de Nikola Jokic non marqué dans le rapport. Cinq non confirmés.",
+      "rationale": "Projection indicative à partir des 10 derniers matchs: NYK 106,7 marqués/109,7 encaissés; DEN 120,1/110,5. Denver a l'avantage offensif récent, mais le statut d'Anunoby et l'absence de plusieurs joueurs de rotation new-yorkaise augmentent l'incertitude. Total 224; aucune ligne Winamax vérifiée.",
+      "teams": [
+        {
+          "name": "New York Knicks",
+          "players": [
+            {
+              "name": "Jalen Brunson",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "OG Anunoby",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "Denver Nuggets",
+          "players": [
+            {
+              "name": "Nikola Jokic",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Jamal Murray",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-mia-nop",
+      "time": "01:00 (3 janv.)",
+      "team1": "Miami Heat",
+      "team2": "New Orleans Pelicans",
+      "score1": 112,
+      "score2": 111,
+      "total": 223,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): MIA Tim Hardaway Jr. QUESTIONABLE (maladie), Pelle Larsson PROBABLE (cheville). NOP Saddiq Bey PROBABLE (maladie), Herbert Jones QUESTIONABLE (cheville), Michael Porter Jr. QUESTIONABLE (maladie), Zion Williamson PROBABLE (bas du dos). Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Miami 112,1 marqués/120,0 encaissés; New Orleans 102,5/111,9. La défense de Miami concède beaucoup récemment, mais l'attaque de NOP est en baisse. Zion PROBABLE, Herbert Jones et MPJ QUESTIONABLE. Total 223, confiance faible.",
+      "teams": [
+        {
+          "name": "Miami Heat",
+          "players": [
+            {
+              "name": "Tyler Herro",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Bam Adebayo",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "New Orleans Pelicans",
+          "players": [
+            {
+              "name": "Zion Williamson",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Herbert Jones",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-min-ind",
+      "time": "01:00 (3 janv.)",
+      "team1": "Minnesota Timberwolves",
+      "team2": "Indiana Pacers",
+      "score1": 113,
+      "score2": 115,
+      "total": 228,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): MIN Anthony Edwards OUT (arthroscopie genou droit), Jaylen Clark OUT, Joan Beringer OUT. Indiana Tyrese Haliburton OUT (ischio-jambiers), Quenton Jackson OUT (fracture), Ben Sheppard OUT (ménisque). Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Minnesota 113,9 marqués/114,4 encaissés; Indiana 115,2/112,9. Absences majeures de deux créateurs principaux (Edwards et Haliburton) ; projections brutes probablement surestiment l'attaque. Total 228 à réviser après compositions, confiance très faible.",
+      "teams": [
+        {
+          "name": "Minnesota Timberwolves",
+          "players": [
+            {
+              "name": "Julius Randle",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Rudy Gobert",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "Indiana Pacers",
+          "players": [
+            {
+              "name": "Pascal Siakam",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Andrew Nembhard",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-dal-atl",
+      "time": "01:30 (3 janv.)",
+      "team1": "Dallas Mavericks",
+      "team2": "Atlanta Hawks",
+      "score1": 117,
+      "score2": 110,
+      "total": 227,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): Dallas NOT YET SUBMITTED. Atlanta Jalen Johnson OUT (cheville), Mouhamed Gueye OUT (pied), Jock Landale OUT (genou), Asa Newell OUT (orteil), Henri Veesaar OUT (ACL), Aaron Wiggins OUT (Achille); joueurs two-way/questionable également listés. Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Dallas 119,9 marqués/107,6 encaissés; Atlanta 113,0/113,1. L'absence de Jalen Johnson réduit la création et les rebonds d'Atlanta. Dallas n'a pas encore soumis son rapport officiel à 11:30 Paris: aucune conclusion de pari.",
       "teams": [
         {
           "name": "Dallas Mavericks",
           "players": [
             {
               "name": "Cooper Flagg",
-              "pts": 30,
-              "reb": 6.8,
-              "ast": 8.4,
-              "status": "Projection publique indicative : 30,0 PTS — DOUBTFUL dans le rapport précédemment consulté"
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             },
             {
-              "name": "Morez Johnson Jr.",
-              "pts": 9.5,
-              "reb": 7.5,
-              "ast": 1,
-              "status": "Projection publique rebonds : 7,5 — rôle/minutes à confirmer"
+              "name": "Kyrie Irving",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             }
           ]
         },
         {
-          "name": "Houston Rockets",
+          "name": "Atlanta Hawks",
           "players": [
             {
-              "name": "Alperen Sengun",
-              "pts": 22.5,
-              "reb": 8.5,
-              "ast": 6.5,
-              "status": "Projection publique : 22,5 PTS / 8,5 REB / 6,5 AST"
+              "name": "Trae Young",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             },
             {
-              "name": "Kevin Durant",
-              "pts": 20.5,
-              "reb": 5.5,
-              "ast": 4,
-              "status": "Projection publique points : 20,5 — statut à confirmer"
+              "name": "Jalen Johnson",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             }
           ]
         }
       ]
     },
     {
-      "matchId": 6,
-      "date": "2027-01-02",
-      "time": "03:30 (2 janv.)",
+      "matchId": "nba-20270102-lal-chi",
+      "time": "02:00 (3 janv.)",
+      "team1": "Los Angeles Lakers",
+      "team2": "Chicago Bulls",
+      "score1": 115,
+      "score2": 115,
+      "total": 230,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): LAL Quentin Grimes AVAILABLE (attelle doigt droit); Adou Thiero AVAILABLE (masque facial). CHI Josh Giddey QUESTIONABLE (spasmes lombaires), Jalen Smith OUT (mollet); autres absences de two-way/assignation. Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Lakers 115,7 marqués/113,1 encaissés; Chicago 116,6/114,3. Deux attaques en forme correcte; statut de Giddey incertain. Projection 115-115, total 230, confiance faible sans cinq officiels.",
+      "teams": [
+        {
+          "name": "Los Angeles Lakers",
+          "players": [
+            {
+              "name": "Luka Doncic",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "LeBron James",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "Chicago Bulls",
+          "players": [
+            {
+              "name": "Josh Giddey",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Nikola Vucevic",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-uta-okc",
+      "time": "02:00 (3 janv.)",
+      "team1": "Utah Jazz",
+      "team2": "Oklahoma City Thunder",
+      "score1": 112,
+      "score2": 119,
+      "total": 231,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): Utah NOT YET SUBMITTED; Walker Kessler QUESTIONABLE (maladie) dans la liste précédente. OKC Chet Holmgren OUT (récupération genou), Ajay Mitchell OUT (ACL/MCL), Thomas Sorber OUT, Cason Wallace OUT (épaule), Jalen Williams OUT (cheville). Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Utah 115,9 marqués/123,5 encaissés; OKC 114,6/109,0. Utah concède énormément récemment, mais plusieurs absences d'OKC touchent la défense et la rotation. Total 231, très incertain; rapport Utah non soumis.",
+      "teams": [
+        {
+          "name": "Utah Jazz",
+          "players": [
+            {
+              "name": "Lauri Markkanen",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Walker Kessler",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "Oklahoma City Thunder",
+          "players": [
+            {
+              "name": "Shai Gilgeous-Alexander",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Chet Holmgren",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-bkn-gsw",
+      "time": "02:30 (3 janv.)",
+      "team1": "Brooklyn Nets",
+      "team2": "Golden State Warriors",
+      "score1": 113,
+      "score2": 110,
+      "total": 223,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): BKN Nolan Traore OUT (ischio), joueurs two-way/assignés OUT. GSW Jimmy Butler OUT (ACL), De'Anthony Melton OUT, Gary Payton II OUT, Brandin Podziemski OUT; Stephen Curry PROBABLE (contusion genou droit). Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Brooklyn 109,6 marqués/108,4 encaissés; Golden State 111,6/115,7. Curry PROBABLE, mais plusieurs absences GSW affectent la rotation et la défense. Projection prudente, aucune ligne Winamax vérifiée.",
+      "teams": [
+        {
+          "name": "Brooklyn Nets",
+          "players": [
+            {
+              "name": "Cam Thomas",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Nic Claxton",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "Golden State Warriors",
+          "players": [
+            {
+              "name": "Stephen Curry",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Draymond Green",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-sac-phx",
+      "time": "03:00 (3 janv.)",
+      "team1": "Sacramento Kings",
+      "team2": "Phoenix Suns",
+      "score1": 108,
+      "score2": 117,
+      "total": 225,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): SAC De'Andre Hunter QUESTIONABLE (hanche), Leaky Black OUT, Ben Simmons OUT, Gabe Vincent OUT. PHX Dillon Brooks OUT (genou), Koa Peat OUT, Mark Williams OUT (épaule). Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Sacramento 107,2 marqués/120,4 encaissés; Phoenix 113,2/109,0. Défense de Sacramento très fragile sur l'échantillon récent. Hunter et Brooks absents/incertains affectent les ailes; projection Phoenix 117-108, confiance faible.",
+      "teams": [
+        {
+          "name": "Sacramento Kings",
+          "players": [
+            {
+              "name": "Domantas Sabonis",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "De'Andre Hunter",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        },
+        {
+          "name": "Phoenix Suns",
+          "players": [
+            {
+              "name": "Devin Booker",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            },
+            {
+              "name": "Jalen Green",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "nba-20270102-bos-por",
+      "time": "04:00 (3 janv.)",
       "team1": "Boston Celtics",
-      "team2": "Utah Jazz",
-      "score1": 110,
-      "score2": 108,
-      "total": 218,
-      "totalMarketReference": 226.5,
-      "injury": "Rapport officiel NBA 14:00 ET (20:00 Paris) : Boston OUT — Devin Carter (poignet droit), Mitchell Robinson (repos), Jayson Tatum (repos). Utah OUT — Ace Bailey, Josh Green, Jaxson Hayes, Jusuf Nurkic, Darryn Peterson ; AVAILABLE — Jonas Aidoo et Chucky Hepburn ; QUESTIONABLE — Harrison Ingram. Les statuts Aidoo/Hepburn sont des joueurs two-way/G League, impact limité. Cinq de départ non confirmé.",
-      "rationale": "Projection révisée à 110-108 (218) après confirmation de Jayson Tatum OUT et Mitchell Robinson OUT dans le rapport NBA 16:00 ET. Baisse de création/scoring attendue côté Boston ; confiance faible à modérée sans cinq de départ confirmé.",
-      "recentForm": "Total public de référence 226,5 ; risque de révision important selon le statut de Tatum et les rotations.",
+      "team2": "Portland Trail Blazers",
+      "score1": 119,
+      "score2": 109,
+      "total": 228,
+      "totalMarketReference": null,
+      "injury": "Rapport NBA officiel 02/01 05:30 ET (11:30 Paris): Boston NOT YET SUBMITTED. Portland Branden Carlson QUESTIONABLE, Jayson Kent QUESTIONABLE (two-way). Shaedon Sharpe OUT (ménisque), Vit Krejci OUT (fracture cheville); Ja Morant QUESTIONABLE (maladie) est listé dans le bloc de joueurs sans rattachement clair à une équipe sur le PDF. Cinq non confirmés.",
+      "rationale": "10 derniers matchs: Boston 123,8 marqués/108,2 encaissés; Portland 108,8/114,2. Boston a une attaque récente forte et défense solide, mais son rapport n'est pas encore soumis. Ne pas utiliser les marchés joueurs sans clarification des effectifs et compositions.",
       "teams": [
         {
           "name": "Boston Celtics",
           "players": [
             {
               "name": "Jayson Tatum",
-              "pts": 27.5,
-              "reb": 7,
-              "ast": 4.5,
-              "status": "QUESTIONABLE — repos ; projection conditionnelle"
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             },
             {
-              "name": "Jaylen Brown",
-              "pts": 23.5,
-              "reb": 5.5,
-              "ast": 3.5,
-              "status": "Projection indicative points : 23,5 — statut à confirmer"
+              "name": "Derrick White",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             }
           ]
         },
         {
-          "name": "Utah Jazz",
+          "name": "Portland Trail Blazers",
           "players": [
             {
-              "name": "Keyonte George",
-              "pts": 18,
-              "reb": 4.2,
-              "ast": 7.5,
-              "status": "Projection publique passes : 7,5 — statut à confirmer"
+              "name": "Deni Avdija",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             },
             {
-              "name": "Walker Kessler",
-              "pts": 12.5,
-              "reb": 9.5,
-              "ast": 1.5,
-              "status": "Projection indicative rebonds : 9,5 — statut à confirmer"
+              "name": "Ja Morant",
+              "pts": null,
+              "reb": null,
+              "ast": null,
+              "status": "NON VÉRIFIÉ — moyenne individuelle PTS/REB/AST et titularisation non confirmées dans les sources consultées."
             }
           ]
         }
