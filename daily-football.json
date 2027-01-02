@@ -1,200 +1,199 @@
 {
-  "date": "2027-01-01",
-  "version": "2027-01-01-football-v4",
-  "updatedAt": "2027-01-01T22:36:00+01:00",
+  "date": "2027-01-02",
+  "version": "2027-01-02-football-v5",
+  "updatedAt": "2027-01-02T12:07:00+01:00",
   "bookmaker": "Winamax France",
-  "status": "Al-Nassr–Al-Hilal terminé : 0-1 (Sofascore, 01/01/2027). Leeds–Everton en cours : Leeds mène 2-0 selon le dernier scoreboard consulté ; compositions de Leeds confirmées officiellement et XI Everton confirmé par source de compositions. Aucun prix Winamax revalidé.",
-  "methodology": "Programme vérifié sur les calendriers disponibles. Analyses basées sur forme récente, statistiques de saison et prévisions indépendantes. Les séries complètes de 10 à 15 matchs, xG et compositions officielles ne sont pas disponibles de manière fiable pour chaque affiche : signalé comme limite. Heure française Europe/Paris.",
+  "status": "Programme des grandes affiches du 2 janvier répertorié. Pas de sélection de pari validée : données homogènes 10-15 matchs, xG, blessures confirmées et prix Winamax non recoupés pour chaque affiche. Aucun pari football ajouté aux tickets multisports.",
+  "methodology": "Sélection de grandes affiches uniquement. Horaires convertis en Europe/Paris depuis les horaires de programme publiés; en cas de divergence entre flux, heure à revérifier auprès de la compétition. Aucune cote ni composition inventée. Les marchés sont laissés vides tant que la probabilité et le prix ne peuvent pas être comparés.",
   "competitions": [
     "Premier League",
+    "Serie A",
+    "La Liga",
+    "Ligue 1",
     "Saudi Pro League"
   ],
   "sources": [
     {
-      "label": "Calendrier football — 1er janvier 2027, The Guardian",
-      "url": "https://www.theguardian.com/football/fixtures/2027/Jan/01"
+      "label": "Programme du 2 janvier, The Guardian (horaires EST)",
+      "url": "https://www.theguardian.com/football/fixtures/2027/Jan/02"
     },
     {
-      "label": "Programme officiel Saudi Pro League — journée 17",
+      "label": "Calendrier officiel Premier League 2026-27",
+      "url": "https://resources.premierleague.pulselive.com/premierleague/document/2026/12/22/2449e8a1-f9d5-43ee-a23e-4fcf16d2f0e8/TM2040_PL-Handbook-and-Collateral-2026-27_17.12.pdf"
+    },
+    {
+      "label": "Programme officiel Saudi Pro League",
       "url": "https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf"
-    },
-    {
-      "label": "Preview Al-Nassr–Al-Hilal, Sports Mole",
-      "url": "https://www.sportsmole.co.uk/football/al-nassr/preview/al-nassr-vs-al-hilal-prediction-team-news-lineups_612115.html"
-    },
-    {
-      "label": "Modèle probabiliste Al-Nassr–Al-Hilal",
-      "url": "https://www.sportsmole.co.uk/football/saudi-pro-league/al-nassr-vs-al-hilal_game_264189.html"
-    },
-    {
-      "label": "Reuters — retour de Simone Inzaghi avant le derby",
-      "url": "https://www.reuters.com/sports/soccer/al-hilal-coach-inzaghi-returns-after-emergency-surgery-ahead-riyadh-derby-2027-01-01/"
-    },
-    {
-      "label": "Preview Leeds–Everton, Sports Mole",
-      "url": "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/preview/leeds-vs-everton-prediction-team-news-lineups_612101.html"
-    },
-    {
-      "label": "Opta stats / xG Leeds–Everton, Sportsbook Review",
-      "url": "https://www.sportsbookreview.com/picks/soccer/leeds-vs-everton-prediction-odds-picks-premier-league-jan-1-2027/"
-    },
-    {
-      "label": "Leeds–Everton team news et forme, Racing Post",
-      "url": "https://www.racingpost.com/sport/football-tips/premier-league/leeds-vs-everton-betting-tips-predictions-team-news-odds-bet-builder-aNahk5a24uQd/"
-    },
-    {
-      "label": "Sofascore — Al-Nassr–Al-Hilal, direct du 1er janvier 2027, contrôle 20:36 Paris",
-      "url": "https://www.sofascore.com/football/match/al-nassr-al-hilal/VMisatj"
-    },
-    {
-      "label": "Compositions confirmées Al-Nassr–Al-Hilal, 1er janvier 2027",
-      "url": "https://www.101greatgoals.com/football/al-hazem-vs-al-nassr-live-line-ups-cristiano-ronaldo-teams-where-to-watch-saudi-pro-league-tv-channel/"
-    },
-    {
-      "label": "Rapport officiel NBA 16:00 ET (22:00 Paris)",
-      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2027-01-01_04_00PM.pdf"
-    },
-    {
-      "label": "Composition officielle Leeds–Everton, Leeds United, 1 janvier 2027",
-      "url": "https://www.leedsunited.com/en/news/daniel-farke-makes-one-change-for-everton-clash"
-    },
-    {
-      "label": "Score Al-Nassr–Al-Hilal final, Sofascore, 1 janvier 2027",
-      "url": "https://www.sofascore.com/football/match/al-nassr-al-hilal/VMisatj"
-    },
-    {
-      "label": "Score Leeds–Everton en direct, Sky Sports, 1 janvier 2027",
-      "url": "https://www.skysports.com/football/leeds-united-vs-everton/stats/4698429843558961232"
     }
   ],
   "matches": [
     {
-      "matchId": "football-20270101-alnassr-alhilal",
-      "competition": "Saudi Pro League — journée 17",
-      "kickoff": "17:30",
-      "home": "Al-Nassr",
-      "away": "Al-Hilal",
-      "status": "TERMINÉ — score final 0-1 pour Al-Hilal ; but de Sultan Mandash à la 29e minute.",
-      "projectedScore": "1-2",
-      "projectedGoals": 3,
-      "rationale": "Derby au sommet : Al-Nassr 2e avec 40 points après 16 matchs, Al-Hilal leader avec 43 points. Al-Nassr a gagné ses huit matchs de championnat à domicile ; Al-Hilal a pris 22 points sur 24 à l'extérieur et n'a encaissé que six buts en huit déplacements. Al-Nassr a marqué 37 buts, Al-Hilal 43. Al-Nassr a gagné 4-2 contre Al-Fayha, Al-Hilal 4-0 contre Al-Riyadh ; les deux équipes ont eu un intervalle de repos différent. H2H récents : modèle disponible indique un 1-1 au dernier match et une domination récente d'Al-Hilal (6 victoires, 5 nuls, 1 victoire Al-Nassr depuis 2023). Probabilités Sports Mole : Al-Hilal 49,65 %, nul 23,92 %, Al-Nassr 26,44 % ; BTTS 60,98 %, Over 1,5 82,17 %, Over 2,5 60,05 %. Score central 1-2. Les données détaillées xG et les 15 derniers matchs homogènes ne sont pas recoupées. Enjeux titre élevés.",
-      "injuries": "Al-Nassr : Sultan Al-Ghannam, Angelo Gabriel, Nawaf Boushal, Iñigo Martínez et Abdulelah Al-Amri annoncés absents ; Kingsley Coman incertain (mollet) ; Cristiano Ronaldo attendu apte malgré gêne à la cheville selon preview du 30 décembre. Al-Hilal : Salem Al-Dawsari et Yusuf Akcicek incertains ; Simone Inzaghi a reçu une autorisation médicale pour revenir à Riyad et diriger l'équipe, confirmé par Reuters le 1er janvier. Compositions OFFICIELLES non vérifiées.",
-      "markets": [
-        {
-          "name": "Total buts",
-          "selection": "Plus de 1,5 but",
-          "odds": null,
-          "probability": 82.17,
-          "oddsStatus": "Cote Winamax non vérifiée ; modèle Sports Mole 82,17 %",
-          "reason": "Marché le plus robuste du modèle, mais probabilité non assimilable à une garantie. L'écart au seuil est plus faible que la cote de marché pourrait le laisser croire."
-        },
-        {
-          "name": "Les deux équipes marquent",
-          "selection": "OUI",
-          "odds": null,
-          "probability": 60.98,
-          "oddsStatus": "Cote Winamax non vérifiée",
-          "reason": "Deux attaques prolifiques, mais Al-Hilal a une défense extérieure solide ; risque d'un match fermé tactiquement."
-        },
-        {
-          "name": "Total buts",
-          "selection": "Plus de 2,5 buts",
-          "odds": null,
-          "probability": 60.05,
-          "oddsStatus": "Cote Winamax non vérifiée ; modèle Sports Mole 60,05 %",
-          "reason": "7 des 8 déplacements de championnat d'Al-Hilal ont vu au moins trois buts selon une source de preview ; attention à l'enjeu du derby."
-        },
-        {
-          "name": "Résultat",
-          "selection": "Al-Hilal gagne",
-          "odds": null,
-          "probability": 49.65,
-          "oddsStatus": "Cote Winamax non vérifiée",
-          "reason": "Meilleure probabilité de victoire individuelle selon le modèle, mais moins d'une chance sur deux."
-        }
-      ],
-      "playerMarkets": [
-        {
-          "name": "Cristiano Ronaldo",
-          "team": "Al-Nassr",
-          "market": "1+ tir cadré / buteur",
-          "line": null,
-          "odds": null,
-          "status": "Marché joueur clos — match terminé ; titulaire confirmé avant-match.",
-          "reason": "9 buts sur ses 7 derniers matchs de Saudi Pro League selon preview Sports Mole ; gêne à la cheville signalée, titularisation à confirmer."
-        },
-        {
-          "name": "Ollie Watkins",
-          "team": "Al-Hilal",
-          "market": "Buteur / tir cadré",
-          "line": null,
-          "odds": null,
-          "status": "Marché joueur clos — match terminé ; titulaire confirmé avant-match.",
-          "reason": "Meilleur buteur du club selon le guide de match, mais aucun prix Winamax ou historique détaillé de tirs n'a été vérifié."
-        }
-      ],
-      "currentScore": "Al-Nassr 0-1 Al-Hilal (TERMINÉ)",
-      "lineupStatus": "Compositions de départ confirmées ; match terminé."
+      "matchId": "football-20270102-brighton-man-utd",
+      "competition": "Premier League",
+      "kickoff": "13:30",
+      "home": "Brighton",
+      "away": "Manchester United",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
     },
     {
-      "matchId": "football-20270101-leeds-everton",
-      "competition": "Premier League — journée 19",
+      "matchId": "football-20270102-arsenal-ipswich",
+      "competition": "Premier League",
+      "kickoff": "16:00",
+      "home": "Arsenal",
+      "away": "Ipswich Town",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-liverpool-coventry",
+      "competition": "Premier League",
+      "kickoff": "16:00",
+      "home": "Liverpool",
+      "away": "Coventry City",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-bournemouth-villa",
+      "competition": "Premier League",
+      "kickoff": "18:30",
+      "home": "Bournemouth",
+      "away": "Aston Villa",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-fiorentina-lazio",
+      "competition": "Serie A",
+      "kickoff": "15:00",
+      "home": "Fiorentina",
+      "away": "Lazio",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-roma-frosinone",
+      "competition": "Serie A",
+      "kickoff": "18:00",
+      "home": "Roma",
+      "away": "Frosinone",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-monza-milan",
+      "competition": "Serie A",
+      "kickoff": "20:45",
+      "home": "Monza",
+      "away": "AC Milan",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-rayo-atletico",
+      "competition": "La Liga",
+      "kickoff": "14:00",
+      "home": "Rayo Vallecano",
+      "away": "Atlético Madrid",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-espanyol-barcelona",
+      "competition": "La Liga",
       "kickoff": "21:00",
-      "home": "Leeds United",
-      "away": "Everton",
-      "status": "EN DIRECT — Leeds mène 2-0 au dernier scoreboard consulté ; compositions de départ confirmées. Mise à jour 22:36 Paris.",
-      "projectedScore": "1-0",
-      "projectedGoals": 1.9,
-      "rationale": "Leeds est 4e avec 30 points après 18 journées selon preview ; Everton 14e avec 19 points selon The Stats Zone. Leeds a gagné 5-0 contre Hull et quatre de ses cinq derniers matchs de championnat ; Everton n'a gagné aucun de ses huit derniers matchs de championnat et a perdu cinq de ses six derniers déplacements. Données Opta citées : Leeds 1,50 but marqué/match, 0,78 encaissé, xG 1,60/xGA 1,10 ; Everton 1,00 marqué, 1,39 encaissé, xG 1,29/xGA 1,57. Leeds à domicile 5-3-0, Everton à l'extérieur 1-3-5. H2H PL : 32 rencontres, moyenne 2,19 buts, Leeds 8-6-2 à domicile contre Everton depuis 1992/93 ; historique ancien à sous-pondérer. Projection centrale 1-0 ; les signaux ne sont pas assez forts pour affirmer un total élevé.",
-      "injuries": "Leeds : Brenden Aaronson et Mateo Joseph probables absents ; Anton Stach fitness à surveiller. Everton : Christian Nørgaard en récupération d'une opération du tendon d'Achille ; Jack Grealish devrait revenir après inéligibilité contre son club parent. Compositions prévues mais non officielles.",
-      "markets": [
-        {
-          "name": "Total buts",
-          "selection": "Moins de 3,5 buts",
-          "odds": null,
-          "probability": null,
-          "oddsStatus": "Cote et probabilité exactes non vérifiées",
-          "reason": "Le modèle de score 1-0 et les données défensives de Leeds vont dans ce sens, mais ne suffisent pas à quantifier une edge sans distribution de buts complète."
-        },
-        {
-          "name": "Résultat",
-          "selection": "Leeds ou nul (1X)",
-          "odds": null,
-          "probability": null,
-          "oddsStatus": "Cote Winamax non vérifiée",
-          "reason": "Leeds reste invaincu à domicile cette saison et Everton voyage mal ; moins risqué que le 1 sec, mais prix nécessaire pour juger la valeur."
-        },
-        {
-          "name": "Les deux équipes marquent",
-          "selection": "NON",
-          "odds": null,
-          "probability": null,
-          "oddsStatus": "Cote Winamax non vérifiée",
-          "reason": "Everton a peu marqué en championnat récemment et Leeds concède peu à domicile ; attention au but sur transition ou coup de pied arrêté."
-        }
-      ],
-      "playerMarkets": [
-        {
-          "name": "Dominic Calvert-Lewin",
-          "team": "Leeds United",
-          "market": "1+ tir cadré / buteur",
-          "line": null,
-          "odds": null,
-          "status": "TITULAIRE CONFIRMÉ — composition officielle Leeds publiée ; match en cours.",
-          "reason": "11 buts en Premier League selon preview TNT Sports ; retour contre son ancien club, mais ligne et prix non vérifiés."
-        },
-        {
-          "name": "James Garner",
-          "team": "Everton",
-          "market": "Carton / tacle",
-          "line": null,
-          "odds": null,
-          "status": "TITULAIRE CONFIRMÉ — composition publiée ; match en cours.",
-          "reason": "Profil de milieu exposé à la pression de Leeds ; aucun historique individuel de fautes/cartons récent assez robuste pour une sélection."
-        }
-      ],
-      "currentScore": "Leeds 2-0 Everton (en cours ; dernier scoreboard consulté)",
-      "lineupStatus": "Compositions confirmées : Leeds XI publié officiellement par Leeds United ; XI Everton publié par Oddschecker. Coup d'envoi 21:00 Paris."
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-brest-marseille",
+      "competition": "Ligue 1",
+      "kickoff": "17:00",
+      "home": "Brest",
+      "away": "Marseille",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-monaco-nice",
+      "competition": "Ligue 1",
+      "kickoff": "21:00",
+      "home": "Monaco",
+      "away": "Nice",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
+    },
+    {
+      "matchId": "football-20270102-alqadsiah-alkhaleej",
+      "competition": "Saudi Pro League",
+      "kickoff": "17:30",
+      "home": "Al Qadsiah",
+      "away": "Al Khaleej",
+      "status": "À VENIR — composition et blessures spécifiques non vérifiées à 12:07 Paris.",
+      "projectedScore": null,
+      "projectedGoals": null,
+      "rationale": "Aucune projection publiable sans recoupement suffisant des 10-15 derniers matchs, xG/xGA et absences confirmées. Match conservé comme grande affiche à surveiller.",
+      "injuries": "NON VÉRIFIÉ — vérifier le point médical et les compositions officielles avant match.",
+      "markets": [],
+      "playerMarkets": []
     }
   ]
 }
